@@ -1,1 +1,69 @@
 Welcome to the aws-iot-twinmaker-samples wiki!
+
+# Build Out Your Own Twin
+
+This wiki walks you through the process of building a digital twin application using AWS IoT TwinMaker, and how to build your own digital factory. 
+
+After going though this wiki, you will learn how to build up your own 3D models which represent specific floors and rooms from a physical factory and equipments. You will use TwinMaker Console and the TwinMaker AppKit as tools to create your 3D scene and dashboards. The wiki will also show you the ways to customize your process panel, building on top of TwinMaker knowledge graph.
+
+## Architecture
+
+## 3D Management
+
+### How to build my own factory view? 
+
+### How to Manage Unity based 3D/ BIM based case 
+
+* Import into CFv2 case, like add a new equipment on the scene 
+
+* Import a new Scene case 
+
+### How to get my own environment into TwinMaker? How to do 3D asset management. 
+
+### How to tag my equipments then build a camera view for it? 
+
+### How to create my own alarms on my scene? 
+
+## Security and Privacy (Move to fast follow) 
+
+## Data Acquisition 
+
+### How to create Entity/Component for my factory/equipment? 
+
+* [How to create Entity Component for my factory equipment?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-Entity-Component-for-my-factory-equipment%3F)
+
+### How to use TwinMaker provided data connectors? 
+
+#### How to connect my data in SiteWise? 
+
+#### How to connect my files in S3? 
+
+#### How to define my alarms? 
+
+### How to add additional properties to my asset twin? 
+
+### How to customize my data connector? 
+
+#### How to customize connector for my equipment? 
+
+#### How to customize connector for my alarms? 
+
+### How to could I test my connection? 
+
+## Data Query 
+
+### How to use KG search for Entities. 
+
+### How to generate your own process graph using KG query. 
+
+### How to create your own processing panel 
+
+## Visualization and User Interface 
+
+### How to draw dashboard using TwinMaker AppKit? 
+
+### How the AppKit works with react? 
+
+## Useful tools 
+
+### TMDT 
