@@ -61,8 +61,15 @@ After the progress is done, we have the building and equipments modeled inside o
 `<Create Entity with external ID part.>`
 
 
- 
-
 ## AWS CLI
+You can use AWS TwinMaker [create-entity](http://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/create-entity.html) to create the entities. 
 
+Here we are using CookieFactoryV2 workspace as the example TwinMaker workspace, you could replace it into your own workspace Id. In this example, you could create the "MyFactory" entity by running the following command:
+
+`aws iottwinmaker create-entity --workspace-id CookieFactoryV2 --entity-name MyFactory --description '' --tags Key=Factory,Value=MyFactory`
+
+To create the child entities, you could use the example of:
+`aws iottwinmaker create-entity --workspace-id CookieFactoryV2 --entity-name Floor1 --parent-entity-id <Parent Entity Id>`
+In order to get the parent entity ID, please use the AWS console, or use the list-entities CLI.
+<TODO Add the list-entities part; Add external ID >
  
