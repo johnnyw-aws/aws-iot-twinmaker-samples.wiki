@@ -33,7 +33,7 @@ Step 1. Log into your AWS account Console, select the workspace you owned.
 
 Step 2. Select the "Entities" under "Workspaces" in the left navigation trees. On the page shows up in the right side, select the "Create" button and select the "Create entity" from the drop down list.
 
-![img](CreateFactory.png)
+![img](./CreateFactory.png)
 
 Step 3. Fill in the information In the **Create entity** window. Here is the information you want to fill here:
 
