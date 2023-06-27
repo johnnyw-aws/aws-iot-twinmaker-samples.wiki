@@ -69,7 +69,10 @@ Here we are using CookieFactoryV2 workspace as the example TwinMaker workspace, 
 `aws iottwinmaker create-entity --workspace-id CookieFactoryV2 --entity-name MyFactory --description '' --tags Key=Factory,Value=MyFactory`
 
 To create the child entities, you could use the example of:
+
 `aws iottwinmaker create-entity --workspace-id CookieFactoryV2 --entity-name Floor1 --parent-entity-id <Parent Entity Id>`
+
 In order to get the parent entity ID, please use the AWS console, or use the list-entities CLI.
+
 <TODO Add the list-entities part; Add external ID >
  
