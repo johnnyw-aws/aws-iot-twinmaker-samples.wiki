@@ -33,7 +33,7 @@ Step 1. Log into your AWS account Console, select the workspace you owned.
 
 Step 2. Select the "Entities" under "Workspaces" in the left navigation trees. On the page shows up in the right side, select the "Create" button and select the "Create entity" from the drop down list.
 
-![img](./CreateFactory.png)
+![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/How-to-create-Entity-Component-for-my-factory-equipment/CreateFactory.png)
 
 Step 3. Fill in the information In the **Create entity** window. Here is the information you want to fill here:
 
@@ -44,17 +44,17 @@ Step 3. Fill in the information In the **Create entity** window. Here is the inf
 
 After finished the filling, click "Create entity" and your entity will be created.
 
-`[[image:CreateFactory_1.png]]`
+![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/How-to-create-Entity-Component-for-my-factory-equipment/CreateFactory_1.png)
 
 Step 4. Create child Entities for the factory, including the building floors, rooms and equipments. From the Entity list, select the "MyFactory" and Click "Create child entity" button, **Create child entity** window will show up. The only difference between this page and the create entity page is here is one additional //Entity parent //row. You can choice the parent entity for this child entity in there. By default it is the parent entity you selected before.
 
 We will create the entities using the following relationship: 
 
-`[[image:HowTo_Entity_Relationship.jpg]]`
+![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/How-to-create-Entity-Component-for-my-factory-equipment/HowTo_Entity_Relationship.jpg)
 
 After the child entities creation in TwinMaker, the Entities list will looks like:
 
-`[[image:Create_ChildEntity.png]]`
+![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/How-to-create-Entity-Component-for-my-factory-equipment/Create_ChildEntity.png)
 
 After the progress is done, we have the building and equipments modeled inside of TwinMaker. We will use the following phase to show how to bind the report data/sensor time series data/video data into these entities.
 
