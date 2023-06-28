@@ -24,8 +24,6 @@ After going though this wiki, you will learn how to build up your own 3D models 
 
 ### How to create my own alarms on my scene? 
 
-## Security and Privacy (Move to fast follow) 
-
 ## Data Acquisition 
 
 ### How to create Entity/Component for my factory/equipment? 
