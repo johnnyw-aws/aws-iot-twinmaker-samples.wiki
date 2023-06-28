@@ -26,13 +26,13 @@ After going though this wiki, you will learn how to build up your own 3D models 
 
 ## Data Acquisition 
 
-### How to create my factory and equipment in TwinMaker? 
+### How to model my factory and equipment in TwinMaker? 
 
 * [How to create my workspace in TwinMaker?]()
 
 * [How to create my factory and equipments in the workspace?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
 
-### How to use TwinMaker provided data connectors? 
+### How to connect my data to my TwinMaker model? 
 
 #### How to connect my data in SiteWise? 
 
