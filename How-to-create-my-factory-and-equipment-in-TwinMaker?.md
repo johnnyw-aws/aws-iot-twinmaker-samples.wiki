@@ -21,13 +21,16 @@ By leveraging these developer tools and interfaces, you can effectively manage m
 
 "My company have a factory and our own machines which is different with CookieFactory. We want to build our models inside of TwinMaker to do a virtual replica for that."
 
-Let's assume you have one Factory named "MyFactory", the factory have two floors, and on the first floor you have a room named "Room1". Inside of the Room1 there is an equipment named "Equipment1". The Equipment1 has one machine element named "Element1".
+Entities are digital representations of the elements in a digital twin that capture the capabilities of that element. This element can be a piece of physical equipment, a concept, or a process. Entities have components associated with them. These components provide data and context for the associated entity.
+
+With AWS IoT TwinMaker, you can organize entities into custom hierarchies for more efficient management. The default view of the entity and component system is hierarchical.
+
+Let's assume you have one Factory named "MyFactory", the factory have two floors, and on the first floor you have a room named "Room1". Inside of the Room1 there is an equipment named "Equipment1". The Equipment1 has one machine element named "Element1". We will create Entities for them in following steps.
 
 ## AWS Console
 
 In this section, you'll set up models inside of TwinMaker that will represent the your buildings and devices via AWS Console.
 
-TwinMaker organize metadata based on **Entity**. All 
 
 Step 1. Log into your AWS account Console, select the workspace you owned.
 
