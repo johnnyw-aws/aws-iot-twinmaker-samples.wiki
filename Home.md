@@ -30,7 +30,7 @@ After going though this wiki, you will learn how to build up your own 3D models 
 
 ### How to create Entity/Component for my factory/equipment? 
 
-* [How to create Entity Component for my factory equipment?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-Entity-Component-for-my-factory-equipment%3F)
+* [How to create my factory and equipment in TwinMaker?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
 
 ### How to use TwinMaker provided data connectors? 
 
