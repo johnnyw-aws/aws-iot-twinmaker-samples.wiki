@@ -53,7 +53,7 @@ Step 4. Create child Entities for the factory, including the building floors, ro
 
 We will create the entities using the following relationship: 
 
-![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/How-to-create-Entity-Component-for-my-factory-equipment/HowTo_Entity_Relationship.jpg)
+![HowTo_Entity_Relationship](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/4e6b3dee-f439-4e40-a295-9d9a0976cc15)
 
 After the child entities creation in TwinMaker, the Entities list will looks like:
 
