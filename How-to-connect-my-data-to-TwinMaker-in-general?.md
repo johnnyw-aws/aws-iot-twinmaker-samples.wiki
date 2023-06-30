@@ -28,7 +28,24 @@ In order to get your data in 3D scene or in your dashboard, you need to create C
 
 ![Howto_Component_General](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/e9cbd892-723d-41a5-b269-2636a0c51248)
 
+Here we will use an easy example of TwinMaker provided Component to show you the Component management process. Other components will be introduced in the following sessions.
 
 ## AWS Console
 
+In this section, you'll create an Entity Component which stores static data in it, via AWS Console.
+
+Step 1. Log into your AWS account Console, select the workspace you owned.
+
+Step 2. Select one of your Entities. We will use the "Equipment1" Entity we have created in [How to create my factory and equipment in TwinMaker?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-my-factory-and-equipment-in-TwinMaker%3F) for an example. Then click "Add component" button. 
+
+![Create_Components_Step1](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/b00b7289-b686-4710-bde5-095854dfd6af)
+
+Step 3. On the "Component information" page, we will input "Euipment_Information" in the name field. From the "Type" drop down list, we select "com.amazon.iottwinmaker.parameters", which is one of the first party component types provided by TwinMaker.
+  
+![Create_Components_Step2](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/b73b980f-ca57-480e-ab2c-4fdbfa7483a5)
+
+Step 4. In this component we will create two properties. Click the "Add" button and add two properties inside of the component:
+* Brand, 
+
+![Create_Components_Step3](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/4ad1fb18-577d-496c-882b-ac94c97214cf)
 
