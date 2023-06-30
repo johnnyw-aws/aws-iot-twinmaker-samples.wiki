@@ -24,6 +24,11 @@ By leveraging these developer tools and interfaces, you can effectively manage m
 
 Let's assume you have already created the Equipment entity which named "Equipment1" and its child machine element entity named "Element1". If not please refer this [How to create my factory and equipment in TwinMaker?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-my-factory-and-equipment-in-TwinMaker%3F) to create one.
 
+In order to get your data in 3D scene or in your dashboard, you need to create Components under your entity. Components provide context and data for entities in a scene. Components can add static data, such as a list of documents or the coordinates of a geographic location. They can also have functions that connect to other systems, including systems that contain time series data such as AWS IoT SiteWise and other time-series cloud historians.
+
+![Howto_Component_General](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/e9cbd892-723d-41a5-b269-2636a0c51248)
+
 
 ## AWS Console
+
 
