@@ -44,8 +44,57 @@ Step 3. On the "Component information" page, we will input "Euipment_Information
   
 ![Create_Components_Step2](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/b73b980f-ca57-480e-ab2c-4fdbfa7483a5)
 
-Step 4. In this component we will create two properties. Click the "Add" button and add two properties inside of the component:
-* Brand, 
+Step 4. In this component we will create two properties. Click the "Add" button, then "Add another Property" button to add two properties inside of the component:
+* String type, Brand.
+* Integer type, Production Date.
 
 ![Create_Components_Step3](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/4ad1fb18-577d-496c-882b-ac94c97214cf)
+
+Step 5. Click "Add component" button to save the component. The component will be save to the entity.
+
+![Create_Components_Result1](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/9a215d3f-37a7-4841-9b90-b19e0015d807)
+
+The Json content for the component will also shows on the page like:
+> {
+>   "Brand": {
+>     "definition": {
+>       "dataType": {
+>         "type": "STRING"
+>       },
+>       "isTimeSeries": false,
+>       "isRequiredInEntity": false,
+>       "isExternalId": false,
+>       "isStoredExternally": false,
+>       "isImported": false,
+>       "isFinal": false,
+>       "isInherited": false,
+>       "displayName": "Brand"
+>     },
+>     "value": {
+>       "stringValue": "MockBrand"
+>     }
+>   },
+>   "ProductionDate": {
+>     "definition": {
+>       "dataType": {
+>         "type": "INTEGER"
+>       },
+>       "isTimeSeries": false,
+>       "isRequiredInEntity": false,
+>       "isExternalId": false,
+>       "isStoredExternally": false,
+>       "isImported": false,
+>       "isFinal": false,
+>       "isInherited": false,
+>       "displayName": "ProductionDate"
+>     },
+>     "value": {
+>       "integerValue": 2023
+>     }
+>   }
+> }
+
+
+
+
 
