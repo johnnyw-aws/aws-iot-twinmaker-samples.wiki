@@ -94,6 +94,17 @@ The Json content for the component will also shows on the page like:
 >   }
 > }
 
+The "com.amazon.iottwinmaker.parameters" also support listed values:
+* Double
+* Long
+* Boolean
+* List
+* Map
+* Relationship
+
+Relationship type allow you to store the relationship with another Entity/Component for query purpose.
+
+
 ## AWS CLI
 
 
