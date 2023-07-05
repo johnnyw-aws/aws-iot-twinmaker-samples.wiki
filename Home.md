@@ -39,7 +39,7 @@ After going though this wiki, you will learn how to build up your own 3D models 
 #### How to connect my data in SiteWise? 
 * [How to connect my data in SiteWise?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-connect-my-data-in-SiteWise%3F)
 
-#### How to connect my files in S3? 
+#### [How to connect my document files?](./How-to-connect-my-document-files%3F)
 
 #### How to define my alarms? 
 
