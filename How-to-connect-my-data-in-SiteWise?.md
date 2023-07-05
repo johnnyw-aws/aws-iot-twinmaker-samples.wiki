@@ -40,26 +40,51 @@ Step 3. On the "Component information" page, we will use the input:
 * In the name filed: "Element_Sensor_Data"
 * In the "Type" drop down list, we select "com.amazon.iotsitewise.connector".
 ![Create_Components_SiteWise_Create](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/167657b0-4534-4b2e-8625-47a24aa200c9)
-
->After we picked the component type, 
-
-* After selected the type, in the new showed up page, in the "Asset Model" drop down list, we select "Demo Turbine Asset Model", which was generated in the "Prerequisites" Step 4. If you have your own SiteWise model, select the model you want to use here.
-
-
-From the "Type" drop down list, , which is one of the first party component types provided by TwinMaker.
-  
-
-
+>Once we picked the component type, the page will refresh and shows out the SiteWise component related fields. 
+* In the "Asset Model" drop down list, we select "Demo Turbine Asset Model", which was generated in the "Prerequisites" Step 4. If you have your own SiteWise asset model, select the model you want to use here.
+* Once when the Asset model been selected, TwinMaker will automatically filter out all Assets generated from this Model. In the "Asset" drop down list, we could pick up the asset we want to combine with our TwinMaker Entity. Here we use "Demo Turbine Asset 1" asset, which was generated in the "Prerequisites" Step 4. If you have your own SiteWise asset, select the asset you want to use here.
 ![Create_Components_SiteWise2](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/7c332c81-de92-43e0-b1c7-2ca9192a74e0)
 
-Step 4. In this component we will create two properties. Click the "Add" button, then "Add another Property" button to add two properties inside of the component:
-* String type, Brand.
+Step 4. After the asset been selected, this component will query SiteWise service automatically and pull all the asset's properties. You could review the properties on the page to check whether it is your target asset.
+![Create_Components_SiteWise3](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/7e617a5f-1314-48fe-81ef-bed98a6c5ca3)
 
-* Integer type, Production Date.
-
-![Create_Components_Step3](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/4ad1fb18-577d-496c-882b-ac94c97214cf)
-
-Step 5. Click "Add component" button to save the component. The component will be save to the entity.
-
-![Create_Components_Result1](https://github.com/johnnyw-aws/aws-iot-twinma
-ker-samples/assets/48976000/9a215d3f-37a7-4841-9b90-b19e0015d807)
+Step 5. Click "Add component" button to save the component. The component will be save to the entity. The component json will look like:
+```json
+{
+  "sitewiseAssetId": {
+    "definition": {
+      "dataType": {
+        "type": "STRING"
+      },
+      "isTimeSeries": false,
+      "isRequiredInEntity": true,
+      "isExternalId": true,
+      "isStoredExternally": false,
+      "isImported": false,
+      "isFinal": false,
+      "isInherited": false
+    },
+    "value": {
+      "stringValue": "<sitewiseAssetId>"
+    }
+  },
+  "sitewiseAssetModelId": {
+    "definition": {
+      "dataType": {
+        "type": "STRING"
+      },
+      "isTimeSeries": false,
+      "isRequiredInEntity": false,
+      "isExternalId": false,
+      "isStoredExternally": false,
+      "isImported": false,
+      "isFinal": true,
+      "isInherited": false
+    },
+    "value": {
+      "stringValue": "<sitewiseAssetModelId>"
+    }
+  }
+}
+```
+## AWS CLI
