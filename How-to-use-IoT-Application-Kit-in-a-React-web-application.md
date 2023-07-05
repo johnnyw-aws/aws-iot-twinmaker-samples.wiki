@@ -101,9 +101,9 @@ import '@iot-app-kit/components/styles.css';
 
 **5. Understanding the `WebglContext` component**
 
-`WebglContext` creates the WebGL context and `canvas` HTML element most of the IoT AppKit visualization componentsuse to render data.
+`WebglContext` creates the WebGL rendering context and target `canvas` HTML element that most of the IoT AppKit visualization components use to render data.
 
-**This component is required and should be imported and used one time as a child of your root-level component.**
+**This component is required, and it should be imported and used one time as a child of your root-level component.**
 
 ```tsx
 import { WebglContext } from '@iot-app-kit/react-components';
