@@ -1,0 +1,164 @@
+This tutorial explains how to use [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit) in a [React](https://react.dev/) web application.
+
+IoT AppKit is an open-source library for building industrial IoT web applications. The library is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed.
+
+## Prerequisites
+
+- Before you begin, create a React starter project. To ensure your project is properly configured for this tutorial, follow the steps detailed in [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack) to create a basic React project with the required dependencies and configuration.
+
+## Steps
+
+**[Section 1: Build a basic IoT AppKit application](#section1)**
+
+1. [Install IoT AppKit packages](#step1)
+1. [Create TwinMaker history queries](#step2)
+1. [Create time series queries](#step3)
+1. [Import IoT AppKit styles](#step4)
+1. [Understanding the `WebglContext` component](#step5)
+1. [Putting it all together](#step6)
+
+**[Section 2: Explore the IoT AppKit components](#section2)**
+
+3. The `LineChart` component
+1. The `SceneViewer` component
+1. The `TimeSync` component
+
+**[Section 3: Explore the IoT AppKit React hooks](#section3)**
+
+7. The `useTimeSeriesData` hook
+
+<a id="section1"></a>
+
+### Section 1: Build a basic IoT AppKit application
+
+In this section, you will build a basic IoT-enabled web application that visualizes data bound to a TwinMaker entity using the IoT AppKit `LineChart` React component.
+
+<a id="step1"></a>
+
+**1. Install the IoT AppKit packages**
+
+Install the IoT AppKit packages required to query data through TwinMaker and visualize it using the library's React components.
+
+```shell
+npm install -S @iot-app-kit/react-components @iot-app-kit/scene-composer @iot-app-kit/source-iottwinmaker
+```
+
+<a id="step2"></a>
+
+**2. Create TwinMaker history queries**
+
+Create the TwinMaker history queries for properties on the TwinMaker entity.
+
+```ts
+import type { TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
+
+const historyQueries: TwinMakerEntityHistoryQuery[] = [
+  {
+    componentName: 'MyComponent',
+    entityId: 'MyEntity',
+    properties: [
+      {
+        propertyName: 'MyProperty1',
+      },
+    ],
+  },
+];
+```
+
+<a id="step3"></a>
+
+**3. Create time series queries**
+
+Create time series queries from the TwinMaker entity history queries, which will be passed to the IoT AppKit visualization components.
+
+```ts
+import { initialize } from '@iot-app-kit/source-iottwinmaker';
+
+const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', { ... });
+
+const timeSeriesQueries = query.timeSeriesData(historyQueries);
+```
+
+<a id="step4"></a>
+
+**4. Import IoT AppKit styles**
+
+Make sure you import the IoT AppKit styles in one of your application components.
+
+```ts
+import '@iot-app-kit/components/styles.css';
+```
+
+<a id="step5"></a>
+
+**5. Understanding the `WebglContext` component**
+
+`WebglContext` creates the WebGL context and `canvas` HTML element most of the IoT AppKit visualization componentsuse to render data. 
+
+**This component is required and should be imported and used one time as a child of your root-level component.**
+
+```ts
+import { WebglContext } from '@iot-app-kit/react-components';
+
+export function App() {
+  return (
+    <>
+      <main>{ ... }</main>
+      <WebglContext />
+    </>
+  );
+}
+```
+
+<a id="step6"></a>
+
+**6. Putting it all together**
+
+This component will display a line chart visualizing data for the entity properties defined in the TwinMaker history queries.
+
+```ts
+import type { TimeSeriesDataQuery } from '@iot-app-kit/core';
+import { LineChart, WebglContext } from '@iot-app-kit/react-components';
+import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
+
+import '@iot-app-kit/react-components/styles.css';
+
+const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', {
+  awsCredentials: '__YOUR_AWS_CREDENTIALS__',
+  awsRegion: '__YOUR_AWS_REGION__',
+});
+
+const historyQueries: TwinMakerEntityHistoryQuery[] = [
+  {
+    componentName: '__YOUR_COMPONENT_NAME__',
+    entityId: '__YOUR_ENTITY_ID__',
+    properties: [
+      {
+        propertyName: '__YOUR_ENTITY_PROPERTY_NAME__',
+      },
+    ],
+  },
+];
+
+const timeSeriesQueries: TimeSeriesDataQuery[] = query.timeSeriesData(historyQueries);
+
+export function App() {
+  return (
+    <>
+      <main>
+        <div>My line chart application</div>
+        <LineChart queries={timeSeriesQueries} />
+      </main>
+      <WebglContext />
+    </>
+  );
+}
+```
+
+<a id="section2"></a>
+
+### Section 2: Explore the IoT AppKit components
+
+<a id="section3"></a>
+
+### Section 3: Explore the IoT AppKit React hooks
