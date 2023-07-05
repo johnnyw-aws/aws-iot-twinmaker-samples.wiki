@@ -57,7 +57,7 @@ npm install -S @iot-app-kit/react-components @iot-app-kit/scene-composer @iot-ap
 
 Create the TwinMaker history queries for properties on the TwinMaker entity.
 
-```ts
+```tsx
 import type { TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 
 const historyQueries: TwinMakerEntityHistoryQuery[] = [
@@ -79,7 +79,7 @@ const historyQueries: TwinMakerEntityHistoryQuery[] = [
 
 Create time series queries from the TwinMaker entity history queries, which will be passed to the IoT AppKit visualization components.
 
-```ts
+```tsx
 import { initialize } from '@iot-app-kit/source-iottwinmaker';
 
 const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', { ... });
@@ -93,7 +93,7 @@ const timeSeriesQueries = query.timeSeriesData(historyQueries);
 
 Make sure you import the IoT AppKit styles in one of your application components.
 
-```ts
+```tsx
 import '@iot-app-kit/components/styles.css';
 ```
 
@@ -101,11 +101,11 @@ import '@iot-app-kit/components/styles.css';
 
 **5. Understanding the `WebglContext` component**
 
-`WebglContext` creates the WebGL context and `canvas` HTML element most of the IoT AppKit visualization componentsuse to render data. 
+`WebglContext` creates the WebGL context and `canvas` HTML element most of the IoT AppKit visualization componentsuse to render data.
 
 **This component is required and should be imported and used one time as a child of your root-level component.**
 
-```ts
+```tsx
 import { WebglContext } from '@iot-app-kit/react-components';
 
 export function App() {
@@ -122,9 +122,17 @@ export function App() {
 
 **6. Putting it all together**
 
-This component will display a line chart visualizing data for the entity properties defined in the TwinMaker history queries.
+This application will display a line chart that visualizes the data for the entity properties defined in the TwinMaker history queries.
 
-```ts
+Using your React starter project:
+
+1. Open `src/index.tsx`
+1. Delete the existing code
+1. Paste the following code
+1. Update the AWS-specific values for your account and TwinMaker project
+1. Save
+
+```tsx
 import { createRoot } from 'react-dom/client';
 
 import type { TimeSeriesDataQuery } from '@iot-app-kit/core';
@@ -152,18 +160,23 @@ const historyQueries: TwinMakerEntityHistoryQuery[] = [
 
 const timeSeriesQueries: TimeSeriesDataQuery[] = query.timeSeriesData(historyQueries);
 
+const element = document.getElementById('app');
+
+if (element) {
+  createRoot(element).render(<App />);
+}
+
 function App() {
   return (
     <>
       <main>
-        <div>My line chart application</div>
+        <div>My Line Chart Application</div>
         <LineChart queries={timeSeriesQueries} />
       </main>
       <WebglContext />
     </>
   );
 }
-
 ```
 
 <a id="section2"></a>
