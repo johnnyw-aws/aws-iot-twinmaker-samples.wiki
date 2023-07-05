@@ -29,7 +29,7 @@ TwinMaker service has already provided a first party component which allows you 
 
 ## AWS Console
 
-In this section, you'll create an Entity Component which stores static data in it, via AWS Console.
+In this section, you'll create an Entity Component which stores time series data in it, via AWS Console.
 
 Step 1. Log into your AWS account Console, select the workspace you owned.
 
