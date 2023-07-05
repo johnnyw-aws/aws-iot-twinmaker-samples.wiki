@@ -142,17 +142,22 @@ import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/sourc
 import '@iot-app-kit/react-components/styles.css';
 
 const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', {
-  awsCredentials: '__YOUR_AWS_CREDENTIALS__',
+  awsCredentials: {
+    accessKeyId: '__YOUR_AWS_ACCESS_KEY_ID__',
+    expiration: __YOUR_AWS_CREDENTIALS_EXPIRATION__,
+    secretAccessKey: '__YOUR_AWS_SECRET_ACCESS_KEY__',
+    sessionToken: '__YOUR_AWS_SESSION_TOKEN__',
+  },
   awsRegion: '__YOUR_AWS_REGION__',
 });
 
 const historyQueries: TwinMakerEntityHistoryQuery[] = [
   {
-    componentName: '__YOUR_COMPONENT_NAME__',
-    entityId: '__YOUR_ENTITY_ID__',
+    componentName: '__YOUR_TWINMAKER_COMPONENT_NAME__',
+    entityId: '__YOUR_TWINMAKER_ENTITY_ID__',
     properties: [
       {
-        propertyName: '__YOUR_ENTITY_PROPERTY_NAME__',
+        propertyName: '__YOUR_TWINMAKER_ENTITY_PROPERTY_NAME__',
       },
     ],
   },
