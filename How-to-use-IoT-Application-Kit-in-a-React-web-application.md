@@ -4,7 +4,15 @@ IoT AppKit is an open-source library for building industrial IoT web application
 
 ## Prerequisites
 
-- Before you begin, create a React starter project. To ensure your project is properly configured for this tutorial, follow the steps detailed in [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack) to create a basic React project with the required dependencies and configuration.
+To work with AWS IoT TwinMaker in this tutorial, you will need:
+
+1. An AWS Account and the necessary permissions to use IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions] to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
+
+1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
+
+1. A TwinMaker Entity. If you already have an AWS IoT TwinMaker Entity set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
+
+1. A React starter project. To ensure your project is properly configured for this tutorial, follow the steps detailed in [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack) to create a basic React project with the required dependencies and configuration.
 
 ## Steps
 
