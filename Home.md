@@ -63,7 +63,7 @@ After going though this wiki, you will learn how to build up your own 3D models 
 
 ## Visualization and User Interface 
 
-### How to use IoT Application Kit with React
+### How to use IoT Application Kit in a React web application
 
 ### How to build an IoT dashboard using TwinMaker and IoT Application Kit
 
