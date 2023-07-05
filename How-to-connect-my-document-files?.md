@@ -43,8 +43,11 @@ Step 3. On the "Component information" page, we will use the input:
 * In the "Document editor"
 * * In "Name" filed, fill in "Equipment_ Manual" or the value you want.
 * * In "External Url" filed, fill in "http://MockLink.com" or the actual document value you want. Please note this field just accept URL format value.
+
 ![Create_Components_Documents](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/48976000/2dc8ed15-828a-4112-a0ce-5036535aebca)
+
 Step 4. (Optional) Click "Add another document" button to add more document links to the component.
+
 Step 5. Click "Add component" button to save the component. The component will be save to the entity. The component json will look like:
 ```json
 {
