@@ -125,6 +125,8 @@ export function App() {
 This component will display a line chart visualizing data for the entity properties defined in the TwinMaker history queries.
 
 ```ts
+import { createRoot } from 'react-dom/client';
+
 import type { TimeSeriesDataQuery } from '@iot-app-kit/core';
 import { LineChart, WebglContext } from '@iot-app-kit/react-components';
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
@@ -150,7 +152,7 @@ const historyQueries: TwinMakerEntityHistoryQuery[] = [
 
 const timeSeriesQueries: TimeSeriesDataQuery[] = query.timeSeriesData(historyQueries);
 
-export function App() {
+function App() {
   return (
     <>
       <main>
@@ -161,6 +163,7 @@ export function App() {
     </>
   );
 }
+
 ```
 
 <a id="section2"></a>
