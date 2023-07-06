@@ -43,13 +43,9 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 - The `useTimeSeriesData` hook
 
-<a id="section1"></a>
-
 ## Topic 1: Build a basic IoT AppKit application
 
 In this section, you will learn about implementing IoT AppKit and build a basic IoT-enabled web application to visualize TwinMaker entity data using the `LineChart` React component.
-
-<a id="step1"></a>
 
 ### Installing IoT AppKit packages
 
@@ -58,8 +54,6 @@ IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-
 ```shell
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
-
-<a id="step2"></a>
 
 ### Creating a TwinMaker history query
 
@@ -79,8 +73,6 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
 };
 ```
 
-<a id="step3"></a>
-
 ### Creating a time series query
 
 You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query is the type of query provided to IoT AppKit visualization components.
@@ -93,8 +85,6 @@ const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_NAME__', { ... });
 const timeSeriesQuery = query.timeSeriesData(historyQuery);
 ```
 
-<a id="step4"></a>
-
 ### Importing IoT AppKit styles
 
 So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
@@ -102,8 +92,6 @@ So your charts look and behave as expected, you should import the IoT AppKit sty
 ```tsx
 import '@iot-app-kit/components/styles.css';
 ```
-
-<a id="step5"></a>
 
 ### Understanding `WebglContext`
 
@@ -123,8 +111,6 @@ export function App() {
   );
 }
 ```
-
-<a id="step6"></a>
 
 ### Putting it all together
 
@@ -256,10 +242,6 @@ Navigate to [https://localhost:8080](https://localhost:8080). Your application w
 
 ![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
 
-<a id="section2"></a>
-
 ## Topic 2: IoT AppKit components
-
-<a id="section3"></a>
 
 ## Topic 3: IoT AppKit React hooks
