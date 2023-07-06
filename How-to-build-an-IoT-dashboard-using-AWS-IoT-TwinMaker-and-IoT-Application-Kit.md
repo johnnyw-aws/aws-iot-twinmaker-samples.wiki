@@ -12,7 +12,7 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
-1. A TwinMaker Entity. If you already have an AWS IoT TwinMaker Entity set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
+1. A TwinMaker Entity with a component with **three time series properties**. If you already have an AWS IoT TwinMaker Entity set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
 1. Minimum versions of Node.js, npm, and an IDE or simple code editor installed.
 
@@ -28,39 +28,77 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 # Build a basic IoT dashboard
 
-- [Installing IoT AppKit packages](#installing-iot-appkit-packages)
-- [Creating a TwinMaker queries](#creating-a-twinmaker-queries)
-- [Creating the styles](#creating-the-styles)
-- [Creating the React components](#creating-the-react-components)
-- [Putting it all together](#putting-it-all-together)
+- [Install IoT AppKit packages](#install-iot-appkit-packages)
+- [Import React and IoT AppKit modules](#import-react-and-iot-appkit-modules)
+- [Create the TwinMaker queries](#create-the-twinmaker-queries)
+- [Create the styles](#create-the-styles)
+- [Create the React components](#create-the-react-components)
+- [Put it all together](#put-it-all-together)
 
-### Installing IoT AppKit packages
-
-IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements.
+### Install IoT AppKit packages
 
 ```shell
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
-### Creating a TwinMaker queries
-
-You create a TwinMaker entity history query by defining an object of type `TwinMakerEntityHistoryQuery` that specifies one or more properties of a TwinMaker entity that you wish to query for latest and historical values.
+### Import React and IoT AppKit modules
 
 ```tsx
-import type { TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
+import { createRoot } from 'react-dom/client';
+import { LineChart, WebglContext } from '@iot-app-kit/react-components';
+import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
+```
 
+### Create the TwinMaker queries
+
+Create a TwinMaker entity history query for the Freezer Tunnel entity.
+
+```tsx
 const historyQuery: TwinMakerEntityHistoryQuery = {
-  componentName: 'MyComponent',
-  entityId: 'MyEntity',
+  componentName: 'CookieLineComponent',
+  entityId: 'FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298',
   properties: [
     {
-      propertyName: 'MyProperty',
+      propertyName: 'AlarmMessage',
+      refId: 'AlarmMessage',
+    },
+    {
+      propertyName: 'Temperature',
+      refId: 'Temperature',
+    },
+    {
+      propertyName: 'Speed',
+      refId: 'Speed',
     },
   ],
 };
 ```
 
-### Creating the styles
+Create a time series query for the alarm property `AlarmMessage`.
+
+```tsx
+const alarmTimeSeriesQuery = query.timeSeriesData({
+  componentName: historyQuery.componentName,
+  entityId: historyQuery.entityId,
+  properties: [historyQuery.properties[0]],
+});
+```
+
+Create a time series query for each data property, `Temperature` and `Speed`.
+
+```tsx
+const dataTimeSeriesQueries = historyQuery.properties
+  .filter((property) => property.propertyName !== 'AlarmMessage')
+  .map((property) => {
+    return query.timeSeriesData({
+      componentName: historyQuery.componentName,
+      entityId: historyQuery.entityId,
+      properties: [property],
+    });
+  });
+```
+
+### Create the styles
 
 You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query is the type of query provided to IoT AppKit visualization components.
 
@@ -72,7 +110,7 @@ const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_NAME__', { ... });
 const timeSeriesQuery = query.timeSeriesData(historyQuery);
 ```
 
-### Creating the React components
+### Create the React components
 
 So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
 
@@ -80,7 +118,7 @@ So your charts look and behave as expected, you should import the IoT AppKit sty
 import '@iot-app-kit/components/styles.css';
 ```
 
-### Putting it all together
+### Put it all together
 
 Let's build a basic IoT application that will display a line chart and visualize the last 15 minutes of time series data for the property defined in the TwinMaker entity history query.
 
@@ -103,20 +141,79 @@ touch src/styles.css
 Open `src/styles.css`, paste the following CSS code, and save the file.
 
 ```css
-/* Set the application container to the size of the browser viewport and center the content */
+* {
+  box-sizing: border-box;
+}
+
+/* Element selectors */
+
+body {
+  display: flex;
+  min-height: 100vh;
+  padding: 15px 30px 30px;
+  background-color: #e6e6e7;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: #445;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 300;
+}
+
+h2 {
+  margin: 0;
+  font-weight: 400;
+}
+
+h3 {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Id selectors */
+
 #app {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100vw;
-  height: 100vh;
+  row-gap: 15px;
+}
+
+/* Class selectors */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 17px 30px 30px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgb(0, 0, 0, .2);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.charts {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: solid 1px #e6e6e6;
 }
 
 /* Set a size on the chart container so that the IoT AppKit component sizes itself accordingly */
-.chart {
-  width: 90%;
-  height: 40%;
+.charts .chart {
+  width: 100%;
+  height: 260px;
+}
+
+.charts .alarm {
+  height: 200px;
 }
 ```
 
@@ -129,14 +226,15 @@ Open `src/index.tsx`, delete the existing code, paste the following React code, 
 ```tsx
 import { createRoot } from 'react-dom/client';
 
-// Import IoT AppKit dependencies
-import { LineChart, WebglContext } from '@iot-app-kit/react-components';
+// Import the IoT AppKit modules
+import type { DurationViewport, StyleSettingsMap, Threshold } from '@iot-app-kit/core';
+import { LineChart, StatusTimeline, TimeSync, WebglContext } from '@iot-app-kit/react-components';
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 
-// Import IoT AppKit styles
+// Import the IoT AppKit styles
 import '@iot-app-kit/components/styles.css';
 
-// Import application styles
+// Import the application styles
 import './styles.css';
 
 // AWS account settings
@@ -148,9 +246,42 @@ const AWS_REGION: string = '__FILL_IN__';
 
 // AWS IoT TwinMaker settings
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
-const AWS_IOT_TWINMAKER_COMPONENT_NAME: string = '__FILL_IN__';
-const AWS_IOT_TWINMAKER_ENTITY_ID: string = '__FILL_IN__';
-const AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME: string = '__FILL_IN__';
+
+// Define the dashboard time span (from live) in minutes
+const VIEWPORT_TIME_SPAN_IN_MIN = 15;
+
+// Set the charts viewport duration to the time span in milliseconds
+const VIEWPORT: DurationViewport = { duration: VIEWPORT_TIME_SPAN_IN_MIN * 60 * 1000 };
+
+// For each alarm state, define the StatusTimeline threshold color and the value for equality comparison
+const THRESHOLDS: Threshold<'High' | 'Medium' | 'Low' | 'Normal'>[] = [
+  {
+    color: 'red',
+    value: 'High',
+    comparisonOperator: 'EQ',
+  },
+  {
+    color: 'darkorange',
+    value: 'Medium',
+    comparisonOperator: 'EQ',
+  },
+  {
+    color: 'gold',
+    value: 'Low',
+    comparisonOperator: 'EQ',
+  },
+  {
+    color: 'darkgreen',
+    value: 'Normal',
+    comparisonOperator: 'EQ',
+  },
+];
+
+// Define the LineChart colors
+const LINE_CHART_STYLES: StyleSettingsMap = {
+  ['Temperature']: { color: 'teal' },
+  ['Speed']: { color: 'purple' },
+};
 
 // Initialize the TwinMaker data source
 const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
@@ -165,17 +296,41 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
 
 // Create a TwinMaker entity history query
 const historyQuery: TwinMakerEntityHistoryQuery = {
-  componentName: AWS_IOT_TWINMAKER_COMPONENT_NAME,
-  entityId: AWS_IOT_TWINMAKER_ENTITY_ID,
+  componentName: 'CookieLineComponent',
+  entityId: 'FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298',
   properties: [
     {
-      propertyName: AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME,
+      propertyName: 'AlarmMessage',
+      refId: 'AlarmMessage',
+    },
+    {
+      propertyName: 'Temperature',
+      refId: 'Temperature',
+    },
+    {
+      propertyName: 'Speed',
+      refId: 'Speed',
     },
   ],
 };
 
-// Create a time series query
-const timeSeriesDataQuery = query.timeSeriesData(historyQuery);
+// Create a time series query for the alarm property on the Freezer Tunnel entity
+const alarmTimeSeriesQuery = query.timeSeriesData({
+  componentName: historyQuery.componentName,
+  entityId: historyQuery.entityId,
+  properties: [historyQuery.properties[0]],
+});
+
+// Create a time series query for each data property on the Freezer Tunnel entity
+const dataTimeSeriesQueries = historyQuery.properties
+  .filter((property) => property.propertyName !== 'AlarmMessage')
+  .map((property) => {
+    return query.timeSeriesData({
+      componentName: historyQuery.componentName,
+      entityId: historyQuery.entityId,
+      properties: [property],
+    });
+  });
 
 const element = document.getElementById('app');
 
@@ -184,13 +339,34 @@ if (element) {
 }
 
 function App() {
+  // Iterate over the `dataTimeSeriesQueries` and create a LineChart for each
+  const lineCharts = dataTimeSeriesQueries.map((query) => {
+    return (
+      // Make sure to set a unique key for each element, in this case the unique query string
+      <div className="chart" key={query.toQueryString()}>
+        <LineChart queries={[query]} viewport={VIEWPORT} styles={LINE_CHART_STYLES} />
+      </div>
+    );
+  });
+
   return (
     <>
-      <h2>My Line Chart Application</h2>
-      <section className="chart">
-        {/* Pass the time series query to the LineChart component
-            and set the time window to 15 minutes from live */}
-        <LineChart queries={[timeSeriesDataQuery]} viewport={{ duration: '15m' }} />
+      <h2>Cookie Factory Monitor</h2>
+      <section className="card">
+        <section className="header">
+          <h1>Freezer Tunnel Dashboard</h1>
+          <span>Last {VIEWPORT_TIME_SPAN_IN_MIN} minutes</span>
+        </section>
+        <section className="charts">
+          <TimeSync initialViewport={VIEWPORT}>
+            <h3>Alarm status</h3>
+            <div className="chart alarm">
+              <StatusTimeline queries={[alarmTimeSeriesQuery]} thresholds={THRESHOLDS} />
+            </div>
+            <h3>Property data</h3>
+            {lineCharts}
+          </TimeSync>
+        </section>
       </section>
       <WebglContext />
     </>
@@ -208,4 +384,5 @@ npm run dev
 
 Navigate to [https://localhost:8080](https://localhost:8080). Your application will look similar to this view but with your property data.
 
-![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
+![iot-dashboard](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/d7676278-3174-48e7-9928-e020db80741e)
+
