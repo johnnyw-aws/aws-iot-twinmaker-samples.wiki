@@ -135,7 +135,7 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
 
 ## Create the TwinMaker queries
 
-To retrieve data from TwinMaker using IoT AppKit, you create TwinMaker entity history queries for the entities and properties of interest. From those history queries, you generate the time series queries that the IoT AppKit components will actually use to fetch data.
+To retrieve data from TwinMaker using IoT AppKit, create TwinMaker entity history queries for the entities and properties of interest. From those history queries, generate the time series queries that the IoT AppKit components will actually use to fetch data.
 
 For the Freezer Tunnel, first create the entity history query for the properties `AlarmMessage`, `Temperature`, and `Speed` as defined on the `CookieLineComponent` component.
 
