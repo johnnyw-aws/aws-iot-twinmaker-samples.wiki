@@ -1,25 +1,27 @@
 This tutorial explains how to create a basic React web application. To provide an enhanced development experience and tooling, the project is configured to use [Typescript](https://www.typescriptlang.org/) for type safety and [webpack](https://webpack.js.org/) for building and bundling the application code.
 
-## Prerequisites
+# Prerequisites
 
 Before you begin, verify that your development environment has the minimum versions of Node.js and npm and an IDE or simple code editor installed.
 
-- [Node.js 16+](https://nodejs.org). **npm recommends using a Node version manager, e.g. [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.**
-- [npm 8+](https://www.npmjs.com/). npm is automatically installed when you install Node.js or a Node.js version manager.
-- An IDE or code editor of your choice, e.g. [AWS Cloud9](https://console.aws.amazon.com/cloud9) or [Visual Studio Code](https://code.visualstudio.com/).
+1. [Node.js 16+](https://nodejs.org). **npm recommends using a Node version manager, e.g. [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.**
+1. [npm 8+](https://www.npmjs.com/). npm is automatically installed when you install Node.js or a Node.js version manager.
+1. An IDE or code editor of your choice, e.g. [AWS Cloud9](https://console.aws.amazon.com/cloud9) or [Visual Studio Code](https://code.visualstudio.com/).
 
-## Steps
+# Steps
 
-**[Section 1: Establish a project and install its dependencies](#section1)**
+### [Section 1: Establish a project and install its dependencies](#section1)
 
 1. [Create the project directory](#step1)
 1. [Initialize the project package](#step2)
 1. [Install development dependencies](#step3)
 1. [Install runtime dependencies](#step4)
 
-**[Section 2: Create project files and their content](#section2)**
+### [Section 2: Create project files and content](#section2)
 
-5. [Create a webpack configuration file](#step5)
+5. [Create a Typescript configuration file](#step-create-typescript-config)
+1. [Edit the Typescript configuration file](#step6)
+1. [Create a webpack configuration file](#step5)
 1. [Edit the webpack configuration file](#step6)
 1. [Edit the `package.json` file](#step7)
 1. [Create a HTML template file](#step8)
@@ -28,14 +30,14 @@ Before you begin, verify that your development environment has the minimum versi
 1. [Create the application entry-point file](#step11)
 1. [Edit the application entry-point file](#step12)
 
-**[Section 3: Build and run the application](#section3)**
+### [Section 3: Build and run the application](#section3)
 
 13. [Start the development server](#step13)
 1. [Test the application](#step14)
 
 <a id="section1"></a>
 
-### Section 1: Establish a project and install its dependencies
+## Section 1: Establish a project and install its dependencies
 
 After completing this section, your project structure should be:
 
@@ -47,7 +49,7 @@ After completing this section, your project structure should be:
 
 <a id="step1"></a>
 
-**1. Create the project directory**
+### 1. Create the project directory
 
 ```shell
 mkdir myapp && cd myapp
@@ -55,7 +57,7 @@ mkdir myapp && cd myapp
 
 <a id="step2"></a>
 
-**2. Initialize the project package**
+### 2. Initialize the project package
 
 For more information about npm or how to use it, visit the [npm documentation site](https://docs.npmjs.com).
 
@@ -65,7 +67,7 @@ npm init -y
 
 <a id="step3"></a>
 
-**3. Install development dependencies**
+### 3. Install development dependencies
 
 ```shell
 npm install -D \
@@ -81,7 +83,7 @@ npm install -D \
 
 <a id="step4"></a>
 
-**4. Install runtime dependencies**
+### 4. Install runtime dependencies
 
 ```shell
 npm install -S react react-dom
@@ -89,7 +91,7 @@ npm install -S react react-dom
 
 <a id="section2"></a>
 
-### Section 2: Create project files and their content
+## Section 2: Create project files and content
 
 After completing this section, your project structure should be:
 
@@ -105,7 +107,7 @@ After completing this section, your project structure should be:
 
 <a id="step5"></a>
 
-**5. Create a webpack configuration file**
+### 5. Create a webpack configuration file
 
 ```shell
 touch webpack.config.js
@@ -113,7 +115,7 @@ touch webpack.config.js
 
 <a id="step6"></a>
 
-**6. Edit the webpack configuration file**
+### 6. Edit the webpack configuration file
 
 Open `webpack.config.js`, paste the following configuration code, and save.
 
@@ -191,7 +193,7 @@ export default {
 
 <a id="step7"></a>
 
-**7. Edit the `package.json` file**
+### 7. Edit the `package.json` file
 
 Open `package.json`, add the following properties, and save.
 
@@ -250,7 +252,7 @@ At this point, your `package.json` should be similar to following (package versi
 
 <a id="step8"></a>
 
-**8. Create a HTML template file**
+### 8. Create a HTML template file
 
 ```shell
 touch index.html
@@ -258,7 +260,7 @@ touch index.html
 
 <a id="step9"></a>
 
-**9. Edit the HTML template file**
+### 9. Edit the HTML template file
 
 Open `index.html`, paste the following HTML code, and save.
 
@@ -278,7 +280,7 @@ Open `index.html`, paste the following HTML code, and save.
 
 <a id="step10"></a>
 
-**10. Create the application source directory**
+### 10. Create the application source directory
 
 ```shell
 mkdir src
@@ -286,7 +288,7 @@ mkdir src
 
 <a id="step11"></a>
 
-**11. Create an application entry-point file**
+### 11. Create an application entry-point file
 
 ```shell
 touch src/index.tsx
@@ -294,7 +296,7 @@ touch src/index.tsx
 
 <a id="step12"></a>
 
-**12. Edit the application entry-point file**
+### 12. Edit the application entry-point file
 
 Open `index.tsx`, paste the following React code, and save.
 
@@ -310,11 +312,11 @@ if (element) {
 
 <a id="section3"></a>
 
-### Section 3: Build and run the application
+## Section 3: Build and run the application
 
 <a id="step13"></a>
 
-**13. Start the development server**
+### 13. Start the development server
 
 The development server will start and run the application on port `8080`.
 
@@ -324,7 +326,7 @@ npm run dev
 
 <a id="step14"></a>
 
-**14. Test the application**
+### 14. Test the application
 
 Navigate to [https://localhost:8080](https://localhost:8080). Your browser should display "Hello world!"
 
