@@ -173,7 +173,7 @@ Open `src/styles.css`, paste the following CSS code, and save the file.
 
 Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
 
-**NOTE: You must update the "__FILL_IN__" placeholder values with those specific to your AWS account session credentials and TwinMaker project.**
+**NOTE: You must update the `__FILL_IN__` placeholder values with those specific to your AWS account credentials and TwinMaker project.**
 
 ```tsx
 import { createRoot } from 'react-dom/client';
