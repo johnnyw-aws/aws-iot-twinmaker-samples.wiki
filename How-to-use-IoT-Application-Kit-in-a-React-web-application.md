@@ -1,6 +1,6 @@
 This tutorial explains how to use [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit) in a [React](https://react.dev/) web application.
 
-IoT AppKit is an open-source library for building industrial IoT web applications.
+IoT AppKit is an open-source library that offers a variety of React components and a TwinMaker data source specifically developed to enable your IoT and digital twin applications.
 
 # Prerequisites
 
@@ -50,7 +50,7 @@ In this section, you will learn about implementing IoT AppKit and build a basic 
 
 ### Installing IoT AppKit packages
 
-IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements. The library offers a variety of React components and a TwinMaker data source specifically developed to enable your IoT and digital twin applications.
+IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements.
 
 ```shell
 npm install -S \
