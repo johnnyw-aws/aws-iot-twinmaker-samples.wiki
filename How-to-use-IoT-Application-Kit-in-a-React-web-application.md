@@ -19,8 +19,8 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 **[Topic 1: Build a basic IoT AppKit application](#section1)**
 
 - [Installing IoT AppKit packages](#step1)
-- [Creating TwinMaker history queries](#step2)
-- [Creating time series queries](#step3)
+- [Creating a TwinMaker history query](#step2)
+- [Creating a time series query](#step3)
 - [Importing IoT AppKit styles](#step4)
 - [Understanding `WebglContext`](#step5)
 - [Putting it all together](#step6)
@@ -56,9 +56,9 @@ npm install -S \
 
 <a id="step2"></a>
 
-### Creating TwinMaker history queries
+### Creating a TwinMaker history query
 
-You create TwinMaker history queries for the properties on TwinMaker entities you wish to query for latest and historical values.
+You create a TwinMaker entity history query by defining an object of type `TwinMakerEntityHistoryQuery` that specifies one or more properties of a TwinMaker entity that you wish to query for latest and historical values.
 
 ```tsx
 import type { TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
@@ -76,9 +76,9 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
 
 <a id="step3"></a>
 
-### Creating time series queries
+### Creating a time series query
 
-You create time series queries from TwinMaker entity history queries. The time series queries are the queries passed to the IoT AppKit visualization components.
+You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query is the type of query provided to IoT AppKit visualization components. 
 
 ```tsx
 import { initialize } from '@iot-app-kit/source-iottwinmaker';
