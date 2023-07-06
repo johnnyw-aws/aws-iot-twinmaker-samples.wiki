@@ -83,11 +83,11 @@ After completing this section, your project structure should be:
 ```diff
   myapp
   |- node_modules/
-  |- package-lock.json
-  |- packge.json
-+ |- index.html
 + |- src/
 +   |- index.tsx
++ |- index.html
+  |- package-lock.json
+  |- packge.json
 + |- tsconfig.json
 + |- webpack.config.js
 ```
