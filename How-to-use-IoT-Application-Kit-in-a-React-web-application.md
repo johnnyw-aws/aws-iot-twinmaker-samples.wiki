@@ -18,18 +18,18 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 **[Topic 1: Build a basic IoT AppKit application](#section1)**
 
-- [Installing IoT AppKit packages](#step1) 
-- [Creating TwinMaker history queries](#step2) 
-- [Creating time series queries](#step3) 
-- [Importing IoT AppKit styles](#step4) 
-- [Understanding `WebglContext`](#step5) 
-- [Putting it all together](#step6) 
+- [Installing IoT AppKit packages](#step1)
+- [Creating TwinMaker history queries](#step2)
+- [Creating time series queries](#step3)
+- [Importing IoT AppKit styles](#step4)
+- [Understanding `WebglContext`](#step5)
+- [Putting it all together](#step6)
 
 **[Topic 2: IoT AppKit components](#section2)**
 
-- The `LineChart` component 
-- The `SceneViewer` component 
-- The `TimeSync` component 
+- The `LineChart` component
+- The `SceneViewer` component
+- The `TimeSync` component
 
 **[Topic 3: IoT AppKit React hooks](#section3)**
 
@@ -104,7 +104,7 @@ import '@iot-app-kit/components/styles.css';
 
 `WebglContext` is a WebGL context provider. It creates the `<canvas>` target element that IoT AppKit visualization components use to render time series data.
 
-**NOTE: This component is required and should be imported and used one time as a child of your root-level component.**
+**NOTE: This component is required and should be imported and used one time as a child of your root-level component**
 
 ```tsx
 import { WebglContext } from '@iot-app-kit/react-components';
@@ -127,7 +127,7 @@ Let's build a basic IoT application that will display a line chart and visualize
 
 Using your React starter project:
 
-1. Install the IoT AppKit dependencies.
+**1. Install the IoT AppKit dependencies**
 
 ```shell
 npm install -S \
@@ -136,13 +136,15 @@ npm install -S \
   @iot-app-kit/source-iottwinmaker
 ```
 
-2. Create a CSS file.
+**2. Create a CSS file**
 
 ```shell
 touch src/styles.css
 ```
 
-3. Open the `src/styles.css` file, paste the following CSS code, and save the file.
+**3. Edit the the CSS file**
+
+Open `src/styles.css`, paste the following CSS code, and save the file.
 
 ```css
 /* Set the application container to the size of the browser viewport and center the content */
@@ -162,7 +164,11 @@ touch src/styles.css
 }
 ```
 
-4. Open the `src/index.tsx` file, delete the existing code, paste the following React code, and save the file. **NOTE: You must update the placeholder values with those specific to your AWS account and TwinMaker project.**
+**4. Edit the application entry-point file**
+
+Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
+
+**NOTE: You must update the placeholder values with those specific to your AWS account and TwinMaker project.**
 
 ```tsx
 import { createRoot } from 'react-dom/client';
@@ -223,13 +229,15 @@ function App() {
 }
 ```
 
-5. Start your development server.
+**5. Start your development server**
 
 ```shell
 npm run dev
 ```
 
-6. Test your application. It will look similar to this view but with your property name and data.
+**6. Test your application**
+
+Navigate to `https://localhost:8080`. Your application will look similar to this view but with your property name and data.
 
 ![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
 
