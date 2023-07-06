@@ -1,8 +1,8 @@
-This tutorial explains how to create a basic React web application. To provide an enhanced development experience and tooling, the project is configured to use [Typescript](https://www.typescriptlang.org/) for type safety and [webpack](https://webpack.js.org/) for building and bundling the application code.
+This tutorial explains how to create a basic React web application. To provide an enhanced development experience and tooling, the project is configured to use [TypeScript](https://www.typescriptlang.org/) for type safety and [webpack](https://webpack.js.org/) for building and bundling the application code.
 
 # Prerequisites
 
-Before you begin, verify that your development environment has the minimum versions of Node.js and npm and an IDE or simple code editor installed.
+Before you begin, verify that your development environment has the minimum versions of Node.js, npm, and an IDE or simple code editor installed.
 
 1. [Node.js 16+](https://nodejs.org). **npm recommends using a Node version manager, e.g. [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.**
 1. [npm 8+](https://www.npmjs.com/). npm is automatically installed when you install Node.js or a Node.js version manager.
@@ -10,32 +10,26 @@ Before you begin, verify that your development environment has the minimum versi
 
 # Steps
 
-### [Section 1: Establish a project and install its dependencies](#section1)
+**[Section 1: Establish a project and install its dependencies](#section-1-establish-a-project-and-install-its-dependencies)**
 
-1. [Create the project directory](#step1)
-1. [Initialize the project package](#step2)
-1. [Install development dependencies](#step3)
-1. [Install runtime dependencies](#step4)
+- [Create the project directory](#create-the-project-directory)
+- [Initialize the project package](#initialize-the-project-package)
+- [Install development dependencies](#install-development-dependencies)
+- [Install runtime dependencies](#install-runtime-dependencies)
 
-### [Section 2: Create project files and content](#section2)
+**[Section 2: Create project files and content](#section-2-create-project-files-and-content)**
 
-5. [Create a Typescript configuration file](#step-create-typescript-config)
-1. [Edit the Typescript configuration file](#step6)
-1. [Create a webpack configuration file](#step5)
-1. [Edit the webpack configuration file](#step6)
-1. [Edit the `package.json` file](#step7)
-1. [Create a HTML template file](#step8)
-1. [Edit the HTML template file](#step9)
-1. [Create the application source directory](#step10)
-1. [Create the application entry-point file](#step11)
-1. [Edit the application entry-point file](#step12)
+- [Create the TypeScript configuration file](#create-the-typescript-configuration-file)
+- [Create the webpack configuration file](#create-the-webpack-configuration-file)
+- [Edit the package file](#edit-the-package-file)
+- [Create the HTML template file](#create-the-html-template-file)
+- [Create the application source directory](#create-the-application-source-directory)
+- [Create the application entry-point file](#create-the-application-entry-point-file)
 
-### [Section 3: Build and run the application](#section3)
+**[Section 3: Build and run the application](#section-3-build-and-run-the-application)**
 
-13. [Start the development server](#step13)
-1. [Test the application](#step14)
-
-<a id="section1"></a>
+- [Start the development server](#start-the-development-server)
+- [Test the application](#test-the-application)
 
 ## Section 1: Establish a project and install its dependencies
 
@@ -47,17 +41,13 @@ After completing this section, your project structure should be:
 + |- packge.json
 ```
 
-<a id="step1"></a>
-
-### 1. Create the project directory
+### Create the project directory
 
 ```shell
 mkdir myapp && cd myapp
 ```
 
-<a id="step2"></a>
-
-### 2. Initialize the project package
+### Initialize the project package
 
 For more information about npm or how to use it, visit the [npm documentation site](https://docs.npmjs.com).
 
@@ -65,9 +55,7 @@ For more information about npm or how to use it, visit the [npm documentation si
 npm init -y
 ```
 
-<a id="step3"></a>
-
-### 3. Install development dependencies
+### Install development dependencies
 
 ```shell
 npm install -D \
@@ -76,20 +64,16 @@ npm install -D \
   babel-loader css-loader style-loader \
   html-webpack-plugin mini-css-extract-plugin \
   sass sass-loader \
-  typescript typescript-plugin-css-modules \
+  typescript \
   path \
   @types/react-dom
 ```
 
-<a id="step4"></a>
-
-### 4. Install runtime dependencies
+### Install runtime dependencies
 
 ```shell
 npm install -S react react-dom
 ```
-
-<a id="section2"></a>
 
 ## Section 2: Create project files and content
 
@@ -102,24 +86,60 @@ After completing this section, your project structure should be:
 + |- index.html
 + |- src/
 +   |- index.tsx
++ |- tsconfig.json
 + |- webpack.config.js
 ```
 
-<a id="step5"></a>
+### Create the TypeScript configuration file
 
-### 5. Create a webpack configuration file
+Create the file.
+
+```shell
+touch tsconfig.json
+```
+
+Open `tsconfig.json`, paste the following configuration code, and save.
+
+For more information about TypeScript, its configuration, or how to use it, visit the [TypeScript documentation site](https://www.typescriptlang.org/docs/).
+
+```json
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "useDefineForClassFields": true,
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "esModuleInterop": false,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": true,
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": false,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "outDir": "./dist/"
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}
+```
+
+### Create the webpack configuration file
+
+Create the file.
 
 ```shell
 touch webpack.config.js
 ```
 
-<a id="step6"></a>
-
-### 6. Edit the webpack configuration file
-
 Open `webpack.config.js`, paste the following configuration code, and save.
 
-For more information about webpack or how to use it, visit the [webpack documentation site](https://webpack.js.org/concepts/).
+For more information about webpack, its configuration, or how to use it, visit the [webpack documentation site](https://webpack.js.org/concepts/).
 
 ```js
 import HtmlWebpackPlugin from 'html-webpack-plugin';
@@ -160,18 +180,12 @@ export default {
       },
       {
         test: /\.css$/i,
-        use: [
-          'style-loader',
-          {
-            loader: 'css-loader',
-            options: { modules: { auto: true } },
-          },
-        ],
+        use: ['style-loader', 'css-loader'],
       },
       {
         test: /\.s[ac]ss$/i,
-        use: ['style-loader', 'css-loader', 'sass-loader']
-      }
+        use: ['style-loader', 'css-loader', 'sass-loader'],
+      },
     ],
   },
 
@@ -191,9 +205,7 @@ export default {
 };
 ```
 
-<a id="step7"></a>
-
-### 7. Edit the `package.json` file
+### Edit the package file
 
 Open `package.json`, add the following properties, and save.
 
@@ -209,7 +221,7 @@ Open `package.json`, add the following properties, and save.
 }
 ```
 
-At this point, your `package.json` should be similar to following (package version numbers may vary):
+At this point, your `package.json` should be similar to following example (package versions may vary).
 
 ```json
 {
@@ -250,17 +262,13 @@ At this point, your `package.json` should be similar to following (package versi
 }
 ```
 
-<a id="step8"></a>
+### Create the HTML template file
 
-### 8. Create a HTML template file
+Create the file.
 
 ```shell
 touch index.html
 ```
-
-<a id="step9"></a>
-
-### 9. Edit the HTML template file
 
 Open `index.html`, paste the following HTML code, and save.
 
@@ -278,25 +286,19 @@ Open `index.html`, paste the following HTML code, and save.
 </html>
 ```
 
-<a id="step10"></a>
-
-### 10. Create the application source directory
+### Create the application source directory
 
 ```shell
 mkdir src
 ```
 
-<a id="step11"></a>
+### Create the application entry-point file
 
-### 11. Create an application entry-point file
+Create the file.
 
 ```shell
 touch src/index.tsx
 ```
-
-<a id="step12"></a>
-
-### 12. Edit the application entry-point file
 
 Open `index.tsx`, paste the following React code, and save.
 
@@ -310,29 +312,25 @@ if (element) {
 }
 ```
 
-<a id="section3"></a>
-
 ## Section 3: Build and run the application
 
-<a id="step13"></a>
+### Start the development server
 
-### 13. Start the development server
+The development server is configured to run the application on port `8080`.
 
-The development server will start and run the application on port `8080`.
+For more information about the development server and its configuration options, visit the [webpack documentation site](https://webpack.js.org/configuration/dev-server/#devserver).
 
 ```shell
 npm run dev
 ```
 
-<a id="step14"></a>
+### Test the application
 
-### 14. Test the application
-
-Navigate to [https://localhost:8080](https://localhost:8080). Your browser should display "Hello world!"
+Navigate to [https://localhost:8080](https://localhost:8080). Your browser should display "Hello world!" <small>[See note](#test-note)</small>
 
 ![hello-world-view](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/565e3135-1e03-4915-a47a-1728837cd6e4)
 
+<a id="test-note"></a>
 **NOTE: The development server creates a self-signed SSL certificate. If your browser warns you of this, accept the "Potential Security Risk Ahead" warning and proceed to the application.**
 
 ![browser-warning](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/f9a0aa71-e401-4879-882f-b38bcebd606b)
-
