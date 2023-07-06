@@ -435,6 +435,6 @@ npm run dev
 
 **5. Test your application**
 
-Navigate to [https://localhost:8080](https://localhost:8080). Your application will look similar to this view but with your property data.
+Navigate to [https://localhost:8080](https://localhost:8080). Your application should look similar to this view.
 
 ![iot-dashboard](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/d7676278-3174-48e7-9928-e020db80741e)
