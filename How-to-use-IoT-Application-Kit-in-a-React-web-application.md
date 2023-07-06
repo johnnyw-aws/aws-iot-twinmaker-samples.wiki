@@ -13,36 +13,39 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 1. A TwinMaker Entity. If you already have an AWS IoT TwinMaker Entity set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
 1. Minimum versions of Node.js, npm, and an IDE or simple code editor installed.
-    - [Node.js 16+](https://nodejs.org). **npm recommends using a Node version manager, e.g. [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.**
-    - [npm 8+](https://www.npmjs.com/). npm is automatically installed when you install Node.js or a Node.js version manager.
-    - An IDE or code editor of your choice, e.g. [AWS Cloud9](https://console.aws.amazon.com/cloud9) or [Visual Studio Code](https://code.visualstudio.com/).
+
+   - [Node.js 16+](https://nodejs.org). **npm recommends using a Node version manager, e.g. [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.**
+
+   - [npm 8+](https://www.npmjs.com/). npm is automatically installed when you install Node.js or a Node.js version manager.
+
+   - An IDE or code editor of your choice, e.g. [AWS Cloud9](https://console.aws.amazon.com/cloud9) or [Visual Studio Code](https://code.visualstudio.com/).
 
 1. A React starter project. To ensure your project is properly configured for this tutorial, follow the instructions in the [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack) tutorial to create a basic React project with the required dependencies and configuration.
 
 # Topics
 
-**[Topic 1: Build a basic IoT AppKit application](#section1)**
+**[Topic 1: Build a basic IoT AppKit application](#topic-1-build-a-basic-iot-appkit-application)**
 
-- [Installing IoT AppKit packages](#step1)
-- [Creating a TwinMaker history query](#step2)
-- [Creating a time series query](#step3)
-- [Importing IoT AppKit styles](#step4)
-- [Understanding `WebglContext`](#step5)
-- [Putting it all together](#step6)
+- [Installing IoT AppKit packages](#installing-iot-appkit-packages)
+- [Creating a TwinMaker history query](#creating-a-twinmaker-history-query)
+- [Creating a time series query](#creating-a-time-series-query)
+- [Importing IoT AppKit styles](#importing-iot-appkit-styles)
+- [Understanding `WebglContext`](#understanding-webglcontext)
+- [Putting it all together](#putting-it-all-together)
 
-**[Topic 2: IoT AppKit components](#section2)**
+**[Topic 2: IoT AppKit components](#topic-2-iot-appkit-components)**
 
 - The `StatusTimeline` component
 - The `SceneViewer` component
 - The `TimeSync` component
 
-**[Topic 3: IoT AppKit React hooks](#section3)**
+**[Topic 3: IoT AppKit React hooks](#topic-3-iot-appkit-react-hooks)**
 
 - The `useTimeSeriesData` hook
 
 <a id="section1"></a>
 
-## Topic 1: Build a basic IoT AppKit application 
+## Topic 1: Build a basic IoT AppKit application
 
 In this section, you will learn about implementing IoT AppKit and build a basic IoT-enabled web application to visualize TwinMaker entity data using the `LineChart` React component.
 
@@ -55,7 +58,6 @@ IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-
 ```shell
 npm install -S \
   @iot-app-kit/react-components \
-  @iot-app-kit/scene-composer \
   @iot-app-kit/source-iottwinmaker
 ```
 
@@ -83,7 +85,7 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
 
 ### Creating a time series query
 
-You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query is the type of query provided to IoT AppKit visualization components. 
+You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query is the type of query provided to IoT AppKit visualization components.
 
 ```tsx
 import { initialize } from '@iot-app-kit/source-iottwinmaker';
@@ -137,7 +139,6 @@ Using your React starter project:
 ```shell
 npm install -S \
   @iot-app-kit/react-components \
-  @iot-app-kit/scene-composer \
   @iot-app-kit/source-iottwinmaker
 ```
 
@@ -196,7 +197,8 @@ const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
 const AWS_REGION: string = '__FILL_IN__';
 
 // AWS IoT TwinMaker settings
-const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';Ï
+const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
+Ï;
 const AWS_IOT_TWINMAKER_COMPONENT_NAME: string = '__FILL_IN__';
 const AWS_IOT_TWINMAKER_ENTITY_ID: string = '__FILL_IN__';
 const AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME: string = '__FILL_IN__';
