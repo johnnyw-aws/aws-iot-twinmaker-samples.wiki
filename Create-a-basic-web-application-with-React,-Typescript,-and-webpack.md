@@ -239,8 +239,8 @@ At this point, your `package.json` should be similar to following example (packa
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@babel/core": "^7.22.6",
-    "@babel/preset-env": "^7.22.6",
+    "@babel/core": "^7.22.8",
+    "@babel/preset-env": "^7.22.7",
     "@babel/preset-react": "^7.22.5",
     "@babel/preset-typescript": "^7.22.5",
     "@types/react-dom": "^18.2.6",
@@ -249,9 +249,10 @@ At this point, your `package.json` should be similar to following example (packa
     "html-webpack-plugin": "^5.5.3",
     "mini-css-extract-plugin": "^2.7.6",
     "path": "^0.12.7",
+    "sass": "^1.63.6",
+    "sass-loader": "^13.3.2",
     "style-loader": "^3.3.3",
     "typescript": "^5.1.6",
-    "typescript-plugin-css-modules": "^5.0.1",
     "webpack": "^5.88.1",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^4.15.1"
