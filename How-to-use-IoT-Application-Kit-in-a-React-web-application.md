@@ -50,7 +50,7 @@ In this section, you will learn about implementing IoT AppKit and build a basic 
 
 ### Installing IoT AppKit packages
 
-IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements. The library provides a ready-to-use TwinMaker data source for querying TwinMaker and enabling your IoT and digital twin applications.
+IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements. The library provides a ready-to-use React components and a TwinMaker data source for querying TwinMaker and enabling your IoT and digital twin applications.
 
 ```shell
 npm install -S \
