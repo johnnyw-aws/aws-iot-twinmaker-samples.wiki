@@ -73,6 +73,7 @@ npm install -D \
   webpack webpack-cli webpack-dev-server \
   babel-loader css-loader style-loader \
   html-webpack-plugin mini-css-extract-plugin \
+  sass sass-loader \
   typescript typescript-plugin-css-modules \
   path \
   @types/react-dom
@@ -165,6 +166,10 @@ export default {
           },
         ],
       },
+      {
+        test: /\.s[ac]ss$/i,
+        use: ['style-loader', 'css-loader', 'sass-loader']
+      }
     ],
   },
 
@@ -179,7 +184,7 @@ export default {
   ],
 
   resolve: {
-    extensions: ['.tsx', '.ts', '.js', '.css'],
+    extensions: ['.tsx', '.ts', '.js', '.css', '.scss'],
   },
 };
 ```
