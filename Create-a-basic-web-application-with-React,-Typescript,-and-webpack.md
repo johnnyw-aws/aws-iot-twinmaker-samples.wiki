@@ -37,6 +37,7 @@ After completing this section, your project structure should be:
 
 ```diff
 + myapp
++ |- node_modules/
 + |- package-lock.json
 + |- packge.json
 ```
@@ -81,6 +82,7 @@ After completing this section, your project structure should be:
 
 ```diff
   myapp
+  |- node_modules/
   |- package-lock.json
   |- packge.json
 + |- index.html
