@@ -215,7 +215,8 @@ function App() {
     <>
       <h2>My Line Chart Application</h2>
       <section className="chart">
-        {/* Pass the time series query to the LineChart component and set the time window to 15 minutes from live */}
+        {/* Pass the time series query to the LineChart component
+            and set the time window to 15 minutes from live */}
         <LineChart queries={[timeSeriesDataQuery]} viewport={{ duration: '15m' }} />
       </section>
       <WebglContext />
