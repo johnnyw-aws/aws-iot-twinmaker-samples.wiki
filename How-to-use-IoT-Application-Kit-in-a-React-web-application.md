@@ -188,24 +188,36 @@ import '@iot-app-kit/components/styles.css';
 // Import application styles
 import './styles.css';
 
+// AWS credential settings
+const AWS_CREDENTIALS_ACCESS_KEY_ID: string = '__YOUR_AWS_ACCESS_KEY_ID__';
+const AWS_CREDENTIALS_SECRET_ACCESS_KEY: string = '__YOUR_AWS_SECRET_ACCESS_KEY__';
+const AWS_CREDENTIALS_SESSION_TOKEN: string = '__YOUR_AWS_SESSION_TOKEN__';
+const AWS_REGION: string = '__YOUR_AWS_REGION__';
+const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __YOUR_AWS_CREDENTIALS_EXPIRATION_IN_MS__;
+
+// AWS IoT TwinMaker settings
+const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__YOUR_TWINMAKER_WORKSPACE_NAME__';
+const AWS_IOT_TWINMAKER_ENTITY_ID: string = '__YOUR_TWINMAKER_ENTITY_ID__';
+const AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME: string = '__YOUR_TWINMAKER_ENTITY_PROPERTY_NAME__';
+
 // Initialize the TwinMaker data source
-const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', {
+const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
   awsCredentials: {
-    accessKeyId: '__YOUR_AWS_ACCESS_KEY_ID__',
-    expiration: __YOUR_AWS_CREDENTIALS_EXPIRATION__,
-    secretAccessKey: '__YOUR_AWS_SECRET_ACCESS_KEY__',
-    sessionToken: '__YOUR_AWS_SESSION_TOKEN__',
+    accessKeyId: AWS_CREDENTIALS_ACCESS_KEY_ID,
+    expiration: new Date(AWS_CREDENTIALS_EXPIRATION_IN_MS),
+    secretAccessKey: AWS_CREDENTIALS_SECRET_ACCESS_KEY,
+    sessionToken: AWS_CREDENTIALS_SESSION_TOKEN,
   },
-  awsRegion: '__YOUR_AWS_REGION__',
+  awsRegion: AWS_REGION,
 });
 
 // Create a TwinMaker entity history query
 const historyQuery: TwinMakerEntityHistoryQuery = {
-  componentName: '__YOUR_TWINMAKER_COMPONENT_NAME__',
-  entityId: '__YOUR_TWINMAKER_ENTITY_ID__',
+  componentName: AWS_IOT_TWINMAKER_WORKSPACE_NAME,
+  entityId: AWS_IOT_TWINMAKER_ENTITY_ID,
   properties: [
     {
-      propertyName: '__YOUR_TWINMAKER_ENTITY_PROPERTY_NAME__',
+      propertyName: AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME,
     },
   ],
 };
