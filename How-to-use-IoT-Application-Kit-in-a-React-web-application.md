@@ -188,12 +188,12 @@ import '@iot-app-kit/components/styles.css';
 // Import application styles
 import './styles.css';
 
-// AWS credential settings
+// AWS account settings
 const AWS_CREDENTIALS_ACCESS_KEY_ID: string = '__FILL_IN__';
 const AWS_CREDENTIALS_SECRET_ACCESS_KEY: string = '__FILL_IN__';
 const AWS_CREDENTIALS_SESSION_TOKEN: string = '__FILL_IN__';
-const AWS_REGION: string = '__FILL_IN__';
 const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
+const AWS_REGION: string = '__FILL_IN__';
 
 // AWS IoT TwinMaker settings
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';Ï
