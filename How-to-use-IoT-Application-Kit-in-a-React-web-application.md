@@ -189,16 +189,18 @@ import '@iot-app-kit/components/styles.css';
 import './styles.css';
 
 // AWS credential settings
-const AWS_CREDENTIALS_ACCESS_KEY_ID: string = '__YOUR_AWS_ACCESS_KEY_ID__';
-const AWS_CREDENTIALS_SECRET_ACCESS_KEY: string = '__YOUR_AWS_SECRET_ACCESS_KEY__';
-const AWS_CREDENTIALS_SESSION_TOKEN: string = '__YOUR_AWS_SESSION_TOKEN__';
-const AWS_REGION: string = '__YOUR_AWS_REGION__';
-const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __YOUR_AWS_CREDENTIALS_EXPIRATION_IN_MS__;
+const AWS_CREDENTIALS_ACCESS_KEY_ID: string = 'ASIAXDNCK5OSVQPTL5G2';
+const AWS_CREDENTIALS_SECRET_ACCESS_KEY: string = 'OhIcD+9CX131arPqkFtxdwEKM25WDIrqSp/LsV3A';
+const AWS_CREDENTIALS_SESSION_TOKEN: string =
+  "IQoJb3JpZ2luX2VjEM///////////wEaCXVzLWVhc3QtMSJHMEUCIQCWqMoSYunfUU/yYDA95cr8M6YQBz5x9NODCSl7o5QdpAIgXp4MnQjwhRFafT4XFPW3uafgHUZU8jWo2lFP5cdpwCAqnwIISBAAGgw0ODgzNTYxMTMzMTciDAE2vLoZlbN7qaIcbSr8AUHOtslPAyAYaYIGkot1o1zVLtvo2YoUPuloBRfD2LfHNcE+sIS+MZSvS/bI2Ye+ktvXDxane6/EpaUJnozZPpWkL6/4OL8sf136Q41TK0+8AarH0rWbzNorOEHjS8ILAEeRuIienWxWlSOGH8lKLnWIE1gKULH0uLfU2Jrt3QFi33ALwAYVUa/yP8lP34xz5r9cC30xI7NbFhflJOUhGDMYWLSRWZ5Ep5BwqRDiCCdUzjs/GJKto7UHv+lbZi7hK9p9GAPMhKmel/PBbSnY5L5jTb+VgsFdvwHESNXm3FyG+4OktjUZ0ZCdqktlSS6uCwm17gMbuOBl8aGnQzChnZulBjqdAZFGaZG/MTClxHt4FfODDC5i6Uv2zCffp8PVziSI8gShexuY/oyemeyKDx2enui3vuCK1MY3c4vHiElPl/6bwhAIZ6f8wPIk/FS0PC+YyKmxKH+j1Vp4K8+5uHYAdHqktJjoqgZi/vKAOjbSjEt1bVp0rXOkUJ0S1OxPhnMXpY4VelWfDTqeqiUomh9BLFu1IL7cKvC6G2hSI5KCvUU=";
+const AWS_REGION: string = 'us-east-1';
+const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = 1688696673000;
 
 // AWS IoT TwinMaker settings
-const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__YOUR_TWINMAKER_WORKSPACE_NAME__';
-const AWS_IOT_TWINMAKER_ENTITY_ID: string = '__YOUR_TWINMAKER_ENTITY_ID__';
-const AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME: string = '__YOUR_TWINMAKER_ENTITY_PROPERTY_NAME__';
+const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = 'cookiefactory_demo_v2_0_2';
+const AWS_IOT_TWINMAKER_COMPONENT_NAME: string = 'CookieLineComponent';
+const AWS_IOT_TWINMAKER_ENTITY_ID: string = 'FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298';
+const AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME: string = 'Temperature';
 
 // Initialize the TwinMaker data source
 const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
@@ -213,7 +215,7 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
 
 // Create a TwinMaker entity history query
 const historyQuery: TwinMakerEntityHistoryQuery = {
-  componentName: AWS_IOT_TWINMAKER_WORKSPACE_NAME,
+  componentName: AWS_IOT_TWINMAKER_COMPONENT_NAME,
   entityId: AWS_IOT_TWINMAKER_ENTITY_ID,
   properties: [
     {
