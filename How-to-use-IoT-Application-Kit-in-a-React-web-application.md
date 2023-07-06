@@ -162,7 +162,7 @@ touch src/styles.css
 }
 ```
 
-2. Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
+4. Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
 
    **NOTE: You must update the placeholder values with those specific to your AWS account and TwinMaker project.**
 
@@ -224,6 +224,17 @@ function App() {
   );
 }
 ```
+
+5. Start the development server
+
+```shell
+npm run dev
+```
+
+6. Test your application
+
+Your application will look similar to this view but specific to your property names and data characteristics.
+
 ![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
 
 <a id="section2"></a>
