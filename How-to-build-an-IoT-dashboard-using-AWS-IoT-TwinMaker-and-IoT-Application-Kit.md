@@ -71,13 +71,13 @@ const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 
 ## Set the time span for the dashboard
 
-The dashboard visualizes historical data for a specified amount of time from live (now). For Cookie Factory, set the time span to 15 minutes.
+The dashboard queries historical data for a specified amount of time from live (now). For Cookie Factory, set the time span to 15 minutes.
 
 ```tsx
 const VIEWPORT_TIME_SPAN_IN_MIN = 15;
 ```
 
-IoT AppKit components accept a `DurationViewport`, which allows you set its `duration` property to the aforementioned time span, but only in milliseconds. Convert `VIEWPORT_TIME_SPAN_IN_MIN` to milliseconds and set the `duration` property.
+IoT AppKit components accept a `DurationViewport`, which allows you set its `duration` property to a time span, but only in milliseconds. Convert `VIEWPORT_TIME_SPAN_IN_MIN` to milliseconds and set the `duration` property.
 
 ```tsx
 const VIEWPORT: DurationViewport = { duration: VIEWPORT_TIME_SPAN_IN_MIN * 60 * 1000 };
