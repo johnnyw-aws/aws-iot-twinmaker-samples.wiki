@@ -2,7 +2,7 @@ This tutorial explains how to create a basic React web application. To provide a
 
 # Prerequisites
 
-Before you begin, verify that your development environment has the minimum versions of Node.js, npm, and an IDE or simple code editor installed.
+Before you begin, verify your development environment has the minimum versions of Node.js, npm, and an IDE or simple code editor installed.
 
 1. [Node.js 16+](https://nodejs.org). **npm recommends using a Node version manager, e.g. [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.**
 1. [npm 8+](https://www.npmjs.com/). npm is automatically installed when you install Node.js or a Node.js version manager.
@@ -10,12 +10,12 @@ Before you begin, verify that your development environment has the minimum versi
 
 # Steps
 
-**[Section 1: Establish a project and install its dependencies](#section-1-establish-a-project-and-install-its-dependencies)**
+**[Section 1: Establish a project and its install dependencies](#section-1-establish-a-project-and-install-its-dependencies)**
 
 - [Create the project directory](#create-the-project-directory)
 - [Initialize the project package](#initialize-the-project-package)
-- [Install development dependencies](#install-development-dependencies)
-- [Install runtime dependencies](#install-runtime-dependencies)
+- [Install the development dependencies](#install-the-development-dependencies)
+- [Install the runtime dependencies](#install-the-runtime-dependencies)
 
 **[Section 2: Create project files and content](#section-2-create-project-files-and-content)**
 
@@ -55,7 +55,7 @@ For more information about npm or how to use it, visit the [npm documentation si
 npm init -y
 ```
 
-### Install development dependencies
+### Install the development dependencies
 
 ```shell
 npm install -D \
@@ -69,7 +69,7 @@ npm install -D \
   @types/react-dom
 ```
 
-### Install runtime dependencies
+### Install the runtime dependencies
 
 ```shell
 npm install -S react react-dom
@@ -209,7 +209,7 @@ export default {
 
 Open `package.json`, add the following properties, and save.
 
-```json
+```shell
 {
   ...
   "scripts": {
@@ -326,7 +326,7 @@ npm run dev
 
 ### Test the application
 
-Navigate to [https://localhost:8080](https://localhost:8080). Your browser should display "Hello world!" <small>[See note](#test-note)</small>
+Navigate to [https://localhost:8080](https://localhost:8080). Your browser should display "Hello world!" <sup>[(See note)](#test-note)</sup>
 
 ![hello-world-view](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/565e3135-1e03-4915-a47a-1728837cd6e4)
 
