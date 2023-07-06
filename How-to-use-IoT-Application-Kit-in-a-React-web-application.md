@@ -27,7 +27,7 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 **[Topic 2: IoT AppKit components](#section2)**
 
-- The `LineChart` component
+- The `StatusTimeline` component
 - The `SceneViewer` component
 - The `TimeSync` component
 
