@@ -26,19 +26,13 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 1. Experience building a React application with IoT AppKit. If you would like learn how to build applications with React and IoT AppKit, complete the [How to use IoT Application Kit in a React web application](./how-to-use-iot-application-kit-in-a-react-web-application) tutorial.
 
-# Topics
-
-**[Topic 1: Build a basic IoT dashboard](#topic-1-build-a-basic-iot-dashboard)**
+# Build a basic IoT dashboard
 
 - [Installing IoT AppKit packages](#installing-iot-appkit-packages)
 - [Creating a TwinMaker queries](#creating-a-twinmaker-queries)
 - [Creating the styles](#creating-the-styles)
-- [Creating the React components](#creating-the-react-component)
+- [Creating the React components](#creating-the-react-components)
 - [Putting it all together](#putting-it-all-together)
-
-## Topic 1: Build a basic IoT AppKit application
-
-In this section, you will learn about implementing IoT AppKit and build a basic IoT-enabled web application to visualize TwinMaker entity data using the `LineChart` React component.
 
 ### Installing IoT AppKit packages
 
