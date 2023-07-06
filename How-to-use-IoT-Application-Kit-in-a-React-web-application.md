@@ -224,6 +224,7 @@ function App() {
   );
 }
 ```
+![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
 
 <a id="section2"></a>
 
