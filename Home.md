@@ -8,6 +8,8 @@ After going though this wiki, you will learn how to build up your own 3D models 
 
 ## Architecture
 
+## [Create your AWS account](./Create-your-AWS-account)
+
 ## 3D Management
 
 ### How to build my own factory view? 
