@@ -194,7 +194,6 @@ const AWS_REGION: string = '__FILL_IN__';
 
 // AWS IoT TwinMaker settings
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
-Ï;
 const AWS_IOT_TWINMAKER_COMPONENT_NAME: string = '__FILL_IN__';
 const AWS_IOT_TWINMAKER_ENTITY_ID: string = '__FILL_IN__';
 const AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME: string = '__FILL_IN__';
