@@ -140,11 +140,11 @@ npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 
 **2. Create a CSS file**
 
+Create the file.
+
 ```shell
 touch src/styles.css
 ```
-
-**3. Edit the the CSS file**
 
 Open `src/styles.css`, paste the following CSS code, and save the file.
 
@@ -166,7 +166,7 @@ Open `src/styles.css`, paste the following CSS code, and save the file.
 }
 ```
 
-**4. Edit the application entry-point file**
+**3. Edit the application entry-point file**
 
 Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
 
@@ -245,13 +245,13 @@ function App() {
 }
 ```
 
-**5. Start your development server**
+**4. Start your development server**
 
 ```shell
 npm run dev
 ```
 
-**6. Test your application**
+**5. Test your application**
 
 Navigate to [https://localhost:8080](https://localhost:8080). Your application will look similar to this view but with your property data.
 
