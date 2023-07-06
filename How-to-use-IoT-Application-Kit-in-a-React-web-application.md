@@ -56,9 +56,7 @@ In this section, you will learn about implementing IoT AppKit and build a basic 
 IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements.
 
 ```shell
-npm install -S \
-  @iot-app-kit/react-components \
-  @iot-app-kit/source-iottwinmaker
+npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
 <a id="step2"></a>
@@ -137,9 +135,7 @@ Using your React starter project:
 **1. Install the IoT AppKit dependencies**
 
 ```shell
-npm install -S \
-  @iot-app-kit/react-components \
-  @iot-app-kit/source-iottwinmaker
+npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
 **2. Create a CSS file**
