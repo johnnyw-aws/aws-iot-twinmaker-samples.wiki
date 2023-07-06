@@ -164,17 +164,22 @@ touch src/styles.css
 
 2. Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
 
-   **NOTE: You must update the placeholder values with values specific to your account and TwinMaker project.**
+   **NOTE: You must update the placeholder values with values specific to your account and TwinMaker project. **
 
 ```tsx
 import { createRoot } from 'react-dom/client';
 
+// Import IoT AppKit dependencies
 import { LineChart, WebglContext } from '@iot-app-kit/react-components';
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 
+// Import IoT AppKit styles
 import '@iot-app-kit/components/styles.css';
+
+// Import application styles
 import './styles.css';
 
+// Initialize the TwinMaker data source
 const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', {
   awsCredentials: {
     accessKeyId: '__YOUR_AWS_ACCESS_KEY_ID__',
@@ -185,6 +190,7 @@ const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', {
   awsRegion: '__YOUR_AWS_REGION__',
 });
 
+// Create a TwinMaker entity history query
 const historyQuery: TwinMakerEntityHistoryQuery = {
   componentName: '__YOUR_TWINMAKER_COMPONENT_NAME__',
   entityId: '__YOUR_TWINMAKER_ENTITY_ID__',
@@ -195,6 +201,7 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
   ],
 };
 
+// Create a time series query
 const timeSeriesDataQuery = query.timeSeriesData(historyQuery);
 
 const element = document.getElementById('app');
@@ -208,6 +215,7 @@ function App() {
     <>
       <h2>My Line Chart Application</h2>
       <section className="chart">
+        {/* Pass the time series query to the LineChart component and set the time window to 15 minutes from live */}
         <LineChart queries={[timeSeriesDataQuery]} viewport={{ duration: '15m' }} />
       </section>
       <WebglContext />
