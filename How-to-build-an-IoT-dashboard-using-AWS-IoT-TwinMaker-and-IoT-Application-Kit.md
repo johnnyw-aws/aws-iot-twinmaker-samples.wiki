@@ -56,6 +56,8 @@ import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/sourc
 
 ## Set your AWS credentials
 
+Update the `__FILL_IN__` placeholder values with those specific to your AWS account credentials.
+
 ```tsx
 const AWS_CREDENTIALS_ACCESS_KEY_ID: string = '__FILL_IN__';
 const AWS_CREDENTIALS_SECRET_ACCESS_KEY: string = '__FILL_IN__';
@@ -65,19 +67,21 @@ const AWS_REGION: string = '__FILL_IN__';
 ```
 ## Set your AWS IoT TwinMaker workspace name
 
+Update the `__FILL_IN__` placeholder value with that specific to your TwinMaker workspace.
+
 ```tsx
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 ```
 
 ## Set the time span for the dashboard
 
-The dashboard queries historical data for a specified amount of time from live (now). For Cookie Factory, set the time span to 15 minutes.
+This Cookie Factory dashbaord queries historical data for a specified amount of time from live (now). Set the time span to 15 minutes.
 
 ```tsx
 const VIEWPORT_TIME_SPAN_IN_MIN = 15;
 ```
 
-IoT AppKit components accept a `DurationViewport`, which allows you set its `duration` property to a time span, but only in milliseconds. Convert `VIEWPORT_TIME_SPAN_IN_MIN` to milliseconds and set the `duration` property.
+IoT AppKit components accept a `DurationViewport` for setting a time span, but only in milliseconds. Convert `VIEWPORT_TIME_SPAN_IN_MIN` to milliseconds and set the viewport `duration` property.
 
 ```tsx
 const VIEWPORT: DurationViewport = { duration: VIEWPORT_TIME_SPAN_IN_MIN * 60 * 1000 };
@@ -135,9 +139,9 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
 
 ## Create the TwinMaker queries
 
-To retrieve data from TwinMaker using IoT AppKit, create TwinMaker entity history queries for the entities and properties of interest. From those history queries, generate the time series queries that the IoT AppKit components will actually use to fetch data.
+To retrieve data from TwinMaker using IoT AppKit, create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. From those history queries, generate the time series queries (`TimeSeriesDataQuery`) that the IoT AppKit components will actually use to fetch data.
 
-For the Freezer Tunnel, first create the entity history query for the properties `AlarmMessage`, `Temperature`, and `Speed` as defined on the `CookieLineComponent` component.
+For the Cookie Factory dashboard, first create the entity history query for the Freezer Tunnel properties `AlarmMessage`, `Temperature`, and `Speed` as defined on the `CookieLineComponent` component.
 
 ```tsx
 const historyQuery: TwinMakerEntityHistoryQuery = {
