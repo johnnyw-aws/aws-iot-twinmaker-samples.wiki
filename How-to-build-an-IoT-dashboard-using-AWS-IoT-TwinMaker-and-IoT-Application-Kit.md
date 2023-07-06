@@ -49,7 +49,8 @@ npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 
 ```tsx
 import { createRoot } from 'react-dom/client';
-import { LineChart, WebglContext } from '@iot-app-kit/react-components';
+import type { DurationViewport, StyleSettingsMap, Threshold } from '@iot-app-kit/core';
+import { LineChart, StatusTimeline, TimeSync, WebglContext } from '@iot-app-kit/react-components';
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 ```
 
