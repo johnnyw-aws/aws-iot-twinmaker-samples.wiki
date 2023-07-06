@@ -237,7 +237,7 @@ npm run dev
 
 **6. Test your application**
 
-Navigate to `https://localhost:8080`. Your application will look similar to this view but with your property name and data.
+Navigate to [https://localhost:8080](https://localhost:8080). Your application will look similar to this view but with your property name and data.
 
 ![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
 
