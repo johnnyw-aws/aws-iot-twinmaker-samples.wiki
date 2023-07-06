@@ -1,4 +1,6 @@
-This tutorial explains how to build an IoT dashboard application in [React](https://react.dev/) using [IoT TwinMaker](https://console.aws.amazon.com/iottwinmaker) and [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit).
+This tutorial explains how to build an IoT dashboard application in [React](https://react.dev/) using [AWS IoT TwinMaker](https://console.aws.amazon.com/iottwinmaker) and [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit).
+
+AWS IoT TwinMaker is an AWS IoT service that you can use to build operational digital twins of physical and digital systems.
 
 IoT AppKit is an open-source library that offers a variety of React components and a TwinMaker data source specifically developed to enable your IoT and digital twin applications.
 
