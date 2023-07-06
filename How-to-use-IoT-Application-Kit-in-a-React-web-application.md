@@ -68,7 +68,7 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
   entityId: 'MyEntity',
   properties: [
     {
-      propertyName: 'MyProperty1',
+      propertyName: 'MyProperty',
     },
   ],
 };
