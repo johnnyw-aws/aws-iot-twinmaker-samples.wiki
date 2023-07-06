@@ -164,7 +164,7 @@ touch src/styles.css
 
 2. Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
 
-   **NOTE: You must update the placeholder values with values specific to your account and TwinMaker project.**
+   **NOTE: You must update the placeholder values with values specific to your AWS account and TwinMaker project.**
 
 ```tsx
 import { createRoot } from 'react-dom/client';
