@@ -22,36 +22,23 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
    - An IDE or code editor of your choice, e.g. [AWS Cloud9](https://console.aws.amazon.com/cloud9) or [Visual Studio Code](https://code.visualstudio.com/).
 
-1. A React starter project. To ensure your project is properly configured for this tutorial, follow the instructions in the [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack) tutorial to create a basic React project with the required dependencies and configuration.
+1. A React starter project. To ensure your project is properly configured for this tutorial, complete the [Create a basic web application with React, Typescript, and webpack](./create-a-basic-web-application-with-React,-Typescript,-and-webpack) tutorial to create a basic React project with the required dependencies and configuration.
+
+1. Experience building a React application with IoT AppKit. If you would like learn how to build applications with React and IoT AppKit, complete the [How to use IoT Application Kit in a React web application](./how-to-use-iot-application-kit-in-a-react-web-application) tutorial.
 
 # Topics
 
-**[Topic 1: Build a basic IoT AppKit application](#topic-1-build-a-basic-iot-appkit-application)**
+**[Topic 1: Build a basic IoT dashboard](#topic-1-build-a-basic-iot-dashboard)**
 
 - [Installing IoT AppKit packages](#installing-iot-appkit-packages)
-- [Creating a TwinMaker history query](#creating-a-twinmaker-history-query)
-- [Creating a time series query](#creating-a-time-series-query)
-- [Importing IoT AppKit styles](#importing-iot-appkit-styles)
-- [Understanding `WebglContext`](#understanding-webglcontext)
+- [Creating a TwinMaker queries](#creating-a-twinmaker-queries)
+- [Creating the styles](#creating-the-styles)
+- [Creating the React components](#creating-the-react-component)
 - [Putting it all together](#putting-it-all-together)
-
-**[Topic 2: IoT AppKit components](#topic-2-iot-appkit-components)**
-
-- The `StatusTimeline` component
-- The `SceneViewer` component
-- The `TimeSync` component
-
-**[Topic 3: IoT AppKit React hooks](#topic-3-iot-appkit-react-hooks)**
-
-- The `useTimeSeriesData` hook
-
-<a id="section1"></a>
 
 ## Topic 1: Build a basic IoT AppKit application
 
 In this section, you will learn about implementing IoT AppKit and build a basic IoT-enabled web application to visualize TwinMaker entity data using the `LineChart` React component.
-
-<a id="step1"></a>
 
 ### Installing IoT AppKit packages
 
@@ -61,9 +48,7 @@ IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
-<a id="step2"></a>
-
-### Creating a TwinMaker history query
+### Creating a TwinMaker queries
 
 You create a TwinMaker entity history query by defining an object of type `TwinMakerEntityHistoryQuery` that specifies one or more properties of a TwinMaker entity that you wish to query for latest and historical values.
 
@@ -81,9 +66,7 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
 };
 ```
 
-<a id="step3"></a>
-
-### Creating a time series query
+### Creating the styles
 
 You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query is the type of query provided to IoT AppKit visualization components.
 
@@ -95,38 +78,13 @@ const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_NAME__', { ... });
 const timeSeriesQuery = query.timeSeriesData(historyQuery);
 ```
 
-<a id="step4"></a>
-
-### Importing IoT AppKit styles
+### Creating the React components
 
 So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
 
 ```tsx
 import '@iot-app-kit/components/styles.css';
 ```
-
-<a id="step5"></a>
-
-### Understanding `WebglContext`
-
-`WebglContext` is a WebGL context provider. It creates the `<canvas>` target element that IoT AppKit visualization components use to render time series data.
-
-**NOTE: This component is required and should be imported and used one time as a child of your root-level component**
-
-```tsx
-import { WebglContext } from '@iot-app-kit/react-components';
-
-export function App() {
-  return (
-    <>
-      <main>{ ... }</main>
-      <WebglContext />
-    </>
-  );
-}
-```
-
-<a id="step6"></a>
 
 ### Putting it all together
 
@@ -257,11 +215,3 @@ npm run dev
 Navigate to [https://localhost:8080](https://localhost:8080). Your application will look similar to this view but with your property data.
 
 ![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
-
-<a id="section2"></a>
-
-## Topic 2: IoT AppKit components
-
-<a id="section3"></a>
-
-## Topic 3: IoT AppKit React hooks
