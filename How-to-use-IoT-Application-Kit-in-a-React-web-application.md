@@ -1,6 +1,6 @@
 This tutorial explains how to use [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit) in a [React](https://react.dev/) web application.
 
-IoT AppKit is an open-source library for building industrial IoT web applications. 
+IoT AppKit is an open-source library for building industrial IoT web applications.
 
 ## Prerequisites
 
@@ -45,7 +45,7 @@ In this section, you will learn about implementing IoT AppKit and build a basic 
 
 **1. Installing IoT AppKit packages**
 
-IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements. The library provides a ready-to-use TwinMaker data source for querying TwinMaker and enabling your IoT and digital twin applications.  
+IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements. The library provides a ready-to-use TwinMaker data source for querying TwinMaker and enabling your IoT and digital twin applications.
 
 ```shell
 npm install -S \
@@ -63,17 +63,15 @@ You create TwinMaker history queries for the properties on TwinMaker entities yo
 ```tsx
 import type { TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 
-const historyQueries: TwinMakerEntityHistoryQuery[] = [
-  {
-    componentName: 'MyComponent',
-    entityId: 'MyEntity',
-    properties: [
-      {
-        propertyName: 'MyProperty1',
-      },
-    ],
-  },
-];
+const historyQuery: TwinMakerEntityHistoryQuery = {
+  componentName: 'MyComponent',
+  entityId: 'MyEntity',
+  properties: [
+    {
+      propertyName: 'MyProperty1',
+    },
+  ],
+};
 ```
 
 <a id="step3"></a>
@@ -87,7 +85,7 @@ import { initialize } from '@iot-app-kit/source-iottwinmaker';
 
 const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', { ... });
 
-const timeSeriesQueries = query.timeSeriesData(historyQueries);
+const timeSeriesQuery = query.timeSeriesData(historyQuery);
 ```
 
 <a id="step4"></a>
@@ -125,7 +123,7 @@ export function App() {
 
 **6. Putting it all together**
 
-Let's build a basic IoT application that will display a line chart and visualize data for the properties defined in the TwinMaker entity history queries.
+Let's build a basic IoT application that will display a line chart and visualize the last 15 minutes of time series data for the property defined in the TwinMaker entity history query.
 
 Using your React starter project:
 
@@ -138,18 +136,44 @@ npm install -S \
   @iot-app-kit/source-iottwinmaker
 ```
 
-2. Open `src/index.tsx`.
-1. Delete the existing code.
-1. Paste the following code.
+2. Create a CSS file.
+
+```shell
+touch src/styles.css
+```
+
+3.  Open `src/styles.css`, paste the following CSS code, and save the file.
+
+```css
+/* Set the application container to the size of the browser viewport and center the content */
+#app {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Set a size on the chart container so that the IoT AppKit component sizes itself accordingly */
+.chart {
+  width: 90%;
+  height: 40%;
+}
+```
+
+2. Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
+
+   **NOTE: You must update the placeholder values with values specific to your account and TwinMaker project.**
 
 ```tsx
 import { createRoot } from 'react-dom/client';
 
-import type { TimeSeriesDataQuery } from '@iot-app-kit/core';
 import { LineChart, WebglContext } from '@iot-app-kit/react-components';
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 
-import '@iot-app-kit/react-components/styles.css';
+import '@iot-app-kit/components/styles.css';
+import './styles.css';
 
 const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', {
   awsCredentials: {
@@ -161,19 +185,17 @@ const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_ID__', {
   awsRegion: '__YOUR_AWS_REGION__',
 });
 
-const historyQueries: TwinMakerEntityHistoryQuery[] = [
-  {
-    componentName: '__YOUR_TWINMAKER_COMPONENT_NAME__',
-    entityId: '__YOUR_TWINMAKER_ENTITY_ID__',
-    properties: [
-      {
-        propertyName: '__YOUR_TWINMAKER_ENTITY_PROPERTY_NAME__',
-      },
-    ],
-  },
-];
+const historyQuery: TwinMakerEntityHistoryQuery = {
+  componentName: '__YOUR_TWINMAKER_COMPONENT_NAME__',
+  entityId: '__YOUR_TWINMAKER_ENTITY_ID__',
+  properties: [
+    {
+      propertyName: '__YOUR_TWINMAKER_ENTITY_PROPERTY_NAME__',
+    },
+  ],
+};
 
-const timeSeriesQueries: TimeSeriesDataQuery[] = query.timeSeriesData(historyQueries);
+const timeSeriesDataQuery = query.timeSeriesData(historyQuery);
 
 const element = document.getElementById('app');
 
@@ -184,18 +206,15 @@ if (element) {
 function App() {
   return (
     <>
-      <main>
-        <div>My Line Chart Application</div>
-        <LineChart queries={timeSeriesQueries} />
-      </main>
+      <h2>My Line Chart Application</h2>
+      <section className="chart">
+        <LineChart queries={[timeSeriesDataQuery]} viewport={{ duration: '15m' }} />
+      </section>
       <WebglContext />
     </>
   );
 }
 ```
-
-5. Update the AWS-specific values for your account and TwinMaker project.
-1. Save.
 
 <a id="section2"></a>
 
