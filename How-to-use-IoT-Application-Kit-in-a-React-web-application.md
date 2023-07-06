@@ -42,7 +42,7 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 <a id="section1"></a>
 
-## Topic 1: Build a basic IoT AppKit application
+## Topic 1: Build a basic IoT AppKit application 
 
 In this section, you will learn about implementing IoT AppKit and build a basic IoT-enabled web application to visualize TwinMaker entity data using the `LineChart` React component.
 
