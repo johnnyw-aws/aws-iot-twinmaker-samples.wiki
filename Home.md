@@ -26,18 +26,17 @@ After going though this wiki, you will learn how to build up your own 3D models 
 
 ## Data Acquisition 
 
-### How to model my factory and equipment in TwinMaker? 
+### How to model my physical world into TwinMaker? 
 
 * [How to create my workspace in TwinMaker?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-my-workspace-in-TwinMaker%3F)
 
-* [How to create my factory and equipments in the workspace?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
+* [How to create my factory and equipments in workspace?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
 
 ### How to connect my data to my TwinMaker model? 
 
 * [How to connect my data to TwinMaker in general?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-connect-my-data-to-TwinMaker-in-general%3F)
 
-#### How to connect my data in SiteWise? 
-* [How to connect my data in SiteWise?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-connect-my-data-in-SiteWise%3F)
+#### [How to connect my data in SiteWise?](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-connect-my-data-in-SiteWise%3F)
 
 #### [How to connect my document files?](./How-to-connect-my-document-files%3F)
 
