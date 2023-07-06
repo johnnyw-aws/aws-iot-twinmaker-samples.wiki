@@ -2,7 +2,7 @@ This tutorial explains how to use [IoT Application Kit](https://awslabs.github.i
 
 IoT AppKit is an open-source library for building industrial IoT web applications.
 
-## Prerequisites
+# Prerequisites
 
 To work with AWS IoT TwinMaker in this tutorial, you will need:
 
@@ -12,38 +12,38 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 1. A TwinMaker Entity. If you already have an AWS IoT TwinMaker Entity set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
-1. A React starter project. To ensure your project is properly configured for this tutorial, follow the steps detailed in [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack) to create a basic React project with the required dependencies and configuration.
+1. A React starter project. To ensure your project is properly configured for this tutorial, follow the instructions in the [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack) tutorial to create a basic React project with the required dependencies and configuration.
 
-## Steps
+# Topics
 
-**[Section 1: Build a basic IoT AppKit application](#section1)**
+**[Topic 1: Build a basic IoT AppKit application](#section1)**
 
-1. [Installing IoT AppKit packages](#step1)
-1. [Creating TwinMaker history queries](#step2)
-1. [Creating time series queries](#step3)
-1. [Importing IoT AppKit styles](#step4)
-1. [Understanding `WebglContext`](#step5)
-1. [Putting it all together](#step6)
+- [Installing IoT AppKit packages](#step1) 
+- [Creating TwinMaker history queries](#step2) 
+- [Creating time series queries](#step3) 
+- [Importing IoT AppKit styles](#step4) 
+- [Understanding `WebglContext`](#step5) 
+- [Putting it all together](#step6) 
 
-**[Section 2: Explore the IoT AppKit components](#section2)**
+**[Topic 2: IoT AppKit components](#section2)**
 
-3. The `LineChart` component
-1. The `SceneViewer` component
-1. The `TimeSync` component
+- The `LineChart` component 
+- The `SceneViewer` component 
+- The `TimeSync` component 
 
-**[Section 3: Explore the IoT AppKit React hooks](#section3)**
+**[Topic 3: IoT AppKit React hooks](#section3)**
 
-7. The `useTimeSeriesData` hook
+- The `useTimeSeriesData` hook
 
 <a id="section1"></a>
 
-### Section 1: Build a basic IoT AppKit application
+## Topic 1: Build a basic IoT AppKit application
 
 In this section, you will learn about implementing IoT AppKit and build a basic IoT-enabled web application to visualize TwinMaker entity data using the `LineChart` React component.
 
 <a id="step1"></a>
 
-**1. Installing IoT AppKit packages**
+### Installing IoT AppKit packages
 
 IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements. The library provides a ready-to-use TwinMaker data source for querying TwinMaker and enabling your IoT and digital twin applications.
 
@@ -56,7 +56,7 @@ npm install -S \
 
 <a id="step2"></a>
 
-**2. Creating TwinMaker history queries**
+### Creating TwinMaker history queries
 
 You create TwinMaker history queries for the properties on TwinMaker entities you wish to query for latest and historical values.
 
@@ -76,7 +76,7 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
 
 <a id="step3"></a>
 
-**3. Creating time series queries**
+### Creating time series queries
 
 You create time series queries from TwinMaker entity history queries. The time series queries are the queries passed to the IoT AppKit visualization components.
 
@@ -90,7 +90,7 @@ const timeSeriesQuery = query.timeSeriesData(historyQuery);
 
 <a id="step4"></a>
 
-**4. Importing IoT AppKit styles**
+### Importing IoT AppKit styles
 
 So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
 
@@ -100,7 +100,7 @@ import '@iot-app-kit/components/styles.css';
 
 <a id="step5"></a>
 
-**5. Understanding `WebglContext`**
+### Understanding `WebglContext`
 
 `WebglContext` is a WebGL context provider. It creates the `<canvas>` target element that IoT AppKit visualization components use to render time series data.
 
@@ -121,7 +121,7 @@ export function App() {
 
 <a id="step6"></a>
 
-**6. Putting it all together**
+### Putting it all together
 
 Let's build a basic IoT application that will display a line chart and visualize the last 15 minutes of time series data for the property defined in the TwinMaker entity history query.
 
@@ -142,7 +142,7 @@ npm install -S \
 touch src/styles.css
 ```
 
-3.  Open `src/styles.css`, paste the following CSS code, and save the file.
+3. Open the `src/styles.css` file, paste the following CSS code, and save the file.
 
 ```css
 /* Set the application container to the size of the browser viewport and center the content */
@@ -162,9 +162,7 @@ touch src/styles.css
 }
 ```
 
-4. Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
-
-   **NOTE: You must update the placeholder values with those specific to your AWS account and TwinMaker project.**
+4. Open the `src/index.tsx` file, delete the existing code, paste the following React code, and save the file. **NOTE: You must update the placeholder values with those specific to your AWS account and TwinMaker project.**
 
 ```tsx
 import { createRoot } from 'react-dom/client';
@@ -225,22 +223,20 @@ function App() {
 }
 ```
 
-5. Start the development server
+5. Start your development server.
 
 ```shell
 npm run dev
 ```
 
-6. Test your application
-
-Your application will look similar to this view but specific to your property names and data characteristics.
+6. Test your application. It will look similar to this view but with your property name and data.
 
 ![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
 
 <a id="section2"></a>
 
-### Section 2: Explore the IoT AppKit components
+## Topic 2: IoT AppKit components
 
 <a id="section3"></a>
 
-### Section 3: Explore the IoT AppKit React hooks
+## Topic 3: IoT AppKit React hooks
