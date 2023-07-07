@@ -85,7 +85,7 @@ const VIEWPORT_TIME_SPAN_IN_MIN = 15;
 
 IoT AppKit components accept a `DurationViewport` for setting a time span, but in milliseconds. Convert `VIEWPORT_TIME_SPAN_IN_MIN` to milliseconds and set the viewport `duration` property.
 
-To learn more about the IoT AppKit viewport, or how to use it, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/core-viewport--docs).
+To learn more about the IoT AppKit viewport and how to use it, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/core-viewport--docs).
 
 ```tsx
 const VIEWPORT: DurationViewport = { duration: VIEWPORT_TIME_SPAN_IN_MIN * 60 * 1000 };
@@ -93,9 +93,9 @@ const VIEWPORT: DurationViewport = { duration: VIEWPORT_TIME_SPAN_IN_MIN * 60 * 
 
 ## Create styles for the alarm visualization
 
-The IoT AppKit `Threshold` allows you to optionally style the `StatusTimeline` visualization based on the latest value in the data stream.
+The IoT AppKit `Threshold` allows you to optionally style the `StatusTimeline` visualization based on a property's latest value. For the dashboard application, if the `AlarmMessage` property value is "High," it will color the data block red. If the value is "Medium," it will color the data block dark orange. And so forth as shown below.
 
-To learn more about IoT AppKit thresholds, or how to use them, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/core-thresholds--docs).
+To learn more about IoT AppKit thresholds and how to use them, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/core-thresholds--docs).
 
 ```tsx
 const THRESHOLDS: Threshold<'High' | 'Medium' | 'Low' | 'Normal'>[] = [
@@ -124,9 +124,9 @@ const THRESHOLDS: Threshold<'High' | 'Medium' | 'Low' | 'Normal'>[] = [
 
 ## Create styles for the data visualizations
 
-The IoT AppKit `StyleSettingsMap` allows you to optionally style visualization components.
+The IoT AppKit `StyleSettingsMap` allows you to optionally style visualization components. For the dashboard application, the `Temperature` property line chart plot will be teal, and the `Speed` property line chart plot will be purple.
 
-
+To learn more about styling IoT AppKit components and how to use `StyleSettingsMap`, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/core-styles--docs).
 
 ```tsx
 const LINE_CHART_STYLES: StyleSettingsMap = {
