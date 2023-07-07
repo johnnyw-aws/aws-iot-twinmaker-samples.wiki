@@ -24,6 +24,9 @@ To work with TwinMaker in this tutorial, you will need:
 
 1. A React starter project. To ensure your project is properly configured for this tutorial, complete the [Create a basic web application with React, Typescript, and webpack](./create-a-basic-web-application-with-React,-Typescript,-and-webpack) tutorial to create a basic React project with the required dependencies and configuration.
 
+# Goal
+
+Learn how to use IoT AppKit to build IoT-enabled React web applications.
 
 # Topics
 
@@ -36,13 +39,9 @@ To work with TwinMaker in this tutorial, you will need:
 - [Understanding `WebglContext`](#understanding-webglcontext)
 - [Putting it all together](#putting-it-all-together)
 
-**[Topic 2: IoT AppKit components](#topic-2-iot-appkit-components)**
-
-- The `SceneViewer` component
-
 ## Topic 1: Build a basic IoT AppKit application
 
-In this section, you will learn about implementing IoT AppKit and build a basic IoT-enabled web application to visualize TwinMaker entity data using the `LineChart` React component.
+In this section, you will learn about implementing IoT AppKit and using it to build a web application that will visualize Cookie Factory Freezer Tunnel temperature data.
 
 ### Installing IoT AppKit packages
 
@@ -52,19 +51,56 @@ IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
+### Importing IoT AppKit modules
+
+```tsx
+import { LineChart, WebglContext } from '@iot-app-kit/react-components';
+import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
+```
+
+### Importing IoT AppKit styles
+
+So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
+
+```tsx
+import '@iot-app-kit/components/styles.css';
+```
+
+### Setting your AWS credentials
+
+The application will access resources in your AWS account. Update the `__FILL_IN__` placeholder values specific to your AWS account credentials.
+
+```tsx
+const AWS_CREDENTIALS_ACCESS_KEY_ID: string = '__FILL_IN__';
+const AWS_CREDENTIALS_SECRET_ACCESS_KEY: string = '__FILL_IN__';
+const AWS_CREDENTIALS_SESSION_TOKEN: string = '__FILL_IN__';
+const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
+const AWS_REGION: string = '__FILL_IN__';
+```
+
+### Setting your TwinMaker workspace name
+
+The application will use resources created for the Cookie Factory v2 demo. Update the `__FILL_IN__` placeholder value with the name of the TwinMaker workspace you created when deploying the demo.
+
+```tsx
+const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
+```
+
 ### Creating a TwinMaker history query
 
-You create a TwinMaker entity history query by defining an object of type `TwinMakerEntityHistoryQuery` that specifies one or more properties of a TwinMaker entity that you wish to query for latest and historical values.
+To query data from TwinMaker using IoT AppKit, you create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. From those history queries, you generate time series queries (`TimeSeriesDataQuery`) the IoT AppKit components will actually use to fetch data.
+
+For the application, create the entity history query for the Freezer Tunnel property `Temperature` as defined on the `CookieLineComponent` component.
 
 ```tsx
 import type { TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 
 const historyQuery: TwinMakerEntityHistoryQuery = {
-  componentName: 'MyComponent',
-  entityId: 'MyEntity',
+  componentName: 'CookieLineComponent',
+  entityId: 'FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298',
   properties: [
     {
-      propertyName: 'MyProperty',
+      propertyName: 'Temperature',
     },
   ],
 };
@@ -80,14 +116,6 @@ import { initialize } from '@iot-app-kit/source-iottwinmaker';
 const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_NAME__', { ... });
 
 const timeSeriesQuery = query.timeSeriesData(historyQuery);
-```
-
-### Importing IoT AppKit styles
-
-So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
-
-```tsx
-import '@iot-app-kit/components/styles.css';
 ```
 
 ### Understanding `WebglContext`
@@ -111,9 +139,7 @@ export function App() {
 
 ### Putting it all together
 
-Let's build a basic IoT application that will display a line chart and visualize the last 15 minutes of time series data for the property defined in the TwinMaker entity history query.
-
-Using your React starter project:
+Let's build the application! Using your [React starter project](./create-a-basic-web-application-with-React,-Typescript,-and-webpack):
 
 **1. Install the IoT AppKit dependencies**
 
@@ -158,7 +184,7 @@ Open `src/index.tsx`, delete the existing code, paste the following React code, 
 ```tsx
 import { createRoot } from 'react-dom/client';
 
-// Import IoT AppKit dependencies
+// Import IoT AppKit modules and types
 import { LineChart, WebglContext } from '@iot-app-kit/react-components';
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 
@@ -168,18 +194,15 @@ import '@iot-app-kit/components/styles.css';
 // Import application styles
 import './styles.css';
 
-// AWS account settings
+// Your AWS account credentials
 const AWS_CREDENTIALS_ACCESS_KEY_ID: string = '__FILL_IN__';
 const AWS_CREDENTIALS_SECRET_ACCESS_KEY: string = '__FILL_IN__';
 const AWS_CREDENTIALS_SESSION_TOKEN: string = '__FILL_IN__';
 const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
 const AWS_REGION: string = '__FILL_IN__';
 
-// AWS IoT TwinMaker settings
+// Your TwinMaker workspace name
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
-const AWS_IOT_TWINMAKER_COMPONENT_NAME: string = '__FILL_IN__';
-const AWS_IOT_TWINMAKER_ENTITY_ID: string = '__FILL_IN__';
-const AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME: string = '__FILL_IN__';
 
 // Initialize the TwinMaker data source
 const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
@@ -192,18 +215,18 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
   awsRegion: AWS_REGION,
 });
 
-// Create a TwinMaker entity history query
+// Create the TwinMaker entity history query
 const historyQuery: TwinMakerEntityHistoryQuery = {
-  componentName: AWS_IOT_TWINMAKER_COMPONENT_NAME,
-  entityId: AWS_IOT_TWINMAKER_ENTITY_ID,
+  componentName: 'CookieLineComponent',
+  entityId: 'FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298',
   properties: [
     {
-      propertyName: AWS_IOT_TWINMAKER_ENTITY_PROPERTY_NAME,
+      propertyName: 'Temperature',
     },
   ],
 };
 
-// Create a time series query
+// Create the time series query
 const timeSeriesDataQuery = query.timeSeriesData(historyQuery);
 
 const element = document.getElementById('app');
@@ -238,7 +261,3 @@ npm run dev
 Navigate to [https://localhost:8080](https://localhost:8080). Your application will look similar to this view but with your property data.
 
 ![my-line-chart-app](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/2302741/599ce477-7044-40d0-977d-2fed889c623f)
-
-## Topic 2: IoT AppKit components
-
-## Topic 3: IoT AppKit React hooks
