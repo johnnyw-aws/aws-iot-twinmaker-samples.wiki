@@ -399,6 +399,7 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
 const baseHistoryQuery: TwinMakerEntityHistoryQuery = {
   componentName: 'CookieLineComponent',
   entityId: 'FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298',
+  properties: [],
 };
 
 const alarmHistoryQuery: TwinMakerEntityHistoryQuery = {
@@ -411,7 +412,7 @@ const alarmHistoryQuery: TwinMakerEntityHistoryQuery = {
   ],
 };
 
-const dataHistoryQueries: TwinMakerEntityHistoryQuery = [
+const dataHistoryQueries: TwinMakerEntityHistoryQuery[] = [
   {
     ...baseHistoryQuery,
     properties: [
