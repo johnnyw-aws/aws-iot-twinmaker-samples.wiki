@@ -229,7 +229,7 @@ const dataTimeSeriesQueries = dataHistoryQueries.map((dataHistoryQuery) => {
 
 ## Putting it all together
 
-Let's build the Cookie Factory dashboard application! Using your React starter project:
+Let's build the Cookie Factory dashboard application! Using your [React starter project](./Create-a-basic-web-application-with-React-Typescript-and-webpack):
 
 ### 1. Install the IoT AppKit dependencies
 
