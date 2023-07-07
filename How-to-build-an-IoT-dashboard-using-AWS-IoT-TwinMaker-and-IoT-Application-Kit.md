@@ -29,7 +29,7 @@ To work with TwinMaker in this tutorial, you will need:
 # Build an IoT dashboard
 
 - [Install IoT AppKit packages](#install-iot-appkit-packages)
-- [Import React and IoT AppKit modules](#import-react-and-iot-appkit-modules)
+- [Import IoT AppKit modules](#import-react-and-iot-appkit-modules)
 - [Import IoT AppKit styles](#import-iot-appkit-styles)
 - [Set your AWS credentials](#set-your-aws-credentials)
 - [Set your TwinMaker workspace name](#set-your-twinmaker-workspace-name)
@@ -48,10 +48,9 @@ IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
-## Import React and IoT AppKit modules
+## Import IoT AppKit modules
 
 ```tsx
-import { createRoot } from 'react-dom/client';
 import type { DurationViewport, StyleSettingsMap, Threshold } from '@iot-app-kit/core';
 import { LineChart, StatusTimeline, TimeSync, WebglContext } from '@iot-app-kit/react-components';
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
@@ -152,6 +151,8 @@ Before you can query data from TwinMaker, you must initialize the IoT AppKit Twi
 To learn more about the TwinMaker data source and how to use it, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/data-sources-aws-iot-twinmaker--docs).
 
 ```tsx
+import { initialize } from '@iot-app-kit/source-iottwinmaker';
+
 const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
   awsCredentials: {
     accessKeyId: AWS_CREDENTIALS_ACCESS_KEY_ID,
