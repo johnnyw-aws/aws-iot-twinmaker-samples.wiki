@@ -153,7 +153,7 @@ aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourT
 }'
 ```
 ## Clean up
-To 
+If you would like to delete the component from your entity, please follow the steps below:
 
 ### AWS Console
 Step 1: Log into your AWS account Console and select the workspace that you own.
