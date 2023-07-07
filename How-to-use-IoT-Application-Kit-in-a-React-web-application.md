@@ -10,7 +10,7 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
-1. A TwinMaker Entity. If you already have an AWS IoT TwinMaker Entity set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
+1. Cookie Factory v2 demo deployed in your AWS account.
 
 1. Minimum versions of Node.js, npm, and an IDE or simple code editor installed.
 
@@ -21,6 +21,7 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
    - An IDE or code editor of your choice, e.g. [AWS Cloud9](https://console.aws.amazon.com/cloud9) or [Visual Studio Code](https://code.visualstudio.com/).
 
 1. A React starter project. To ensure your project is properly configured for this tutorial, complete the [Create a basic web application with React, Typescript, and webpack](./create-a-basic-web-application-with-React,-Typescript,-and-webpack) tutorial to create a basic React project with the required dependencies and configuration.
+
 
 # Topics
 
