@@ -47,6 +47,8 @@ npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 
 ## Import React and IoT AppKit modules
 
+IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements.
+
 ```tsx
 import { createRoot } from 'react-dom/client';
 import type { DurationViewport, StyleSettingsMap, Threshold } from '@iot-app-kit/core';
