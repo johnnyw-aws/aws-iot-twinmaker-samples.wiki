@@ -1,5 +1,3 @@
-Welcome to the aws-iot-twinmaker-samples wiki!
-
 # Build Out Your Own Twin
 
 This wiki walks you through the process of building a digital twin application using AWS IoT TwinMaker, and how to build your own digital factory. 
