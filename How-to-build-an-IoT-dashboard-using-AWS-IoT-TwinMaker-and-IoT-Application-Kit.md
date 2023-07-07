@@ -12,7 +12,7 @@ To work with TwinMaker in this tutorial, you will need:
 
 1. A TwinMaker workspace. If you already have a TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
-1. **Cookie Factory v2 demo deployed to your AWS account. Resources created for the demo will be used in this tutorial.**
+1. **The Cookie Factory v2 demo deployed to your AWS account. Resources created for the demo will be used in this tutorial.**
 
 1. Minimum versions of Node.js, npm, and an IDE or simple code editor installed.
 
