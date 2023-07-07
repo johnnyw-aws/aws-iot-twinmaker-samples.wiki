@@ -26,7 +26,11 @@ To work with TwinMaker in this tutorial, you will need:
 
 1. Experience building a React application with IoT AppKit. If you would like learn how to build applications with React and IoT AppKit, complete the [How to use IoT Application Kit in a React web application](./how-to-use-iot-application-kit-in-a-react-web-application) tutorial.
 
-# Build an IoT dashboard
+# Goal
+
+Create an IoT dashboard to monitor the Cookie Factory Freezer Tunnel.
+
+# Build a Cookie Factory dashboard using IoT AppKit
 
 - [Install IoT AppKit packages](#install-iot-appkit-packages)
 - [Import IoT AppKit modules](#import-iot-appkit-modules)
@@ -225,7 +229,7 @@ const dataTimeSeriesQueries = dataHistoryQueries.map((dataHistoryQuery) => {
 
 ## Put it all together
 
-Let's build the dashboard application! Using your React starter project:
+Let's build the Cookie Factory dashboard application! Using your React starter project:
 
 **1. Install the IoT AppKit dependencies**
 
