@@ -231,13 +231,13 @@ const dataTimeSeriesQueries = dataHistoryQueries.map((dataHistoryQuery) => {
 
 Let's build the Cookie Factory dashboard application! Using your React starter project:
 
-**1. Install the IoT AppKit dependencies**
+### 1. Install the IoT AppKit dependencies
 
 ```shell
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
-**2. Create a CSS file**
+### 2. Create a CSS file
 
 CSS styles transform your HTML code into a layout that looks like a dashboard.
 
@@ -327,7 +327,7 @@ h3 {
 }
 ```
 
-**3. Edit the application entry-point file**
+### 3. Edit the application entry-point file
 
 Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
 
@@ -490,13 +490,13 @@ function App() {
 }
 ```
 
-**4. Start your development server**
+### 4. Start your development server
 
 ```shell
 npm run dev
 ```
 
-**5. Test your application**
+### 5. Test your application
 
 Navigate to [https://localhost:8080](https://localhost:8080). Your application should look similar to this view.
 
