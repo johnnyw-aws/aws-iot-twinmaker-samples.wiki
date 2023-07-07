@@ -124,11 +124,7 @@ aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourT
             "definition": {
                "dataType": {
                   "type": "STRING"
-               },
-               "isTimeSeries": false,
-               "isRequiredInEntity": false,
-               "isExternalId": false,
-               "isStoredExternally": false
+               }
             },
             "value": {
                "stringValue": "MockBrand"
@@ -138,11 +134,7 @@ aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourT
             "definition": {
                "dataType": {
                   "type": "INTEGER"
-               },
-               "isTimeSeries": false,
-               "isRequiredInEntity": false,
-               "isExternalId": false,
-               "isStoredExternally": false
+               }
             },
             "value": {
                "integerValue": 2023
