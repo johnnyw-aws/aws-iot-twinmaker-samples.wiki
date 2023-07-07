@@ -1,14 +1,14 @@
-This tutorial explains how to build an IoT dashboard application in [React](https://react.dev/) using [AWS IoT TwinMaker](https://console.aws.amazon.com/iottwinmaker) and [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit).
+This tutorial explains how to build an IoT dashboard application in [React](https://react.dev/) using [AWS IoT TwinMaker](https://console.aws.amazon.com/iottwinmaker) (TwinMaker) and [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit).
 
-AWS IoT TwinMaker is an AWS IoT service that you can use to build operational digital twins of physical and digital systems.
+TwinMaker is an AWS IoT service that you can use to build operational digital twins of physical and digital systems.
 
 IoT AppKit is an open-source library that offers a variety of React components and a TwinMaker data source specifically developed to enable your IoT and digital twin applications.
 
 # Prerequisites
 
-To work with AWS IoT TwinMaker in this tutorial, you will need:
+To work with TwinMaker in this tutorial, you will need:
 
-1. An AWS Account and the necessary permissions to use IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions] to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
+1. An AWS Account and the necessary permissions to use TwinMaker. If you already have TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions] to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
 
 1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
@@ -31,7 +31,7 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 - [Install IoT AppKit packages](#install-iot-appkit-packages)
 - [Import React and IoT AppKit modules](#import-react-and-iot-appkit-modules)
 - [Set your AWS credentials](#set-your-aws-credentials)
-- [Set your AWS IoT TwinMaker workspace name](#set-your-aws-iot-twinmaker-workspace-name)
+- [Set your TwinMaker workspace name](#set-your-twinmaker-workspace-name)
 - [Set the time span for the dashboard](#set-the-time-span-for-the-dashboard)
 - [Create styles for the alarm visualization](#create-styles-for-the-alarm-visualization)
 - [Create styles for the data visualizations](#create-styles-for-the-data-visualizations)
@@ -67,7 +67,7 @@ const AWS_CREDENTIALS_SESSION_TOKEN: string = '__FILL_IN__';
 const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
 const AWS_REGION: string = '__FILL_IN__';
 ```
-## Set your AWS IoT TwinMaker workspace name
+## Set your TwinMaker workspace name
 
 The dashboard application will use resources created for the Cookie Factory v2 demo. Update the `__FILL_IN__` placeholder value with the name of the TwinMaker workspace you created when deploying the demo.
 
@@ -137,6 +137,10 @@ const LINE_CHART_STYLES: StyleSettingsMap = {
 
 ## Initialize the TwinMaker data source
 
+To query data from TwinMaker, first initialize the IoT AppKit TwinMaker data source.
+
+To learn more about the TwinMaker data source and how to use it, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/data-sources-aws-iot-twinmaker--docs).
+
 ```tsx
 const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
   awsCredentials: {
@@ -151,9 +155,9 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
 
 ## Create the TwinMaker queries
 
-To retrieve data from TwinMaker using IoT AppKit, create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. From those history queries, generate the time series queries (`TimeSeriesDataQuery`) that the IoT AppKit components will actually use to fetch data.
+To query data from TwinMaker using IoT AppKit, create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. From those history queries, generate the time series queries (`TimeSeriesDataQuery`) that the IoT AppKit components will actually use to fetch data.
 
-For the Cookie Factory dashboard, first create the entity history query for the Freezer Tunnel properties `AlarmMessage`, `Temperature`, and `Speed` as defined on the `CookieLineComponent` component.
+For the dashboard application, create the entity history query for the Freezer Tunnel properties `AlarmMessage`, `Temperature`, and `Speed` as defined on the `CookieLineComponent` component.
 
 ```tsx
 const historyQuery: TwinMakerEntityHistoryQuery = {
