@@ -30,7 +30,7 @@ To work with TwinMaker in this tutorial, you will need:
 
 - [Install IoT AppKit packages](#install-iot-appkit-packages)
 - [Import React and IoT AppKit modules](#import-react-and-iot-appkit-modules)
-- [Importing IoT AppKit styles](#importing-iot-appkit-styles)
+- [Import IoT AppKit styles](#import-iot-appkit-styles)
 - [Set your AWS credentials](#set-your-aws-credentials)
 - [Set your TwinMaker workspace name](#set-your-twinmaker-workspace-name)
 - [Set the time span for the dashboard](#set-the-time-span-for-the-dashboard)
