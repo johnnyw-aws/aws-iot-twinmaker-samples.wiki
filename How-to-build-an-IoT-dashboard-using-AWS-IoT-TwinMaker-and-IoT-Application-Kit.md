@@ -32,17 +32,17 @@ Create an IoT dashboard to monitor the Cookie Factory Freezer Tunnel.
 
 # Build a Cookie Factory dashboard using IoT AppKit
 
-- [Install IoT AppKit packages](#install-iot-appkit-packages)
-- [Import IoT AppKit modules](#import-iot-appkit-modules)
-- [Import IoT AppKit styles](#import-iot-appkit-styles)
-- [Set your AWS credentials](#set-your-aws-credentials)
-- [Set your TwinMaker workspace name](#set-your-twinmaker-workspace-name)
-- [Set the time span for the dashboard](#set-the-time-span-for-the-dashboard)
-- [Create styles for the alarm visualization](#create-styles-for-the-alarm-visualization)
-- [Create styles for the data visualizations](#create-styles-for-the-data-visualizations)
-- [Initialize the TwinMaker data source](#initialize-the-twinmaker-data-source)
-- [Create the TwinMaker queries](#create-the-twinmaker-queries)
-- [Put it all together](#put-it-all-together)
+- [Installing IoT AppKit packages](#installing-iot-appkit-packages)
+- [Importing IoT AppKit modules](#importing-iot-appkit-modules)
+- [Importing IoT AppKit styles](#importing-iot-appkit-styles)
+- [Setting your AWS credentials](#setting-your-aws-credentials)
+- [Setting your TwinMaker workspace name](#setting-your-twinmaker-workspace-name)
+- [Setting the time span for the dashboard](#setting-the-time-span-for-the-dashboard)
+- [Creating styles for the alarm visualization](#creating-styles-for-the-alarm-visualization)
+- [Creating styles for the data visualizations](#creating-styles-for-the-data-visualizations)
+- [Initializing the TwinMaker data source](#initializing-the-twinmaker-data-source)
+- [Creating the TwinMaker queries](#creating-the-twinmaker-queries)
+- [Putting it all together](#putting-it-all-together)
 
 ## Install IoT AppKit packages
 
