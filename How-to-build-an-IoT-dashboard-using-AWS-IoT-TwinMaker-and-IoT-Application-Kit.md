@@ -44,7 +44,7 @@ Create an IoT dashboard to monitor the Cookie Factory Freezer Tunnel.
 - [Creating the TwinMaker queries](#creating-the-twinmaker-queries)
 - [Putting it all together](#putting-it-all-together)
 
-## Install IoT AppKit packages
+## Installing IoT AppKit packages
 
 IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements. For the dashboard application, the following packages are required.
 
@@ -52,7 +52,7 @@ IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
-## Import IoT AppKit modules
+## Importing IoT AppKit modules
 
 ```tsx
 import type { DurationViewport, StyleSettingsMap, Threshold } from '@iot-app-kit/core';
@@ -60,7 +60,7 @@ import { LineChart, StatusTimeline, TimeSync, WebglContext } from '@iot-app-kit/
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 ```
 
-## Import IoT AppKit styles
+## Importing IoT AppKit styles
 
 So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
 
@@ -68,7 +68,7 @@ So your charts look and behave as expected, you should import the IoT AppKit sty
 import '@iot-app-kit/components/styles.css';
 ```
 
-## Set your AWS credentials
+## Setting your AWS credentials
 
 The dashboard application will access resources in your AWS account. Update the `__FILL_IN__` placeholder values specific to your AWS account credentials.
 
@@ -80,7 +80,7 @@ const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
 const AWS_REGION: string = '__FILL_IN__';
 ```
 
-## Set your TwinMaker workspace name
+## Setting your TwinMaker workspace name
 
 The dashboard application will use resources created for the Cookie Factory v2 demo. Update the `__FILL_IN__` placeholder value with the name of the TwinMaker workspace you created when deploying the demo.
 
@@ -88,7 +88,7 @@ The dashboard application will use resources created for the Cookie Factory v2 d
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 ```
 
-## Set the time span for the dashboard
+## Setting the time span for the dashboard
 
 The dashboard application will query historical data for a 15-minute time range from live (now).
 
@@ -104,7 +104,7 @@ To learn more about the IoT AppKit viewport and how to use it, visit the [IoT Ap
 const VIEWPORT: DurationViewport = { duration: VIEWPORT_TIME_SPAN_IN_MIN * 60 * 1000 };
 ```
 
-## Create styles for the alarm visualization
+## Creating styles for the alarm visualization
 
 The IoT AppKit `Threshold` allows you to optionally style the `StatusTimeline` visualization based on a property's latest value. For the dashboard application, if the `AlarmMessage` property value is "High," data block will be red. If the value is "Medium," the data block will be dark orange. And so forth as shown below.
 
@@ -135,7 +135,7 @@ const THRESHOLDS: Threshold<'High' | 'Medium' | 'Low' | 'Normal'>[] = [
 ];
 ```
 
-## Create styles for the data visualizations
+## Creating styles for the data visualizations
 
 The IoT AppKit `StyleSettingsMap` allows you to optionally style visualization components. For the dashboard application, the `Temperature` property line chart plot will be teal, and the `Speed` property line chart plot will be purple.
 
@@ -148,7 +148,7 @@ const LINE_CHART_STYLES: StyleSettingsMap = {
 };
 ```
 
-## Initialize the TwinMaker data source
+## Initializing the TwinMaker data source
 
 Before you can query data from TwinMaker, you must initialize the IoT AppKit TwinMaker data source.
 
@@ -168,7 +168,7 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
 });
 ```
 
-## Create the TwinMaker queries
+## Creating the TwinMaker queries
 
 To query data from TwinMaker using IoT AppKit, you create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. From those history queries, you generate time series queries (`TimeSeriesDataQuery`) the IoT AppKit components will actually use to fetch data.
 
@@ -227,7 +227,7 @@ const dataTimeSeriesQueries = dataHistoryQueries.map((dataHistoryQuery) => {
 });
 ```
 
-## Put it all together
+## Putting it all together
 
 Let's build the Cookie Factory dashboard application! Using your React starter project:
 
