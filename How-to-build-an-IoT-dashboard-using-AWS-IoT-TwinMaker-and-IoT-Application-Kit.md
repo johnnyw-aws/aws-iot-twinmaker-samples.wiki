@@ -12,7 +12,7 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
-1. Cookie Factory v2 demo deployed in your AWS account. Resources created for the demo will be used in this tutorial.
+1. **Cookie Factory v2 demo deployed in your AWS account. Resources created for the demo will be used in this tutorial.**
 
 1. Minimum versions of Node.js, npm, and an IDE or simple code editor installed.
 
