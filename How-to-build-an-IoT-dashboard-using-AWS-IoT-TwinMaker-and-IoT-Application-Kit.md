@@ -29,7 +29,7 @@ To work with TwinMaker in this tutorial, you will need:
 # Build an IoT dashboard
 
 - [Install IoT AppKit packages](#install-iot-appkit-packages)
-- [Import IoT AppKit modules](#import-react-and-iot-appkit-modules)
+- [Import IoT AppKit modules](#import-iot-appkit-modules)
 - [Import IoT AppKit styles](#import-iot-appkit-styles)
 - [Set your AWS credentials](#set-your-aws-credentials)
 - [Set your TwinMaker workspace name](#set-your-twinmaker-workspace-name)
@@ -56,7 +56,7 @@ import { LineChart, StatusTimeline, TimeSync, WebglContext } from '@iot-app-kit/
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 ```
 
-### Import IoT AppKit styles
+## Import IoT AppKit styles
 
 So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
 
