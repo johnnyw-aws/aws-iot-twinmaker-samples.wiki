@@ -467,7 +467,8 @@ function App() {
           <span>Last {VIEWPORT_TIME_SPAN_IN_MIN} minutes</span>
         </section>
         <section className="charts">
-          {/* Use the `TimeSync` provider to synchronize the current viewport time range across all charts */}
+          {/* Use the `TimeSync` provider to synchronize the current
+              viewport time range across all charts */}
           <TimeSync initialViewport={VIEWPORT}>
             <h3>Alarm status</h3>
             <div className="chart alarm">
