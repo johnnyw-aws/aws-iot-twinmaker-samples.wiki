@@ -33,9 +33,10 @@ Learn how to use IoT AppKit to build IoT-enabled React web applications.
 **[Topic 1: Build a basic IoT AppKit application](#topic-1-build-a-basic-iot-appkit-application)**
 
 - [Installing IoT AppKit packages](#installing-iot-appkit-packages)
+- [Importing IoT AppKit modules](#importing-iot-appkit-modules)
+- [Importing IoT AppKit styles](#importing-iot-appkit-styles)
 - [Creating a TwinMaker history query](#creating-a-twinmaker-history-query)
 - [Creating a time series query](#creating-a-time-series-query)
-- [Importing IoT AppKit styles](#importing-iot-appkit-styles)
 - [Understanding `WebglContext`](#understanding-webglcontext)
 - [Putting it all together](#putting-it-all-together)
 
@@ -88,7 +89,7 @@ const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 
 ### Creating a TwinMaker history query
 
-To query data from TwinMaker using IoT AppKit, you create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. From those history queries, you generate time series queries (`TimeSeriesDataQuery`) the IoT AppKit components will actually use to fetch data.
+To query data from TwinMaker using IoT AppKit, you create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. 
 
 For the application, create the entity history query for the Freezer Tunnel property `Temperature` as defined on the `CookieLineComponent` component.
 
@@ -108,7 +109,7 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
 
 ### Creating a time series query
 
-You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query is the type of query provided to IoT AppKit visualization components.
+You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query (`TimeSeriesDataQuery`) is the type of query IoT AppKit components actually use to fetch data.
 
 ```tsx
 import { initialize } from '@iot-app-kit/source-iottwinmaker';
