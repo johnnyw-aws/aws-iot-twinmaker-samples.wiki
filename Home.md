@@ -66,6 +66,8 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ## Visualization and User Interface 
 
+### [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack)
+
 ### [How to use IoT Application Kit in a React web application](./How-to-use-IoT-Application-Kit-in-a-React-web-application)
 
 ### [How to build an IoT dashboard using AWS IoT TwinMaker and IoT Application Kit](./how-to-build-an-iot-dashboard-using-aws-iot-twinmaker-and-iot-application-kit)
