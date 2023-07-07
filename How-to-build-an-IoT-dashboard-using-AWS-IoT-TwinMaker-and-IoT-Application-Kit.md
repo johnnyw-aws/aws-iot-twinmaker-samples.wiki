@@ -41,13 +41,13 @@ To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 ## Install IoT AppKit packages
 
+IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements. For the dashboard application, the following packages are required.
+
 ```shell
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
 ## Import React and IoT AppKit modules
-
-IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements.
 
 ```tsx
 import { createRoot } from 'react-dom/client';
@@ -58,7 +58,7 @@ import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/sourc
 
 ## Set your AWS credentials
 
-Update the `__FILL_IN__` placeholder values with those specific to your AWS account credentials.
+The dashboard application will access resources under your AWS account. Update the `__FILL_IN__` placeholder values with those specific to your AWS account credentials.
 
 ```tsx
 const AWS_CREDENTIALS_ACCESS_KEY_ID: string = '__FILL_IN__';
@@ -69,7 +69,7 @@ const AWS_REGION: string = '__FILL_IN__';
 ```
 ## Set your AWS IoT TwinMaker workspace name
 
-Update the `__FILL_IN__` placeholder value with that specific to your TwinMaker workspace.
+The dashboard application will use resources created for the Cookie Factory v2 demo. Update the `__FILL_IN__` placeholder value with the name of the TwinMaker workspace you created when deploying the demo.
 
 ```tsx
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
@@ -77,19 +77,25 @@ const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 
 ## Set the time span for the dashboard
 
-This Cookie Factory dashbaord queries historical data for a specified amount of time from live (now). Set the time span to 15 minutes.
+The dashboard application queries historical data for a specified time range from live (now). Set the time span to 15 minutes.
 
 ```tsx
 const VIEWPORT_TIME_SPAN_IN_MIN = 15;
 ```
 
-IoT AppKit components accept a `DurationViewport` for setting a time span, but only in milliseconds. Convert `VIEWPORT_TIME_SPAN_IN_MIN` to milliseconds and set the viewport `duration` property.
+IoT AppKit components accept a `DurationViewport` for setting a time span, but in milliseconds. Convert `VIEWPORT_TIME_SPAN_IN_MIN` to milliseconds and set the viewport `duration` property.
+
+To learn more about the IoT AppKit viewport, or how to use it, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/core-viewport--docs).
 
 ```tsx
 const VIEWPORT: DurationViewport = { duration: VIEWPORT_TIME_SPAN_IN_MIN * 60 * 1000 };
 ```
 
 ## Create styles for the alarm visualization
+
+The IoT AppKit `Threshold` allows you to optionally style the `StatusTimeline` visualization based on the latest value in the data stream.
+
+To learn more about IoT AppKit thresholds, or how to use them, visit the [IoT AppKit documentation](https://awslabs.github.io/iot-app-kit/?path=/docs/core-thresholds--docs).
 
 ```tsx
 const THRESHOLDS: Threshold<'High' | 'Medium' | 'Low' | 'Normal'>[] = [
@@ -117,6 +123,10 @@ const THRESHOLDS: Threshold<'High' | 'Medium' | 'Low' | 'Normal'>[] = [
 ```
 
 ## Create styles for the data visualizations
+
+The IoT AppKit `StyleSettingsMap` allows you to optionally style visualization components.
+
+
 
 ```tsx
 const LINE_CHART_STYLES: StyleSettingsMap = {
