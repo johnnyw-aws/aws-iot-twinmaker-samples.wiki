@@ -35,8 +35,8 @@ Step 2: Choose one of your Entities. For this example, let's use the "Element1" 
 
 Step 3: On the "Component information" page, input the following details:
 
-* Name field: Enter "Element_Sensor_Data."
-* Type drop-down list: Select "com.amazon.iottwinmaker.documents."
+* Name field: Enter "Element_Document"
+* Type drop-down list: Select "com.amazon.iottwinmaker.documents"
 >Upon selecting the component type, the page will refresh and display the related fields for the Document component.
 
 In Document editor:
@@ -77,3 +77,54 @@ Step 5. Click "Add component" button to save the component. The component will b
 }
 ```
 ## AWS CLI
+The lifecycle of a component is tied to the TwinMaker entity it belongs to. Therefore, you can utilize entity-related CLI commands to manage your components. To add a component to an existing entity, you can use the AWS TwinMaker [update-entity](http://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/update-entity.html) command.
+
+In the example provided, we are using the CookieFactoryV2 workspace as a reference TwinMaker workspace. If you are using your own workspace please replace it with the ID of your own workspace. Similarly, ensure to replace the entity ID in the command with the ID of the specific entity you want to attach the component to.
+
+```shell
+aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourTargetEntityID> --component-updates '{
+   "Element_Document": {
+      "updateType": "CREATE",
+      "description": "",
+      "componentTypeId": "com.amazon.iottwinmaker.documents",
+      "propertyUpdates": {
+         "documents": {
+            "definition": {
+               "dataType": {
+                  "type": "MAP",
+                  "nestedType": {
+                     "type": "STRING"
+                  }
+               }
+            },
+            "value": {
+               "mapValue": {
+                  "Equipment_ Manual": {
+                     "stringValue": "http://MockLink.com"
+                  }
+               }
+            }
+         }
+      }
+   }
+}'
+```
+### AWS Console
+Step 1: Log into your AWS account Console and select the workspace that you own.
+
+Step 2: In the left navigation tree, locate and select the entity your component belongs to. Then select the target component on the right page.
+
+Step 3: Click "Actions" dropdown list on the top right, select "View component details" button.
+
+Step 4: On the component detail page, click on the "Delete" button located at the top right corner to remove the component from Entity.
+
+### AWS CLI
+You can use AWS TwinMaker [update-entity](https://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/update-entity.html) to delete the component from Entity. 
+Here we are using CookieFactoryV2 workspace as the example TwinMaker workspace, you could replace it into your own workspace Id.
+```shell
+aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourTargetEntityID> --component-updates '{
+   "Element_Document": {
+      "updateType": "DELETE"
+   }
+}'
+```
