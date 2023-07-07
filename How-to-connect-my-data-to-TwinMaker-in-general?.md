@@ -170,8 +170,7 @@ Here we are using CookieFactoryV2 workspace as the example TwinMaker workspace, 
 ```shell
 aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourTargetEntityID> --component-updates '{
    "ParameterTest": {
-      "updateType": "DELETE",
-      "componentTypeId": "com.amazon.iottwinmaker.parameters"
+      "updateType": "DELETE"
    }
 }'
 ```
