@@ -1,18 +1,18 @@
 This tutorial explains how to use [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit) in a [React](https://react.dev/) web application.
 
-AWS IoT TwinMaker is an AWS IoT service that you can use to build operational digital twins of physical and digital systems.
+AWS IoT TwinMaker (TwinMaker) is an AWS IoT service that you can use to build operational digital twins of physical and digital systems.
 
 IoT AppKit is an open-source library that offers a variety of React components and a TwinMaker data source specifically developed to enable your IoT and digital twin applications.
 
 # Prerequisites
 
-To work with AWS IoT TwinMaker in this tutorial, you will need:
+To work with TwinMaker in this tutorial, you will need:
 
-1. An AWS Account and the necessary permissions to use IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions] to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
+1. An AWS Account and the necessary permissions to use TwinMaker. If you already have TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions] to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
 
-1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
+1. A TwinMaker workspace. If you already have a TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions] to create one.
 
-1. **Cookie Factory v2 demo deployed to your AWS account. Resources created for the demo will be used in this tutorial.**
+1. **The Cookie Factory v2 demo deployed to your AWS account. Resources created for the demo will be used in this tutorial.**
 
 1. Minimum versions of Node.js, npm, and an IDE or simple code editor installed.
 
