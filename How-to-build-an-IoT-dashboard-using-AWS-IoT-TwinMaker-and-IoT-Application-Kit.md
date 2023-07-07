@@ -30,7 +30,7 @@ To work with TwinMaker in this tutorial, you will need:
 
 Create an IoT dashboard to monitor the Cookie Factory Freezer Tunnel.
 
-# Build a Cookie Factory dashboard using IoT AppKit
+# Build an IoT dashboard using IoT AppKit
 
 - [Installing IoT AppKit packages](#installing-iot-appkit-packages)
 - [Importing IoT AppKit modules](#importing-iot-appkit-modules)
