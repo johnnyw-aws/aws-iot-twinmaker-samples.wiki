@@ -28,9 +28,9 @@ To work with TwinMaker in this tutorial, you will need:
 
 Learn how to use IoT AppKit to build IoT-enabled React web applications.
 
-# Topics
+# Build a basic IoT AppKit application
 
-**[Topic 1: Build a basic IoT AppKit application](#topic-1-build-a-basic-iot-appkit-application)**
+You will learn about implementing IoT AppKit and using it to build a web application that will visualize Cookie Factory Freezer Tunnel temperature data.
 
 - [Installing IoT AppKit packages](#installing-iot-appkit-packages)
 - [Importing IoT AppKit modules](#importing-iot-appkit-modules)
@@ -42,11 +42,7 @@ Learn how to use IoT AppKit to build IoT-enabled React web applications.
 - [Understanding `WebglContext`](#understanding-webglcontext)
 - [Putting it all together](#putting-it-all-together)
 
-## Topic 1: Build a basic IoT AppKit application
-
-In this section, you will learn about implementing IoT AppKit and using it to build a web application that will visualize Cookie Factory Freezer Tunnel temperature data.
-
-### Installing IoT AppKit packages
+## Installing IoT AppKit packages
 
 IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-app-kit) you install individually as needed based on your application requirements.
 
@@ -54,14 +50,14 @@ IoT AppKit is a [collection of npm packages](https://www.npmjs.com/search?q=iot-
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
-### Importing IoT AppKit modules
+## Importing IoT AppKit modules
 
 ```tsx
 import { LineChart, WebglContext } from '@iot-app-kit/react-components';
 import { initialize, type TwinMakerEntityHistoryQuery } from '@iot-app-kit/source-iottwinmaker';
 ```
 
-### Importing IoT AppKit styles
+## Importing IoT AppKit styles
 
 So your charts look and behave as expected, you should import the IoT AppKit styles in one of your application components.
 
@@ -69,7 +65,7 @@ So your charts look and behave as expected, you should import the IoT AppKit sty
 import '@iot-app-kit/components/styles.css';
 ```
 
-### Setting your AWS credentials
+## Setting your AWS credentials
 
 The application will access resources in your AWS account. Update the `__FILL_IN__` placeholder values specific to your AWS account credentials.
 
@@ -81,7 +77,7 @@ const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
 const AWS_REGION: string = '__FILL_IN__';
 ```
 
-### Setting your TwinMaker workspace name
+## Setting your TwinMaker workspace name
 
 The application will use resources created for the Cookie Factory v2 demo. Update the `__FILL_IN__` placeholder value with the name of the TwinMaker workspace you created when deploying the demo.
 
@@ -89,7 +85,7 @@ The application will use resources created for the Cookie Factory v2 demo. Updat
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 ```
 
-### Creating a TwinMaker history query
+## Creating a TwinMaker history query
 
 To query data from TwinMaker using IoT AppKit, you create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. 
 
@@ -109,7 +105,7 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
 };
 ```
 
-### Creating a time series query
+## Creating a time series query
 
 You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query (`TimeSeriesDataQuery`) is the type of query IoT AppKit components actually use to fetch data.
 
@@ -121,7 +117,7 @@ const { query } = initialize('__YOUR_TWINMAKER_WORKSPACE_NAME__', { ... });
 const timeSeriesQuery = query.timeSeriesData(historyQuery);
 ```
 
-### Understanding `WebglContext`
+## Understanding `WebglContext`
 
 `WebglContext` is a WebGL context provider. It creates the `<canvas>` target element that IoT AppKit visualization components use to render time series data.
 
@@ -140,17 +136,17 @@ export function App() {
 }
 ```
 
-### Putting it all together
+## Putting it all together
 
 Let's build the application! Using your [React starter project](./create-a-basic-web-application-with-React,-Typescript,-and-webpack):
 
-**1. Install the IoT AppKit dependencies**
+### 1. Install the IoT AppKit dependencies
 
 ```shell
 npm install -S @iot-app-kit/react-components @iot-app-kit/source-iottwinmaker
 ```
 
-**2. Create a CSS file**
+### 2. Create a CSS file
 
 Create the file.
 
@@ -178,7 +174,7 @@ Open `src/styles.css`, paste the following CSS code, and save the file.
 }
 ```
 
-**3. Edit the application entry-point file**
+### 3. Edit the application entry-point file
 
 Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
 
@@ -253,13 +249,13 @@ function App() {
 }
 ```
 
-**4. Start your development server**
+### 4. Start your development server
 
 ```shell
 npm run dev
 ```
 
-**5. Test your application**
+### 5. Test your application
 
 Navigate to [https://localhost:8080](https://localhost:8080). Your application will look similar to this view but with your property data.
 
