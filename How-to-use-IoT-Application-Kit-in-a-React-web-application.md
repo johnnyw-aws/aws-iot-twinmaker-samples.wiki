@@ -35,6 +35,8 @@ Learn how to use IoT AppKit to build IoT-enabled React web applications.
 - [Installing IoT AppKit packages](#installing-iot-appkit-packages)
 - [Importing IoT AppKit modules](#importing-iot-appkit-modules)
 - [Importing IoT AppKit styles](#importing-iot-appkit-styles)
+- [Setting your AWS credentials](#setting-your-aws-credentials)
+- [Setting your TwinMaker workspace name](#setting-your-twinmaker-workspace-name)
 - [Creating a TwinMaker history query](#creating-a-twinmaker-history-query)
 - [Creating a time series query](#creating-a-time-series-query)
 - [Understanding `WebglContext`](#understanding-webglcontext)
