@@ -1,5 +1,7 @@
 This tutorial explains how to use [IoT Application Kit](https://awslabs.github.io/iot-app-kit/) (IoT AppKit) in a [React](https://react.dev/) web application.
 
+AWS IoT TwinMaker is an AWS IoT service that you can use to build operational digital twins of physical and digital systems.
+
 IoT AppKit is an open-source library that offers a variety of React components and a TwinMaker data source specifically developed to enable your IoT and digital twin applications.
 
 # Prerequisites
