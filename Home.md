@@ -42,7 +42,7 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 *  [How to connect my document files?](./How-to-connect-my-document-files%3F)
 
-### How to add additional properties to my asset twin? 
+### How to add additional properties to my asset twin? (./How-to-add-additional-properties-to-my-asset-twin%3F)
 
 ### How to customize my data connector? 
 
