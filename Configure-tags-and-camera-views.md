@@ -30,13 +30,16 @@ Use the following procedure to add a fixed camera view:
 
 1. Navigate to your scene in the [AWS IoT TwinMaker console](https://us-east-1.console.aws.amazon.com/iottwinmaker/home?region=us-east-1#/).
 
-2. In the scene hierarchy menu, select the entity you want to tag. ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Configure-tags-and-camera-views-Screens/select-element-scene.png)
+2. In the scene hierarchy menu, select the element you want to tag. 
+![select-element-scene](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/8d301289-8564-4ce2-a206-887fccd80589)
 
-3. Press the **+** button, and select the **Add tag** option.  This will apply an icon to your mouse cursor in the scene. ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Configure-tags-and-camera-views-Screens/tag-option.png)
+3. Press the **+** button, and select the **Add tag** option.  This will apply an icon to your mouse cursor in the scene. ![tag-option](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/b808192d-57bd-4bc4-9b83-dc9bcd693da3)
+ion.png)
 
 4. Mouse over the equipment or element in your scene you wish to tag and select it. This action will place a tag on the object. 
 
-5. In the right side inspector window, configure your tag according the to the available options. ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Configure-tags-and-camera-views-Screens/tag-config.png) 
+5. In the right side inspector window, configure your tag according the to the available options.
+![tag-config](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/14a9c02d-5884-4bfe-a789-862e42cc16ce)
 
 6. You now have tag associated with your equipment.
 
@@ -46,9 +49,11 @@ Use the following procedure to add a fixed camera view:
 
 1. Navigate to your scene in the [AWS IoT TwinMaker console](https://us-east-1.console.aws.amazon.com/iottwinmaker/home?region=us-east-1#/).
 
-2. In the scene hierarchy menu, select the entity you want to attach the camera to. ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Configure-tags-and-camera-views-Screens/select-element-scene.png)
+2. In the scene hierarchy menu, select the element you want to attach the camera to.
+![select-element-scene](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/d4076458-4cba-4889-87a5-b46253dc47f4)
 
-3. Press the **+** button, and from the drop down options select Add camera from current view. To apply a camera with the current perspective to the entity. ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Configure-tags-and-camera-views-Screens/camera-option.png)
+3. Press the **+** button, and from the drop down options select Add camera from current view. To apply a camera with the current perspective to the entity.
+![camera-option](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/2997b806-fe76-4f24-aa67-280403d3c380)
 
 4. In the inspector, you can configure your camera and adjust the following settings:
 * A camera Name
@@ -56,7 +61,7 @@ Use the following procedure to add a fixed camera view:
 * The camera focal length
 * The zoom level
 * Near and Far clipping planes
- ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Configure-tags-and-camera-views-Screens/camera-option.png)
+![camera-config](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/5eb409fb-256c-4f7e-ad2d-457f66248227)
 
 5. To access your camera after you have placed it. Select the entity you added the camera to in the hierarchy. Look for the camera name listed under the entity.
 
@@ -72,7 +77,9 @@ The following procedures to remove tags or cameras from your scene.
 
 2. In the scene hierarchy menu, select the tag you want to remove.
 
-3. Select the **trashcan** icon from the scene options. Pressing the **trashcan** button with an element from your scene selected, removes it from the scene.  ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Configure-tags-and-camera-views-Screens/delete-tag.png)
+3. Select the **trashcan** icon from the scene options. Pressing the **trashcan** button with an element from your scene selected, removes it from the scene.
+![delete-tag](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/824bc618-8010-46ec-a1db-9f151c8b321f)
+ure-tags-and-camera-views-Screens/delete-tag.png)
 
 4. Check the scene hierarchy to ensure that the tag has been removed.
 
@@ -82,6 +89,7 @@ The following procedures to remove tags or cameras from your scene.
 
 2. In the scene hierarchy menu, select the camera you want to remove.
 
-3. Select the **trashcan** icon from the scene options. Pressing the **trashcan** button with an element from your scene selected, removes it from the scene.  ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Configure-tags-and-camera-views-Screens/delete-camera.png)
+3. Select the **trashcan** icon from the scene options. Pressing the **trashcan** button with an element from your scene selected, removes it from the scene. ![delete-camera](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/e9c6149b-cae7-4747-b9bc-e3ed9323bb2b)
+
 
 4. Check the scene hierarchy to ensure that the camera has been removed. 
