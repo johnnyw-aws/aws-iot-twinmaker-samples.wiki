@@ -22,7 +22,7 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ### [How to get my own environment and do 3D asset management in TwinMaker?](./Manage-3D-Assets)
 
-### [Configure scene tags and camera views?](./Configure-tags-and-camera-views) 
+### [Configure scene tags and camera views](./Configure-tags-and-camera-views) 
 
 ### How to create my own alarms on my scene? 
 
