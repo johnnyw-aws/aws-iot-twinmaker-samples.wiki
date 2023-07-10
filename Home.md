@@ -6,7 +6,7 @@ After going though this wiki, you will learn how to build up your own 3D models 
 
 TwinMaker is a powerful tool that enables you to create and manage virtual twins for various applications. Whether you're a developer, researcher, or enthusiast, this article will serve as your starting point to effectively utilize TwinMaker's capabilities. Follow the how-to guide below to embark on your journey with TwinMaker.
 
-## Architecture
+## [Architecture](./Architecture)
 
 ## [Create your AWS account](./Create-your-AWS-account)
 
@@ -50,11 +50,11 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 #### How to customize connector for my alarms? 
 
-### How to could I test my connection? 
+### ~~[How to could I test my connection?](./Architecture#how-to-change-the-demo-to-connect-to-my-data-how-to-test-my-connection) (moved to Architecture)~~
 
 ## Data Query 
 
-### How to use KG search for Entities. 
+### ~~[How to use KG search for Entities](./https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/Architecture#how-does-the-process-visualization-connect-to-knowledge-graph-data) (moved to Architecture)~~
 
 ### How to generate your own process graph using KG query. 
 
