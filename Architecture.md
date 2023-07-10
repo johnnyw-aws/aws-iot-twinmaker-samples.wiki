@@ -12,8 +12,7 @@ Overall, there are 3 major elements to CookieFactoryV2:
 
 Among these 3 elements there are 5 main interaction flows:
 
-1. The Web application is configured `<ref>` to receive credentials through Cognito
-  - The sample Cognito user created in this application can be found `<here>`
+1. The Web application is configured `<ref>` to receive credentials through Cognito. The sample Cognito user created in this application can be found `<here>`
 1. The Web application uses the Authenticated IAM role `<ref>` associated with Cognito to access AWS application resources for TwinMaker. The TwinMaker resources are created `<ref>` and accessed via the workspace set up as a pre-requisite to the demo
 1. The dashboard visualization of Equipment telemetry data accesses entity data through TwinMaker's GetPropertyValueHistory API `<ref>`. Telemetry asset data is modeled through TwinMaker's entity and component model `<ref>` to enable this data connectivity `<see details below>`
 1. The graph visualization of the equipment/process relationships accesses the TwinMaker Knowledge Graph through TwinMaker's ExecuteQuery API `<ref>`. Entity relationship data is modeled through TwinMaker's entity and component model `<ref>`. `<see details below>`
@@ -45,12 +44,12 @@ The Lambda used in this demo returns synthetic data back to the application but 
 
 In summary, it consists of 3 main elements:
 
-1/ Sample data json
-  - `<details on how we construct a pandas dataframe and why>`
-2/ Implementation of UDQ according to udq_utils
-  - `<details on _get_data_rows>`
-2/ Data extrapolation logic
-  - `<details + diagram>`
+1. Sample data json
+    - `<details on how we construct a pandas dataframe and why>`
+1. Implementation of UDQ according to udq_utils
+    - `<details on _get_data_rows>`
+1. Data extrapolation logic
+    - `<details + diagram>`
 
 With the above elements in mind, let's walk through a sample request to the Lambda:
 
