@@ -1,1 +1,126 @@
+# Architecture / Data Flows
+
 ![cfv2_architecture](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/9633895/a591c865-4795-4f3d-909c-8aa083effee0)
+
+## High-level summary
+
+Overall, there are 3 major elements to CookieFactoryV2:
+
+- The Web application (bottom) - the primary UI providing a dashboard solution on TwinMaker `<ref>`
+- Cognito resources - the set of resources to manage user access to AWS resources (top-left) `<ref>`
+- AWS resources - AWS IoT TwinMaker (top) as a central integration point to telemetry asset data (via connector Lambdas) and 3D asset data in S3 `<ref>`
+
+Among these 3 elements there are 5 main interaction flows:
+
+1. The Web application is configured `<ref>` to receive credentials through Cognito
+  - The sample Cognito user created in this application can be found `<here>`
+1. The Web application uses the Authenticated IAM role `<ref>` associated with Cognito to access AWS application resources for TwinMaker. The TwinMaker resources are created `<ref>` and accessed via the workspace set up as a pre-requisite to the demo
+1. The dashboard visualization of Equipment telemetry data accesses entity data through TwinMaker's GetPropertyValueHistory API `<ref>`. Telemetry asset data is modeled through TwinMaker's entity and component model `<ref>` to enable this data connectivity `<see details below>`
+1. The graph visualization of the equipment/process relationships accesses the TwinMaker Knowledge Graph through TwinMaker's ExecuteQuery API `<ref>`. Entity relationship data is modeled through TwinMaker's entity and component model `<ref>`. `<see details below>`
+1. The 3D scene visualization accesses 3D models in the workspace S3 bucket as defined by the 3D scene json `<ref>`. Similar to the dashboard visualization, the 3D scene visualization accesses telemetry data via TwinMaker's GetPropertyValueHistory API `<ref>` to process mesh shading rules and render values. `<see details below>`
+
+# TwinMaker Interaction flow details
+
+## How does the dashboard visualization connect to Entity telemetry data?
+
+Telemetry data in TwinMaker is received through the GetPropertyValueHistory API. In this demo we're invoking this API using entity requests (for details on different kinds of GetPropertyValueHistory API requests, see our `<docs>`). For entity requests, we query for specific telemetry data as identified by its `(entity, component name, property name)` reference.
+
+Physical assets are modeled in TwinMaker as entities, and their details (such as static properties, relationships with other entities, and time-series telemetry data properties) are modeled in components that are then attached to the entity. For deeper discussion of this topic see `<docs / howto>`. Let's take a closer look at the entity model for the Freezer Tunnel:
+
+`<compacted json>` - https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json#L2671
+
+We can see that it has 2 components: CookieLineComponent as defined by the componentTypeId `com.example.cookiefactory.cookieline` and EquipmentComponent as defined by `com.example.cookiefactory.equipment`. Let's take a closer look at the `cookieline` component type definition `<ref>`https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/com.example.cookiefactory.cookieline.json
+
+`<compacted json>`
+
+There are a number of fields defined in the model but for this discussion we'll focus on our data connectivity to the `Temperature` data. This is defined as a property of the component type `<ref:https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/com.example.cookiefactory.cookieline.json#L59>`. We also define a `dataReader` element which specifies the Lambda ARN to invoke to retrieve data for any entity with this component type attached to it.
+
+With these entity model details (FreezerTunnel entity with CookieLine component with Temperature property and dataReader definition) we have the minimal entity model elements to connect to data. When the GetPropertyValueHistory API is invoked to fetch Temperature data for the FreezerTunnel, it will send a request to the Lambda with a request payload and expects the Lambda to return back a response payload containing the requested Temperature data.
+
+Let's take a closer look at the sample Lambda used in this demo.
+
+### Synthetic Data Lambda example
+
+The Lambda used in this demo returns synthetic data back to the application but can be modified to fetch data from any datasource accessible by AWS Lambda. (e.g. for an example that connects to Timestream see `<ref>`). Most of the request/response payload manipulation is handled by the `udq_utils` helper library. For details on using this library to implement GetPropertyValueHistory (also sometimes referred to as "Unified Data Query (UDQ)") see `<ref:udq_utils doc>`. 
+
+In summary, it consists of 3 main elements:
+
+1/ Sample data json
+  - `<details on how we construct a pandas dataframe and why>`
+2/ Implementation of UDQ according to udq_utils
+  - `<details on _get_data_rows>`
+2/ Data extrapolation logic
+  - `<details + diagram>`
+
+With the above elements in mind, let's walk through a sample request to the Lambda:
+
+When the GetPropertyValueHistory API is invoked with this AWS CLI command:
+
+`<sample cli command>`
+
+The Lambda receives this event payload:
+
+`<payload>`
+
+After the payload is processed by `udq_utils` the `entity_query` implementation hook is invoked and we use our `_get_data_rows()` implementation to handle the request. Based on the `selected_properties` in the request, we retrieve the relevant column from our pre-computed pandas dataframe and based on the request start and end times we calculate the offset into our sample telemetry data to start extrapolating data from. We iterate over the sample data repeatedly until we've generated enough response data and return the result as a list of RenderIoTTwinMakerDataRow objects.
+
+`<abbreviated objects - show for multi-prop if supported>`
+
+The `udq_utils` library takes this data and appropriately transforms / groups it under entity-component-property references to constructs the final JSON response payload to return from the Lambda:
+
+`<response payload>`
+
+We then get the following result to our initial AWS CLI GetPropertyValueHistory API request:
+
+`<response payload>`
+
+## How does the process visualization connect to Knowledge Graph data?
+
+Entity relationship data in TwinMaker is also modeled as properties of entities (using the `RELATIONSHIP` data type):
+
+`<e.g. https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json#L2708 >`
+
+For entity relationships, the property name is used as a the "relationship name" and the value is the destination entity for the relationship. These entity-entity relationships make up the TwinMaker Knowledge Graph `<docs>` and can be queried using PartiQL through the ExecuteQuery API `<ref>`.
+
+In this demo we configure the KG queries in the Web application `<ref>` based on what entities are selected. This enables interactions where an entity is clicked on, the connected entities are retrieved through KG, and then those entities are queried for further relevant details (such as telemetry information)
+
+Some sample queries used by the Web application:
+
+`<sample queries + explanations>`
+
+For more information about PartiQL and KG queries, see `<docs>`
+
+## How does the 3D visualization connect to my scene and telemetry data?
+
+3D visualization in TwinMaker is defined through the TwinMaker Scene file. This is a JSON document that specifies the various 3D assets in the scene
+
+- `<details on what's in the scene>`
+- `<details on how the scene is configured to use rules, data overlay, queries>`
+
+# HowTo topics
+
+## How to change the demo to connect to my data? How to test my connection?
+
+Walking through the sample described in `<above section>`:
+
+To change the data returned by TwinMaker the areas we'll potentially change are:
+
+1. the entity model to add new properties as needed (by adding a new component)
+1. the component type definition to point to your Lambda implementation to retrieve data from your datastore (used by the component added to your entity)
+1. the Lambda implementation
+
+As a general starting point we'd recommend the following steps:
+
+1. define a GetPropertyValueHistory API request to send via the CLI to be used to test your changes as you make them (see above for the example used or `<docs>` for details)
+1. copy the `synthetic_replay_connector` `<ref>` Lambda implementation as a new Lambda function
+1. copy the CookieLine component type and replace the `dataReader` Lambda reference to the new Lambda function as well as add any additional properties you'd like to return - at this point, by invoking the GetPropertyValueHistory request through CLI the request may fail but you should be able to verify that the new Lambda function is being called
+1. modify the Lambda function as needed to retrieve from your data source instead until the AWS CLI command can successfully return the data you are connecting to.
+  - Note: if you are also building a consumer application you may also consider simply adjusting the sample json dataset to return synthetic data relevant to your use-case to allow you to develop the consumer application without having to adjust data in your data source during development
+
+## How to customize the KG and process graph / How to test KG queries?
+
+`<TODO: should this be in entity-modeling howtos?>`
+
+## How to customize your own processing panel?
+
+`<TODO: FE/UX section?>`
