@@ -44,7 +44,7 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ### [How to add additional properties to my asset twin?](./How-to-add-additional-properties-to-my-asset-twin%3F)
 
-### How to customize my data connector? 
+### [How to customize my data connector?](./How-to-customize-connector-for-my-equipment%3F)
 
 #### How to customize connector for my equipment? 
 
