@@ -25,9 +25,11 @@ The following steps show you how to upload assets to the [AWS IoT TwinMaker cons
 
 3. Navigate to your workspace, or create a new one. For more information on creating a workspace, read the [workspace creation](../How-to-create-my-workspace-in-TwinMaker%3F) topic. 
 
-4. Using the left navigation menu in the console, find the **Resource library** option and select it. ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Manage-3D-Assets-Screens/find-rm-step-4.png)
+4. Using the left navigation menu in the console, find the **Resource library** option and select it. ![find-rm-step-4](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/d1319989-a369-4340-bbf6-673ee0eb54e7)
 
-5. Press the **Add resources** button, then press the **Choose file** button. Now you can select files from your local machine and upload them to your workspace's resource library. ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Manage-3D-Assets-Screens/upload-r-step-5.png)
+5. Press the **Add resources** button, then press the **Choose file** button. Now you can select files from your local machine and upload them to your workspace's resource library.
+![upload-r-step-5](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/44f58c68-18bd-45a7-a8ed-1a31d0628a2f)
+
 
 6. Now any 3D uploaded, should appear in your resource library and be ready for use in your workspace.  
 ## Importing a Matterport digital twin
@@ -45,7 +47,7 @@ The following steps show you how to remove assets from workspace.
 
 4. Open the resource library with the left navigation menu. 
 
-5. On the resource library page press the **delete** button. ![](https://raw.githubusercontent.com/wiki/johnnyw-aws/aws-iot-twinmaker-samples/Manage-3D-Assets-Screens/delete-step.png)
+5. On the resource library page press the **delete** button. ![delete-step](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/106110271/fffb0e7f-0e21-4a78-abcc-45263e9ec64c)
 
 6. In the delete window, type out the name of the resource you wish to remove. When ready, press **okay** to remove the resource.  
 
