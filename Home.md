@@ -20,7 +20,7 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 * Import a new Scene case 
 
-### [How to get my own environment and do 3D asset management in TwinMaker?](./Manage-3D-Assets)
+### [How do I get my own environment and perform 3D asset management in TwinMaker?](./Manage-3D-Assets)
 
 ### [Configure scene tags and camera views](./Configure-tags-and-camera-views) 
 
