@@ -2,9 +2,9 @@
 
 This wiki walks you through the process of building a digital twin application using AWS IoT TwinMaker, and how to build your own digital factory. 
 
-After going though this wiki, you will learn how to build up your own 3D models which represent specific floors and rooms from a physical factory and equipments. You will use TwinMaker Console and the TwinMaker AppKit as tools to create your 3D scene and dashboards. The wiki will also show you the ways to customize your process panel, building on top of TwinMaker knowledge graph.
+After going though this wiki, you will learn how to build up your own 3D models which represent specific floors and rooms from a physical factory and equipments. You will use AWS IoT TwinMaker Console and the AWS IoT TwinMaker AppKit as tools to create your 3D scene and dashboards. The wiki will also show you the ways to customize your process panel, building on top of AWS IoT TwinMaker knowledge graph.
 
-TwinMaker is a powerful tool that enables you to create and manage virtual twins for various applications. Whether you're a developer, researcher, or enthusiast, this article will serve as your starting point to effectively utilize TwinMaker's capabilities. Follow the how-to guide below to embark on your journey with TwinMaker.
+AWS IoT TwinMaker is a powerful tool that enables you to create and manage virtual twins for various applications. Whether you're a developer, researcher, or enthusiast, this article will serve as your starting point to effectively utilize AWS IoT TwinMaker's capabilities. Follow the how-to guide below to embark on your journey with AWS IoT TwinMaker.
 
 ## [Architecture](./Architecture)
 
