@@ -50,6 +50,9 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ### [Configure scene tags and camera views](./Configure-tags-and-camera-views) 
 
+### [How does the 3D visualization connect to my scene and telemetry data?](./How-does-the-3D-visualization-connect-to-my-scene-and-telemetry-data)
+
+
 ### How to create my own alarms on my scene? 
 
 
@@ -61,6 +64,8 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ### How to create your own processing panel 
 
+### [How does the process visualization connect to Knowledge Graph data?](./how-does-the-process-visualization-connect-to-Knowledge-Graph-data)
+
 ## Visualization and User Interface 
 
 ### [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack)
@@ -68,6 +73,8 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 ### [How to use IoT Application Kit in a React web application](./How-to-use-IoT-Application-Kit-in-a-React-web-application)
 
 ### [How to build an IoT dashboard using AWS IoT TwinMaker and IoT Application Kit](./how-to-build-an-iot-dashboard-using-aws-iot-twinmaker-and-iot-application-kit)
+
+### [How does the dashboard visualization connect to Entity telemetry data?](./how-does-the-dashboard-visualization-connect-to-entity-telemetry-data)
 
 ## Useful tools 
 
