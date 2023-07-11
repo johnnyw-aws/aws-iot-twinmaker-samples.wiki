@@ -34,7 +34,7 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 #### How to customize connector for my alarms? 
 
-### ~~[How to could I test my connection?](./Architecture#how-to-change-the-demo-to-connect-to-my-data-how-to-test-my-connection) (moved to Architecture)~~
+### [How to could I test my connection?](./Architecture#how-to-change-the-demo-to-connect-to-my-data-how-to-test-my-connection) (moved to Architecture)
 
 ## 3D Management
 
