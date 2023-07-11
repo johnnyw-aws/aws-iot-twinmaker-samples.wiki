@@ -26,13 +26,10 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 *  [How to connect my document files?](./How-to-connect-my-document-files%3F)
 
-### [How to add additional properties to my asset twin?](./How-to-add-additional-properties-to-my-asset-twin%3F)
+*  [How to add additional properties to my asset twin?](./How-to-add-additional-properties-to-my-asset-twin%3F)
 
-### [How to customize my data connector?](./How-to-customize-connector-for-my-equipment%3F)
-
-#### How to customize connector for my equipment? 
-
-#### How to customize connector for my alarms? 
+### How to connect my data outside of Amazon to my AWS IoT TwinMaker model? 
+*  [How to customize my data connector?](./How-to-customize-connector-for-my-equipment%3F)
 
 ### [How to could I test my connection?](./Architecture#how-to-change-the-demo-to-connect-to-my-data-how-to-test-my-connection) (moved to Architecture)
 
