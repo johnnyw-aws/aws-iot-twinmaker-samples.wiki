@@ -24,13 +24,94 @@ Among these 3 elements there are 5 main interaction flows:
 
 Telemetry data in TwinMaker is received through the GetPropertyValueHistory API. In this demo we're invoking this API using entity requests (for details on different kinds of GetPropertyValueHistory API requests, see our `<docs>`). For entity requests, we query for specific telemetry data as identified by its `(entity, component name, property name)` reference.
 
-Physical assets are modeled in TwinMaker as entities, and their details (such as static properties, relationships with other entities, and time-series telemetry data properties) are modeled in components that are then attached to the entity. For deeper discussion of this topic see `<docs / howto>`. Let's take a closer look at the entity model for the Freezer Tunnel:
+Physical assets are modeled in TwinMaker as entities, and their details (such as static properties, relationships with other entities, and time-series telemetry data properties) are modeled in components that are then attached to the entity. For deeper discussion of this topic see `<docs / howto>`. Let's take a closer look at the entity model for the Freezer Tunnel [[ref]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json#L2671):
 
-`<compacted json>` - https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json#L2671
+```
+...
+{
+    "components": {
+        "CookieLineComponent": {
+            "componentTypeId": "com.example.cookiefactory.cookieline",
+            "properties": {
+                "alarm_key": {
+                    ...
+                },
+                "telemetryAssetId": {
+                    ...
+                },
+                "telemetryAssetType": {
+                    ...
+                }
+            }
+        },
+        "EquipmentComponent": {
+            "componentTypeId": "com.example.cookiefactory.equipment",
+            "properties": {
+                "belongTo": {
+                    ...
+                },
+                "feed": {
+                    ...
+                }
+            }
+        }
+    },
+    "description": "",
+    "entityId": "FREEZER_TUNNEL_c726a21e-8fd4-4210-b71e-0ef9acc59d97",
+    "entityName": "FREEZER_TUNNEL",
+    "parentEntityId": "COOKIE_LINE_1_70cde09c-2c2b-4aa2-9fc3-a91ff659e8f3"
+},
+...
+```
 
 We can see that it has 2 components: CookieLineComponent as defined by the componentTypeId `com.example.cookiefactory.cookieline` and EquipmentComponent as defined by `com.example.cookiefactory.equipment`. Let's take a closer look at the `cookieline` component type definition `<ref>`https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/com.example.cookiefactory.cookieline.json
 
-`<compacted json>`
+```
+{
+    "componentTypeId": "com.example.cookiefactory.cookieline",
+    ...
+    "functions": {
+        "dataReader": {
+            "implementedBy": {
+                "isNative": false,
+                "lambda": {
+                    "arn": "__TO_FILL_IN_SYNTHETIC_DATA_ARN__"
+                }
+            },
+            "isInherited": true
+        }
+    },
+    ...
+    "propertyDefinitions": {
+        ...
+        "Speed": {
+            "dataType": {
+                "type": "DOUBLE"
+            },
+            "isExternalId": false,
+            "isFinal": false,
+            "isImported": false,
+            "isInherited": false,
+            "isRequiredInEntity": false,
+            "isStoredExternally": true,
+            "isTimeSeries": true
+        },
+        "Temperature": {
+            "dataType": {
+                "type": "DOUBLE"
+            },
+            "isExternalId": false,
+            "isFinal": false,
+            "isImported": false,
+            "isInherited": false,
+            "isRequiredInEntity": false,
+            "isStoredExternally": true,
+            "isTimeSeries": true
+        },
+        ...
+    }
+}
+```
 
 There are a number of fields defined in the model but for this discussion we'll focus on our data connectivity to the `Temperature` data. This is defined as a property of the component type `<ref:https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/com.example.cookiefactory.cookieline.json#L59>`. We also define a `dataReader` element which specifies the Lambda ARN to invoke to retrieve data for any entity with this component type attached to it.
 
