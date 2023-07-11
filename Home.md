@@ -75,7 +75,3 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 ### [How to build an IoT dashboard using AWS IoT TwinMaker and IoT Application Kit](./how-to-build-an-iot-dashboard-using-aws-iot-twinmaker-and-iot-application-kit)
 
 ### [How does the dashboard visualization connect to Entity telemetry data?](./how-does-the-dashboard-visualization-connect-to-entity-telemetry-data)
-
-## Useful tools 
-
-### TMDT 
