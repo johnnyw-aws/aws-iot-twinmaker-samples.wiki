@@ -12,17 +12,17 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ## Data Acquisition 
 
-### How to model my physical world into TwinMaker? 
+### How to model my physical world into AWS IoT TwinMaker? 
 
-* [How to create my workspace in TwinMaker?](./How-to-create-my-workspace-in-TwinMaker%3F)
+* [How to create my workspace in AWS IoT TwinMaker?](./How-to-create-my-workspace-in-TwinMaker%3F)
 
 * [How to create my factory and equipments in workspace?](./How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
 
-### How to connect my data to my TwinMaker model? 
+### How to connect my data to my AWS IoT TwinMaker model? 
 
-* [How to connect my data to TwinMaker in general?](./How-to-connect-my-data-to-TwinMaker-in-general%3F)
+* [How to connect my data to AWS IoT TwinMaker in general?](./How-to-connect-my-data-to-TwinMaker-in-general%3F)
 
-*  [How to connect my data in SiteWise?](./How-to-connect-my-data-in-SiteWise%3F)
+*  [How to connect my data in AWS IoT SiteWise?](./How-to-connect-my-data-in-SiteWise%3F)
 
 *  [How to connect my document files?](./How-to-connect-my-document-files%3F)
 
