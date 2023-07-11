@@ -14,7 +14,7 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ### How to model my physical world into TwinMaker? 
 
-* [2. How to create my workspace in TwinMaker?](./How-to-create-my-workspace-in-TwinMaker%3F)
+* [How to create my workspace in TwinMaker?](./How-to-create-my-workspace-in-TwinMaker%3F)
 
 * [How to create my factory and equipments in workspace?](./How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
 
