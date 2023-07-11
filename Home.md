@@ -8,29 +8,13 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ## [Architecture](./Architecture)
 
-## [1.How to create your AWS account](./Create-your-AWS-account)
-
-## 3D Management
-
-### How to build my own factory view? 
-
-### How to Manage Unity based 3D/ BIM based case 
-
-* Import into CFv2 case, like add a new equipment on the scene 
-
-* Import a new Scene case 
-
-### [How do I get my own environment and perform 3D asset management in TwinMaker?](./Manage-3D-Assets)
-
-### [Configure scene tags and camera views](./Configure-tags-and-camera-views) 
-
-### How to create my own alarms on my scene? 
+## [1. How to create your AWS account](./Create-your-AWS-account)
 
 ## Data Acquisition 
 
 ### How to model my physical world into TwinMaker? 
 
-* [How to create my workspace in TwinMaker?](./How-to-create-my-workspace-in-TwinMaker%3F)
+* [2. How to create my workspace in TwinMaker?](./How-to-create-my-workspace-in-TwinMaker%3F)
 
 * [How to create my factory and equipments in workspace?](./How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
 
@@ -51,6 +35,23 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 #### How to customize connector for my alarms? 
 
 ### ~~[How to could I test my connection?](./Architecture#how-to-change-the-demo-to-connect-to-my-data-how-to-test-my-connection) (moved to Architecture)~~
+
+## 3D Management
+
+### How to build my own factory view? 
+
+### How to Manage Unity based 3D/ BIM based case 
+
+* Import into CFv2 case, like add a new equipment on the scene 
+
+* Import a new Scene case 
+
+### [How do I get my own environment and perform 3D asset management in TwinMaker?](./Manage-3D-Assets)
+
+### [Configure scene tags and camera views](./Configure-tags-and-camera-views) 
+
+### How to create my own alarms on my scene? 
+
 
 ## Data Query 
 
