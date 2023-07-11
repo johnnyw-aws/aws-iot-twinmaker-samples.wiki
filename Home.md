@@ -65,10 +65,14 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ## Visualization and User Interface 
 
-### [Create a basic web application with React, Typescript, and webpack](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack)
+### Build up your own dashboard system
 
-### [How to use IoT Application Kit in a React web application](./How-to-use-IoT-Application-Kit-in-a-React-web-application)
+* [How to create a basic web application with React, Typescript, and webpack?](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack)
 
-### [How to build an IoT dashboard using AWS IoT TwinMaker and IoT Application Kit](./how-to-build-an-iot-dashboard-using-aws-iot-twinmaker-and-iot-application-kit)
+* [How to use IoT Application Kit in a React web application?](./How-to-use-IoT-Application-Kit-in-a-React-web-application)
 
-### [How does the dashboard visualization connect to Entity telemetry data?](./how-does-the-dashboard-visualization-connect-to-entity-telemetry-data)
+### Build up your AWS Iot TwinMaker dashboards
+
+* [How to build an IoT dashboard using AWS IoT TwinMaker and IoT Application Kit?](./how-to-build-an-iot-dashboard-using-aws-iot-twinmaker-and-iot-application-kit)
+
+* [How does the dashboard visualization connect to Entity telemetry data?](./how-does-the-dashboard-visualization-connect-to-entity-telemetry-data)
