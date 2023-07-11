@@ -1,6 +1,6 @@
 # Architecture / Data Flows
 
-![cfv2_architecture](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/9633895/a591c865-4795-4f3d-909c-8aa083effee0)
+![cfv2_architecture](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/9633895/565c377d-db2b-4b66-b41c-d3d59101d6af)
 
 ## High-level summary
 
@@ -14,9 +14,9 @@ Among these 3 elements there are 5 main interaction flows:
 
 1. The Web application is configured `<ref>` to receive credentials through Cognito. The sample Cognito user created in this application can be found `<here>`
 1. The Web application uses the Authenticated IAM role `<ref>` associated with Cognito to access AWS application resources for TwinMaker. The TwinMaker resources are created `<ref>` and accessed via the workspace set up as a pre-requisite to the demo
-1. The dashboard visualization of Equipment telemetry data accesses entity data through TwinMaker's GetPropertyValueHistory API `<ref>`. Telemetry asset data is modeled through TwinMaker's entity and component model `<ref>` to enable this data connectivity `<see details below>`
-1. The graph visualization of the equipment/process relationships accesses the TwinMaker Knowledge Graph through TwinMaker's ExecuteQuery API `<ref>`. Entity relationship data is modeled through TwinMaker's entity and component model `<ref>`. `<see details below>`
 1. The 3D scene visualization accesses 3D models in the workspace S3 bucket as defined by the 3D scene json `<ref>`. Similar to the dashboard visualization, the 3D scene visualization accesses telemetry data via TwinMaker's GetPropertyValueHistory API `<ref>` to process mesh shading rules and render values. `<see details below>`
+1. The graph visualization of the equipment/process relationships accesses the TwinMaker Knowledge Graph through TwinMaker's ExecuteQuery API `<ref>`. Entity relationship data is modeled through TwinMaker's entity and component model `<ref>`. `<see details below>`
+1. The dashboard visualization of Equipment telemetry data accesses entity data through TwinMaker's GetPropertyValueHistory API `<ref>`. Telemetry asset data is modeled through TwinMaker's entity and component model `<ref>` to enable this data connectivity `<see details below>`
 
 # TwinMaker Interaction flow details
 
