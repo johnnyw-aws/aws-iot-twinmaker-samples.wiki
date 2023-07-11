@@ -8,7 +8,7 @@ TwinMaker is a powerful tool that enables you to create and manage virtual twins
 
 ## [Architecture](./Architecture)
 
-## [Create your AWS account](./Create-your-AWS-account)
+## [1.How to create your AWS account](./Create-your-AWS-account)
 
 ## 3D Management
 
