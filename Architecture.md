@@ -384,4 +384,4 @@ As a general starting point we'd suggest the following steps:
 
 `<TODO: replace diagram with AWS service icons>`
 
-`<TODO: ref links replace johnnyw- links (images) with final links>
+`<TODO: ref links replace private repo johnnyw- links (images) with final links once moved>`
