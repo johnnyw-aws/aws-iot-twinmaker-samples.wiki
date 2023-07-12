@@ -16,6 +16,14 @@ When building your own Twin solution, it is important to consider various factor
 
 ## Data Acquisition 
 
+To create an accurate and dynamic digital twin using AWS IoT TwinMaker, integrating the acquired data is essential. The first necessary step is to define data models within the TwinMaker solution. Once the models have been defined, the next step is to identify the data sources that provide the necessary information for building an accurate representation of the physical assets.
+
+Common data sources for your AWS IoT TwinMaker solution may include sensors and IoT devices, external systems, or historical data. These sources play a crucial role in acquiring the relevant data needed for your digital twin.
+
+Once the data sources have been identified, the next step is to establish a data ingestion process. This process involves collecting and ingesting the data into your AWS IoT TwinMaker solution. The data ingestion process ensures that the acquired data is properly received and incorporated into the digital twin.
+
+In the following sections, we will provide detailed instructions and guidance on how to define data models, identify data sources, and establish the data ingestion process within your AWS IoT TwinMaker solution. These step-by-step instructions will help you achieve your goals and successfully integrate the acquired data into your digital twin.
+
 ### How to model my physical world into AWS IoT TwinMaker? 
 
 * [How to create my workspace in AWS IoT TwinMaker?](./How-to-create-my-workspace-in-TwinMaker%3F)
