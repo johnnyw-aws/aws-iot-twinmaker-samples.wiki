@@ -14,7 +14,7 @@ Overall, there are 3 major elements to CookieFactoryV2:
 
 Among these 3 elements there are 5 main interaction flows:
 
-1. The Web application is configured [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/cognito.template.ts) to receive credentials through Cognito. The sample Cognito user created in this application can be found here: [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/cookiefactory_v2_stack.ts#L416) [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/users.template.ts)
+1. The Web application is configured [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/cognito.template.ts) to receive credentials through Cognito. The sample Cognito user created in this application can be found here: [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/cookiefactory_v2_stack.ts#L416) [[3]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/users.template.ts)
 2. The Web application uses the Authenticated IAM role [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/CognitoAuthRole.ts#L18) associated with Cognito to access AWS application resources for TwinMaker. The TwinMaker resources are created [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/cookiefactory_v2_stack.ts#L567) and accessed via the workspace set up as a pre-requisite to the demo
 3. The 3D scene visualization accesses 3D models in the workspace S3 bucket as defined by the 3D scene json [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/CookieFactory.json). Similar to the dashboard visualization, the 3D scene visualization accesses telemetry data via TwinMaker's GetPropertyValueHistory API [[2]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_GetPropertyValueHistory.html) to process mesh shading rules and render values. [See section below for details](#how-does-the-3d-visualization-connect-to-my-scene-and-telemetry-data)
 4. The graph visualization of the equipment/process relationships accesses the AWS IoT TwinMaker Knowledge Graph through TwinMaker's ExecuteQuery API [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/tm-knowledge-graph.html) [[2]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_ExecuteQuery.html). Entity relationship data is modeled through TwinMaker's entity and component model [[3]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json) [[4]](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2/tmdt_project). [See section below for details](#how-does-the-process-visualization-connect-to-knowledge-graph-data)
@@ -26,7 +26,7 @@ Among these 3 elements there are 5 main interaction flows:
 
 Telemetry data in TwinMaker is received through the GetPropertyValueHistory API. In this demo we're invoking this API using entity requests (for details on different kinds of TwinMaker data connectors please see our documentation [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/data-connector-interface.html)). For entity requests, we query for specific telemetry data as identified by its `(entity, component name, property name)` reference.
 
-Physical assets are modeled in TwinMaker as entities, and their details (such as static properties, relationships with other entities, and time-series telemetry data properties) are modeled in components that are then attached to the entity. For deeper discussion of this topic see this HowTo [[1]](./How-to-create-my-factory-and-equipment-in-TwinMaker%3F). Let's take a closer look at the entity model for the Freezer Tunnel [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json#L2671):
+Physical assets are modeled in TwinMaker as entities, and their details (such as static properties, relationships with other entities, and time-series telemetry data properties) are modeled in components that are then attached to the entity. For deeper discussion of this topic see this HowTo [[1]](./How-to-create-my-factory-and-equipment-in-TwinMaker%3F). Let's take a closer look at the entity model for the Freezer Tunnel [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json#L2671):
 
 ```
 ...
@@ -383,7 +383,5 @@ As a general starting point we'd suggest the following steps:
 ---
 
 `<TODO: replace diagram with AWS service icons>`
-
-`<TODO: ref link numbering pass>`
 
 `<TODO: ref links replace johnnyw- links (images) with final links>
