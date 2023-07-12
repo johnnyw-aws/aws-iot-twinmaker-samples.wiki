@@ -41,8 +41,9 @@ In the following sections, we will provide detailed instructions and guidance on
 *  [How to add additional properties to my asset twin?](./How-to-add-additional-properties-to-my-asset-twin%3F)
 
 ### How to connect my data outside of Amazon to my AWS IoT TwinMaker model? 
-*  [How to customize my data connector?](./How-to-customize-connector-for-my-equipment%3F)
+*  [How to customize my data connector and how could I test it?](./How-to-customize-connector-for-my-equipment%3F)
 
+(Will merge with the previous question)
 ### [How to could I test my connection?](./Architecture#how-to-change-the-demo-to-connect-to-my-data-how-to-test-my-connection) (moved to Architecture)
 
 ## 3D Management
