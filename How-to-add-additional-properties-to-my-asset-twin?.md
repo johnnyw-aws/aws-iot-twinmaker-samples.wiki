@@ -128,6 +128,7 @@ aws iottwinmaker update-component-type --workspace-id CookieFactoryV2 --componen
 
 ### Add a new static key-value pair property
 In this example, you can add new property that is static key-value pair into an existing entity.
+
 Step 1: Go to Entities page, select the entity and component that you want to add the new property.  Watertank entity is selected in this example. 
 ![Screenshot 2023-07-06 151319(1)](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/15680303/9170f77f-498d-45ed-a7dd-e3eb9aee4682)
 Step 2: See “Add component” button at top right of the screen.  "Add component" modal will pop up, add name and select "com.amazon.iottwinmaker.parameters" component type.
