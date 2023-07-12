@@ -6,7 +6,11 @@ After going though this wiki, you will learn how to build up your own 3D models 
 
 AWS IoT TwinMaker is a powerful tool that enables you to create and manage virtual twins for various applications. Whether you're a developer, researcher, or enthusiast, this article will serve as your starting point to effectively utilize AWS IoT TwinMaker's capabilities. Follow the how-to guide below to embark on your journey with AWS IoT TwinMaker.
 
-## [Architecture](./Architecture)
+## Architecture 
+
+When building your own Twin solution, it is important to consider various factors such as system architecture, the utilization of AWS IoT TwinMaker service, dependency data sources, related AWS services, communication and data flow, visualization and user interfaces, scalability and resilience, security and compliance, as well as integration and extensibility. In this section, we will use the CookieFactory V2 Architecture as an example to demonstrate and showcase our Twin solution for reference purposes. By examining this architecture, you can gain insights into how these considerations are applied in practice.
+
+* [CookieFactory V2 Architecture](./Architecture)
 
 ## [How to create your AWS account](./Create-your-AWS-account)
 
