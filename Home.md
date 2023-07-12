@@ -47,6 +47,9 @@ In the following sections, we will provide detailed instructions and guidance on
 ### [How to could I test my connection?](./Architecture#how-to-change-the-demo-to-connect-to-my-data-how-to-test-my-connection) (moved to Architecture)
 
 ## 3D Management
+You will leverage AWS Iot TwinMaker's capabilities to visualize and manage your digital twin in a 3D environment. To create an immersive 3D representation of your physical assets within the digital twin, you will need to import 3D models.  TwinMaker supports various file formats such as GLTF, and GLB. You can place and position them within the virtual environment of TwinMaker, then visualize your digital twin in the 3D environment provided by AWS Iot. This allows you to gain a comprehensive view of your assets and their relationships, enabling better insights and analysis. This will give you the ability to gain a better understanding of your assets and make informed decisions based on the virtual representation of your physical infrastructure.
+
+In the following sections, we will provide detailed instructions and guidance on how to import your 3D model into AWS Iot TwinMaker and how to bind AWS Iot TwinMaker resources on top of them.
 
 ### How to import my 3D model into AWS Iot TwinMaker?
 * [How do I get my own environment and perform 3D asset management in TwinMaker?](./Manage-3D-Assets)
