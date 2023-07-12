@@ -360,26 +360,6 @@ In particular, the sample scene in this demo uses:
 - Mesh shader widgets to highlight parts of the cookieline in red/yellow based on latest alarm status [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-editing-add-color-widget.html)
 - Scene tags to use as custom focal/interaction points in the scene [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-editing-add-tags.html)
 
-# HowTo topics
-
-## How to change the demo to connect to my data? How to test my connection?
-
-Building on what was covered in the [above Synthetic Data Lambda section](#synthetic-data-lambda-example):
-
-To change the data returned by TwinMaker the areas we'll potentially change are:
-
-1. the entity model to add new properties as needed (by adding a new component)
-1. the component type definition to point to your Lambda implementation to retrieve data from your datastore (used by the component added to your entity)
-1. the Lambda implementation
-
-As a general starting point we'd suggest the following steps:
-
-1. define a GetPropertyValueHistory API request to send via the CLI to be used to test your changes as you make them (see above for the example used or our documentation [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_GetPropertyValueHistory.html) for details)
-1. copy the `synthetic_replay_connector` [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector) Lambda implementation as a new Lambda function
-1. copy the CookieLine component type and replace the `dataReader` [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/com.example.cookiefactory.cookieline.json#L12) Lambda reference to the new Lambda function as well as add any additional properties you'd like to return - at this point, by invoking the GetPropertyValueHistory request through CLI the request may fail but you should be able to verify that the new Lambda function is being called
-1. modify the Lambda function as needed to retrieve from your data source instead until the AWS CLI command can successfully return the data you are connecting to.
-  - Note: if you are also building a consumer application you may also consider simply adjusting the sample json dataset to return synthetic data relevant to your use-case to allow you to develop the consumer application without having to adjust data in your data source during development
-
 ---
 
 `<TODO: replace diagram with AWS service icons>`
