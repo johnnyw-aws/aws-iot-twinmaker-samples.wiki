@@ -48,23 +48,14 @@ In the following sections, we will provide detailed instructions and guidance on
 
 ## 3D Management
 
-### How to build my own factory view? 
+### How to import my 3D model into AWS Iot TwinMaker?
+* [How do I get my own environment and perform 3D asset management in TwinMaker?](./Manage-3D-Assets)
 
-### How to Manage Unity based 3D/ BIM based case 
+### How to link my AWS Iot TwinMaker metadata with my 3D model?
 
-* Import into CFv2 case, like add a new equipment on the scene 
+*  [How to configure scene tags and camera views?](./Configure-tags-and-camera-views) 
 
-* Import a new Scene case 
-
-### [How do I get my own environment and perform 3D asset management in TwinMaker?](./Manage-3D-Assets)
-
-### [Configure scene tags and camera views](./Configure-tags-and-camera-views) 
-
-### [How does the 3D visualization connect to my scene and telemetry data?](./How-does-the-3D-visualization-connect-to-my-scene-and-telemetry-data)
-
-
-### How to create my own alarms on my scene? 
-
+*  [How does the 3D visualization connect to my scene and telemetry data?](./How-does-the-3D-visualization-connect-to-my-scene-and-telemetry-data)
 
 ## Data Query 
 
