@@ -1,3 +1,5 @@
+This documention discusses the overall structure of the AWS IoT TwinMaker CookieFactory Sample application developed on AWS IoT AppKit [[1]](https://github.com/awslabs/iot-app-kit)
+
 # Architecture / Data Flows
 
 ![cfv2_architecture](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/9633895/565c377d-db2b-4b66-b41c-d3d59101d6af)
@@ -15,7 +17,7 @@ Among these 3 elements there are 5 main interaction flows:
 1. The Web application is configured [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/cognito.template.ts) to receive credentials through Cognito. The sample Cognito user created in this application can be found here: [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/cookiefactory_v2_stack.ts#L416) [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/users.template.ts)
 2. The Web application uses the Authenticated IAM role [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/CognitoAuthRole.ts#L18) associated with Cognito to access AWS application resources for TwinMaker. The TwinMaker resources are created [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/cookiefactory_v2_stack.ts#L567) and accessed via the workspace set up as a pre-requisite to the demo
 3. The 3D scene visualization accesses 3D models in the workspace S3 bucket as defined by the 3D scene json [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/CookieFactory.json). Similar to the dashboard visualization, the 3D scene visualization accesses telemetry data via TwinMaker's GetPropertyValueHistory API [[2]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_GetPropertyValueHistory.html) to process mesh shading rules and render values. [See section below for details](#how-does-the-3d-visualization-connect-to-my-scene-and-telemetry-data)
-4. The graph visualization of the equipment/process relationships accesses the TwinMaker Knowledge Graph through TwinMaker's ExecuteQuery API [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/tm-knowledge-graph.html) [[2]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_ExecuteQuery.html). Entity relationship data is modeled through TwinMaker's entity and component model [[3]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json) [[4]](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2/tmdt_project). [See section below for details](#how-does-the-process-visualization-connect-to-knowledge-graph-data)
+4. The graph visualization of the equipment/process relationships accesses the AWS IoT TwinMaker Knowledge Graph through TwinMaker's ExecuteQuery API [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/tm-knowledge-graph.html) [[2]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_ExecuteQuery.html). Entity relationship data is modeled through TwinMaker's entity and component model [[3]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json) [[4]](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2/tmdt_project). [See section below for details](#how-does-the-process-visualization-connect-to-knowledge-graph-data)
 5. The dashboard visualization of Equipment telemetry data accesses entity data through TwinMaker's GetPropertyValueHistory API [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_GetPropertyValueHistory.html). Telemetry asset data is modeled through TwinMaker's entity and component model [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/entities.json#L2673) [[3]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/com.example.cookiefactory.cookieline.json#L12) [[4]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/cookiefactory_v2_stack.ts#L574) [[5]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/cookiefactory_v2_stack.ts#L544) [[6]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py) to enable this data connectivity. [See section below for details](#how-does-the-dashboard-visualization-connect-to-entity-telemetry-data)
 
 # TwinMaker Interaction flow details
@@ -29,37 +31,37 @@ Physical assets are modeled in TwinMaker as entities, and their details (such as
 ```
 ...
 {
-    "components": {
-        "CookieLineComponent": {
-            "componentTypeId": "com.example.cookiefactory.cookieline",
-            "properties": {
-                "alarm_key": {
-                    ...
-                },
-                "telemetryAssetId": {
-                    ...
-                },
-                "telemetryAssetType": {
-                    ...
-                }
-            }
+  "components": {
+    "CookieLineComponent": {
+      "componentTypeId": "com.example.cookiefactory.cookieline",
+      "properties": {
+        "alarm_key": {
+          ...
         },
-        "EquipmentComponent": {
-            "componentTypeId": "com.example.cookiefactory.equipment",
-            "properties": {
-                "belongTo": {
-                    ...
-                },
-                "feed": {
-                    ...
-                }
-            }
+        "telemetryAssetId": {
+          ...
+        },
+        "telemetryAssetType": {
+          ...
         }
+      }
     },
-    "description": "",
-    "entityId": "FREEZER_TUNNEL_c726a21e-8fd4-4210-b71e-0ef9acc59d97",
-    "entityName": "FREEZER_TUNNEL",
-    "parentEntityId": "COOKIE_LINE_1_70cde09c-2c2b-4aa2-9fc3-a91ff659e8f3"
+    "EquipmentComponent": {
+      "componentTypeId": "com.example.cookiefactory.equipment",
+      "properties": {
+        "belongTo": {
+          ...
+        },
+        "feed": {
+          ...
+        }
+      }
+    }
+  },
+  "description": "",
+  "entityId": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298",
+  "entityName": "FREEZER_TUNNEL",
+  "parentEntityId": "COOKIE_LINE_5ce9f1d5-61b0-433f-a850-53fa7ca27aa1"
 },
 ...
 ```
@@ -68,48 +70,48 @@ We can see that it has 2 components: CookieLineComponent as defined by the compo
 
 ```
 {
-    "componentTypeId": "com.example.cookiefactory.cookieline",
-    ...
-    "functions": {
-        "dataReader": {
-            "implementedBy": {
-                "isNative": false,
-                "lambda": {
-                    "arn": "__TO_FILL_IN_SYNTHETIC_DATA_ARN__"
-                }
-            },
-            "isInherited": true
+  "componentTypeId": "com.example.cookiefactory.cookieline",
+  ...
+  "functions": {
+    "dataReader": {
+      "implementedBy": {
+        "isNative": false,
+        "lambda": {
+          "arn": "__TO_FILL_IN_SYNTHETIC_DATA_ARN__"
         }
+      },
+      "isInherited": true
+    }
+  },
+  ...
+  "propertyDefinitions": {
+    ...
+    "Speed": {
+      "dataType": {
+        "type": "DOUBLE"
+      },
+      "isExternalId": false,
+      "isFinal": false,
+      "isImported": false,
+      "isInherited": false,
+      "isRequiredInEntity": false,
+      "isStoredExternally": true,
+      "isTimeSeries": true
+    },
+    "Temperature": {
+      "dataType": {
+        "type": "DOUBLE"
+      },
+      "isExternalId": false,
+      "isFinal": false,
+      "isImported": false,
+      "isInherited": false,
+      "isRequiredInEntity": false,
+      "isStoredExternally": true,
+      "isTimeSeries": true
     },
     ...
-    "propertyDefinitions": {
-        ...
-        "Speed": {
-            "dataType": {
-                "type": "DOUBLE"
-            },
-            "isExternalId": false,
-            "isFinal": false,
-            "isImported": false,
-            "isInherited": false,
-            "isRequiredInEntity": false,
-            "isStoredExternally": true,
-            "isTimeSeries": true
-        },
-        "Temperature": {
-            "dataType": {
-                "type": "DOUBLE"
-            },
-            "isExternalId": false,
-            "isFinal": false,
-            "isImported": false,
-            "isInherited": false,
-            "isRequiredInEntity": false,
-            "isStoredExternally": true,
-            "isTimeSeries": true
-        },
-        ...
-    }
+  }
 }
 ```
 
@@ -125,11 +127,11 @@ The Lambda used in this demo returns synthetic data back to the application but 
 
 In summary, it consists of 3 main elements:
 
-1. *Sample data json* - a sample static JSON data file whose contents are repeatedly returned from UDQ to allow us to easily control what data is used in the demo [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/demoTelemetryData.json). 
+1. **Sample data json** - a sample static JSON data file whose contents are repeatedly returned from UDQ to allow us to easily control what data is used in the demo [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/demoTelemetryData.json). 
     - The Lambda has some options for configuring what data file is used (e.g. can be used to dynamically update the Lambda function to change what data is returned) but by default it will use the `demoTelemetryData.json` file [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L30) [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/lib/cookiefactory_v2_stack.ts#L560). We read this JSON data into a Pandas Dataframe [[3]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L42) and include some sample code for common data preparation steps such as renaming ids and columns. [[4]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L44)
-1. Implementation of UDQ using `udq_utils` - the sample implements the TwinMaker UDQ interface using `udq_utils` [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/libs/udq_helper_utils/udq_utils/udq.py#L12) for request/response payload handling [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L155)
+1. **Implementation of UDQ using `udq_utils`** - the sample implements the TwinMaker UDQ interface using `udq_utils` [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/libs/udq_helper_utils/udq_utils/udq.py#L12) for request/response payload handling [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L155)
     - This allows our code to focus on constructing `IoTTwinMakerDataRow` objects and delegates the JSON response construction to the library. A `IoTTwinMakerDataRow` object needs to support returning 3 parts to TwinMaker: 1/ the entity-component-property reference that identifies the data, 2/ the timestamp of the data row, 3/ the value of the data row. In this sample, we compute the value of the data row based on the value of the requested column (i.e. the "selected property") in the dataframe [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L117) [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L140-L142)
-1. Data extrapolation logic - since the requested time-range will likely fall outside of the sample data, we extrapolate from the sample data to synthetically generate enough data points for the request [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L128-L137).
+1. **Data extrapolation logic** - since the requested time-range will likely fall outside of the sample data, we extrapolate from the sample data to synthetically generate enough data points for the request [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector/synthetic_udq_reader.py#L128-L137).
 
 With the above elements in mind, let's walk through a sample request to the Lambda:
 
@@ -220,39 +222,39 @@ We then get the following result from TwinMaker to our initial AWS CLI GetProper
 
 ```
 {
-    "propertyValues": [
+  "propertyValues": [
+    {
+      "entityPropertyReference": {
+        "componentName": "CookieLineComponent",
+        "externalIdProperty": {
+          "alarm_key": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298",
+          "telemetryAssetId": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298"
+        },
+        "entityId": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298",
+        "propertyName": "Temperature"
+      },
+      "values": [
         {
-            "entityPropertyReference": {
-                "componentName": "CookieLineComponent",
-                "externalIdProperty": {
-                    "alarm_key": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298",
-                    "telemetryAssetId": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298"
-                },
-                "entityId": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298",
-                "propertyName": "Temperature"
-            },
-            "values": [
-                {
-                    "value": {
-                        "integerValue": -18
-                    },
-                    "time": "2023-07-11T01:00:00Z"
-                },
-                {
-                    "value": {
-                        "integerValue": -29
-                    },
-                    "time": "2023-07-11T01:00:10Z"
-                },
-                {
-                    "value": {
-                        "integerValue": -15
-                    },
-                    "time": "2023-07-11T01:00:20Z"
-                }
-            ]
+          "value": {
+            "integerValue": -18
+          },
+          "time": "2023-07-11T01:00:00Z"
+        },
+        {
+          "value": {
+            "integerValue": -29
+          },
+          "time": "2023-07-11T01:00:10Z"
+        },
+        {
+          "value": {
+            "integerValue": -15
+          },
+          "time": "2023-07-11T01:00:20Z"
         }
-    ]
+      ]
+    }
+  ]
 }
 ```
 
@@ -263,50 +265,50 @@ Entity relationship data in TwinMaker is also modeled as properties of entities 
 ```
 ...
 {
-    "components": {
-        ...
-        "EquipmentComponent": {
-            "componentTypeId": "com.example.cookiefactory.equipment",
-            "properties": {
-                
-                "belongTo": {
-                    "value": {
-                        "listValue": [
-                            {
-                                "relationshipValue": {
-                                    "targetEntityId": "Freezing_01f790f8-08e4-401f-b2a2-6bc395178680"
-                                }
-                            }
-                        ]
-                    },
-
-                },
-                "feed": {
-                    "value": {
-                        "listValue": [
-                            {
-                                "relationshipValue": {
-                                    "targetEntityId": "VERTICAL_CONVEYOR_d5423f7f-379c-4a97-aae0-3a5c0bcc9116"
-                                }
-                            }
-                        ]
-                    },
-                    "definition": {"dataType": {"nestedType": {"type": "RELATIONSHIP"}, "type": "LIST" }}
-                }
-            }
-        }
-    },
+  "components": {
     ...
-    "entityId": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298",
-    "entityName": "FREEZER_TUNNEL",
-    "parentEntityId": "COOKIE_LINE_5ce9f1d5-61b0-433f-a850-53fa7ca27aa1"
+    "EquipmentComponent": {
+      "componentTypeId": "com.example.cookiefactory.equipment",
+      "properties": {
+        
+        "belongTo": {
+          "value": {
+            "listValue": [
+              {
+                "relationshipValue": {
+                  "targetEntityId": "Freezing_01f790f8-08e4-401f-b2a2-6bc395178680"
+                }
+              }
+            ]
+          },
+
+        },
+        "feed": {
+          "value": {
+            "listValue": [
+              {
+                "relationshipValue": {
+                  "targetEntityId": "VERTICAL_CONVEYOR_d5423f7f-379c-4a97-aae0-3a5c0bcc9116"
+                }
+              }
+            ]
+          },
+          "definition": {"dataType": {"nestedType": {"type": "RELATIONSHIP"}, "type": "LIST" }}
+        }
+      }
+    }
+  },
+  ...
+  "entityId": "FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298",
+  "entityName": "FREEZER_TUNNEL",
+  "parentEntityId": "COOKIE_LINE_5ce9f1d5-61b0-433f-a850-53fa7ca27aa1"
 },
 ...
 ```
 
 For entity relationships, the property name is used as a the "relationship name" and the value is the destination entity for the relationship. These entity-entity relationships make up the TwinMaker Knowledge Graph [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/tm-knowledge-graph.html) and can be queried using PartiQL through the ExecuteQuery API [[2]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_ExecuteQuery.html).
 
-In this demo we configure the KG queries in the Web application [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/project/knowlegeGraph.ts) [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/project/entityData.ts#L182) based on what entities are selected. This enables interactions where an entity is clicked on, the connected entities are retrieved through KG, and then those entities are queried for further relevant details (such as telemetry information)
+In this demo we configure the TwinMaker Knowledge Graph queries in the Web application [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/project/knowlegeGraph.ts) [[2]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/CookieFactoryDemo/src/config/project/entityData.ts#L182) based on what entities are selected. This enables interactions where an entity is clicked on, the connected entities are retrieved through TwinMaker Knowledge Graph, and then those entities are queried for further relevant details (such as telemetry information)
 
 A sample query used by the Web application:
 
@@ -345,20 +347,24 @@ SELECT processStep, r1, e, r2, equipment FROM EntityGraph
 
 <img width="799" alt="query_results" src="https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/9633895/c41b6476-c2e8-42b7-8bfd-60a6284b2945">
 
-For more tutorials about PartiQL and KG queries, we recommend checking out our workshop [[1]](https://catalog.us-east-1.prod.workshops.aws/workshops/93076d98-bdf1-48b8-bfe8-f4039ca1bf25/en-US/1-introduction)
+For more tutorials about PartiQL and TwinMaker Knowledge Graph queries, we recommend checking out our workshop [[1]](https://catalog.us-east-1.prod.workshops.aws/workshops/93076d98-bdf1-48b8-bfe8-f4039ca1bf25/en-US/1-introduction)
 
 ## How does the 3D visualization connect to my scene and telemetry data?
 
-3D visualization in TwinMaker is defined through the TwinMaker Scene file. This is a JSON document that specifies the various 3D assets in the scene
+3D visualization in TwinMaker is defined through the TwinMaker Scene file. This is a JSON document that specifies the various 3D assets in the scene. For details on how to create Scenes in TwinMaker, check out our documentation [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes.html). After deploying the sample you can also view/edit the scene in the TwinMaker console. 
 
-- `<details on what's in the scene>`
-- `<details on how the scene is configured to use rules, data overlay, queries>`
+In particular, the sample scene in this demo uses:
+
+- 3D model assets (GLB) uploaded to the workspace resouce library [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-using-resource-library.html) [[2]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-editing-add-models.html)
+- Annotations to overlay real-time telemetry data into the scene [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-ee.html#scenes-ee-annotations)
+- Mesh shader widgets to highlight parts of the cookieline in red/yellow based on latest alarm status [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-editing-add-color-widget.html)
+- Scene tags to use as custom focal/interaction points in the scene [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-editing-add-tags.html)
 
 # HowTo topics
 
 ## How to change the demo to connect to my data? How to test my connection?
 
-Walking through the sample described in `<above section>`:
+Building on what was covered in the [above Synthetic Data Lambda section](#synthetic-data-lambda-example):
 
 To change the data returned by TwinMaker the areas we'll potentially change are:
 
@@ -366,32 +372,18 @@ To change the data returned by TwinMaker the areas we'll potentially change are:
 1. the component type definition to point to your Lambda implementation to retrieve data from your datastore (used by the component added to your entity)
 1. the Lambda implementation
 
-As a general starting point we'd recommend the following steps:
+As a general starting point we'd suggest the following steps:
 
-1. define a GetPropertyValueHistory API request to send via the CLI to be used to test your changes as you make them (see above for the example used or `<docs>` for details)
-1. copy the `synthetic_replay_connector` `<ref>` Lambda implementation as a new Lambda function
-1. copy the CookieLine component type and replace the `dataReader` Lambda reference to the new Lambda function as well as add any additional properties you'd like to return - at this point, by invoking the GetPropertyValueHistory request through CLI the request may fail but you should be able to verify that the new Lambda function is being called
+1. define a GetPropertyValueHistory API request to send via the CLI to be used to test your changes as you make them (see above for the example used or our documentation [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/apireference/API_GetPropertyValueHistory.html) for details)
+1. copy the `synthetic_replay_connector` [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2/cdk/synthetic_replay_connector) Lambda implementation as a new Lambda function
+1. copy the CookieLine component type and replace the `dataReader` [[1]](https://github.com/aws-samples/aws-iot-twinmaker-samples/blob/main/src/workspaces/cookiefactoryv2/tmdt_project/com.example.cookiefactory.cookieline.json#L12) Lambda reference to the new Lambda function as well as add any additional properties you'd like to return - at this point, by invoking the GetPropertyValueHistory request through CLI the request may fail but you should be able to verify that the new Lambda function is being called
 1. modify the Lambda function as needed to retrieve from your data source instead until the AWS CLI command can successfully return the data you are connecting to.
   - Note: if you are also building a consumer application you may also consider simply adjusting the sample json dataset to return synthetic data relevant to your use-case to allow you to develop the consumer application without having to adjust data in your data source during development
 
-## How to customize the KG and process graph / How to test KG queries?
-
-`<TODO: should this be in entity-modeling howtos?>`
-
-## How to customize your own processing panel?
-
-`<TODO: FE/UX section?>`
-
 ---
-
-`<TODO: unify freezer tunnel instances to be FREEZER_TUNNEL_e12e0733>`
 
 `<TODO: replace diagram with AWS service icons>`
 
-`<TODO: condense all JSON to 2-spaces>`
-
-`<TODO: abbreviation introduction pass, TwinMaker, KG, etc.>`
-
 `<TODO: ref link numbering pass>`
 
-`<TODO: ref links pass to non-private repo>
+`<TODO: ref links replace johnnyw- links (images) with final links>
