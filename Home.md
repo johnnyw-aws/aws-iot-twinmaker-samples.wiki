@@ -61,6 +61,9 @@ In the following sections, we will provide detailed instructions and guidance on
 *  [How does the 3D visualization connect to my scene and telemetry data?](./How-does-the-3D-visualization-connect-to-my-scene-and-telemetry-data)
 
 ## Data Query 
+You could leverage AWS Iot TwinMaker's [KnowledgeGraph capabilities](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/tm-knowledge-graph.html) to query and retrieve relevant information from your digital twin. The KnowledgeGraph Query phase empowers you to extract valuable information from your digital twin using AWS Iot TwinMaker's querying capabilities. You can retrieve specific data and gain insights into the relationships and properties of your assets within the digital twin.
+
+In the following sections, we will provide detailed instructions and guidance on how to use AWS Iot TwinMaker's query capabilities.
 
 ### ~~[How to use KG search for Entities](./https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/Architecture#how-does-the-process-visualization-connect-to-knowledge-graph-data) (moved to Architecture)~~
 
