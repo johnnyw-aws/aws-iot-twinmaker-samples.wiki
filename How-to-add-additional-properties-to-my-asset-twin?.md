@@ -51,6 +51,7 @@ aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourT
 }'
 ```
 * Update component type
+
 You can use AWS TwinMaker [update-component-type](https://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/update-component-type.html) to update your component type.
 ```shell
 aws iottwinmaker update-component-type --workspace-id CookieFactoryV2 --component-type-id com.example.cookiefactory.watertank --property-definitions '{
@@ -137,3 +138,35 @@ Step 4: Click on “Add component” to complete the action.  You will see new c
 ![Screenshot 2023-07-06 152940(1)](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/15680303/7f18a3fc-4cf5-4460-9994-9a56f5cc32c3)
 
 ## AWS CLI
+You can use AWS TwinMaker [update-entity](https://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/update-entity.html) to add your component.
+
+For examples of how to create a parameter component, please refer to this [cli](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/wiki/How-to-connect-my-data-to-TwinMaker-in-general%3F#aws-cli) example.
+
+You can also use AWS TwinMaker [update-entity](https://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/update-entity.html) to update your component. Here is an example 
+
+```shell
+aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourTargetEntityID > --component-updates '{
+        "manufacturer_info": {
+            "updateType": "UPDATE",
+            "description": "",
+            "propertyUpdates": {
+                "<Target Key Name>": {
+                    "value": {
+                        "stringValue": "<Target Value Name>"
+                    },
+                    "definition": {
+                        "dataType": {
+                            "type": "STRING"
+                        },
+                        "isExternalId": false,
+                        "isRequiredInEntity": true,
+                        "isStoredExternally": false,
+                        "isTimeSeries": false
+                    },
+                    "updateType": "CREATE"
+                }
+            },
+            "componentTypeId": "com.amazon.iottwinmaker.parameters"
+        }
+}'
+```
