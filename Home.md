@@ -74,6 +74,9 @@ In the following sections, we will provide detailed instructions and guidance on
 ### [How does the process visualization connect to Knowledge Graph data?](./how-does-the-process-visualization-connect-to-Knowledge-Graph-data)
 
 ## Visualization and User Interface 
+This session focuses on providing intuitive and interactive interfaces to visualize and interact with your AWS Iot TwinMaker. In this section, we will provide detailed instructions and guidance on how to use the [AWS IoT Application Kit](https://github.com/awslabs/iot-app-kit) to develop a user-friendly web application. This application will enable you to easily view your 3D models, dashboards, and alarms associated with your digital twin.
+
+By following the instructions provided, you will be able to leverage the capabilities of the AWS IoT Application Kit to create a web application that enhances the visualization and user experience of your digital twin. The application will enable you to navigate through the 3D models, access relevant dashboards, and receive notifications about alarms or critical events associated with your assets.
 
 ### Build up your own dashboard system
 
