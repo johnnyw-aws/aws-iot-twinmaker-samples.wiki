@@ -34,17 +34,14 @@ In the following sections, we will provide detailed instructions and guidance on
 
 * [How to connect my data to AWS IoT TwinMaker in general?](./How-to-connect-my-data-to-TwinMaker-in-general%3F)
 
-*  [How to connect my data in AWS IoT SiteWise?](./How-to-connect-my-data-in-SiteWise%3F)
+* [How to connect my data in AWS IoT SiteWise?](./How-to-connect-my-data-in-SiteWise%3F)
 
-*  [How to connect my document files?](./How-to-connect-my-document-files%3F)
+* [How to connect my document files?](./How-to-connect-my-document-files%3F)
 
-*  [How to add additional properties to my asset twin?](./How-to-add-additional-properties-to-my-asset-twin%3F)
+* [How to add additional properties to my asset twin?](./How-to-add-additional-properties-to-my-asset-twin%3F)
 
 ### How to connect my data outside of Amazon to my AWS IoT TwinMaker model? 
 *  [How to customize my data connector and how could I test it?](./How-to-customize-connector-for-my-equipment%3F)
-
-(Will merge with the previous question)
-### [How to could I test my connection?](./Architecture#how-to-change-the-demo-to-connect-to-my-data-how-to-test-my-connection) (moved to Architecture)
 
 ## 3D Management
 You will leverage AWS Iot TwinMaker's capabilities to visualize and manage your digital twin in a 3D environment. To create an immersive 3D representation of your physical assets within the digital twin, you will need to import 3D models.  TwinMaker supports various file formats such as GLTF, and GLB. You can place and position them within the virtual environment of TwinMaker, then visualize your digital twin in the 3D environment provided by AWS Iot. This allows you to gain a comprehensive view of your assets and their relationships, enabling better insights and analysis. This will give you the ability to gain a better understanding of your assets and make informed decisions based on the virtual representation of your physical infrastructure.
