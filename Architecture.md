@@ -359,9 +359,3 @@ In particular, the sample scene in this demo uses:
 - Annotations to overlay real-time telemetry data into the scene [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-ee.html#scenes-ee-annotations)
 - Mesh shader widgets to highlight parts of the cookieline in red/yellow based on latest alarm status [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-editing-add-color-widget.html)
 - Scene tags to use as custom focal/interaction points in the scene [[1]](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-editing-add-tags.html)
-
----
-
-`<TODO: replace diagram with AWS service icons>`
-
-`<TODO: ref links replace private repo johnnyw- links (images) with final links once moved>`
