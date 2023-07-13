@@ -53,7 +53,7 @@ In the following sections, we will provide detailed instructions and guidance on
 
 *  [How to configure scene tags and camera views?](./Configure-tags-and-camera-views) 
 
-*  [How does the 3D visualization connect to my scene and telemetry data?](./How-does-the-3D-visualization-connect-to-my-scene-and-telemetry-data)
+*  [How does the 3D visualization connect to my scene and telemetry data?](./Architecture#how-does-the-3d-visualization-connect-to-my-scene-and-telemetry-data)
 
 ## Visualization and User Interface 
 This session focuses on providing intuitive and interactive interfaces to visualize and interact with your AWS IoT TwinMaker. In this section, we will provide detailed instructions and guidance on how to use the [AWS IoT Application Kit](https://github.com/awslabs/iot-app-kit) to develop a user-friendly web application. This application will enable you to easily view your 3D models, dashboards, and alarms associated with your digital twin.
