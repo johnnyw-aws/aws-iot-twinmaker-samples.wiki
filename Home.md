@@ -70,4 +70,4 @@ By following the instructions provided, you will be able to leverage the capabil
 
 * [How to build an IoT dashboard using AWS IoT TwinMaker and IoT Application Kit?](./how-to-build-an-iot-dashboard-using-aws-iot-twinmaker-and-iot-application-kit)
 
-* [How does the dashboard visualization connect to Entity telemetry data?](./how-does-the-dashboard-visualization-connect-to-entity-telemetry-data)
+* [How does the dashboard visualization connect to Entity telemetry data?](./Architecture#how-does-the-dashboard-visualization-connect-to-entity-telemetry-data)
