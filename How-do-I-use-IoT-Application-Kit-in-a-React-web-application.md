@@ -6,11 +6,11 @@ IoT AppKit is an open-source library that offers a variety of React components a
 
 # Prerequisites
 
-To work with TwinMaker in this tutorial, you will need:
+To work with AWS IoT TwinMaker in this tutorial, you will need:
 
 
-1. An AWS Account and the necessary permissions to use IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions](../Create-your-AWS-account) to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
-1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions](./How-to-create-my-workspace-in-TwinMaker%3F) to create one.
+1. An AWS Account and the necessary permissions to use AWS IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions](../Create-your-AWS-account) to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
+1. An AWS IoT TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions](./How-to-create-my-workspace-in-TwinMaker%3F) to create one.
 
 1. **The Cookie Factory v2 demo deployed to your AWS account. Resources created for the demo will be used in this tutorial.**
 
@@ -36,8 +36,8 @@ You will learn about implementing IoT AppKit and using it to build a web applica
 - [Importing IoT AppKit modules](#importing-iot-appkit-modules)
 - [Importing IoT AppKit styles](#importing-iot-appkit-styles)
 - [Setting your AWS credentials](#setting-your-aws-credentials)
-- [Setting your TwinMaker workspace name](#setting-your-twinmaker-workspace-name)
-- [Creating a TwinMaker history query](#creating-a-twinmaker-history-query)
+- [Setting your AWS IoT TwinMaker workspace name](#setting-your-twinmaker-workspace-name)
+- [Creating an AWS IoT TwinMaker history query](#creating-a-twinmaker-history-query)
 - [Creating a time series query](#creating-a-time-series-query)
 - [Understanding `WebglContext`](#understanding-webglcontext)
 - [Putting it all together](#putting-it-all-together)
@@ -77,17 +77,17 @@ const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
 const AWS_REGION: string = '__FILL_IN__';
 ```
 
-## Setting your TwinMaker workspace name
+## Setting your AWS IoT TwinMaker workspace name
 
-The application will use resources created for the Cookie Factory v2 demo. Update the `__FILL_IN__` placeholder value with the name of the TwinMaker workspace you created when deploying the demo.
+The application will use resources created for the Cookie Factory v2 demo. Update the `__FILL_IN__` placeholder value with the name of the AWS IoT TwinMaker workspace you created when deploying the demo.
 
 ```tsx
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 ```
 
-## Creating a TwinMaker history query
+## Creating a AWS IoT TwinMaker history query
 
-To query data from TwinMaker using IoT AppKit, you create TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. 
+To query data from AWS IoT TwinMaker using IoT AppKit, you create AWS IoT TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. 
 
 For the application, create the entity history query for the Freezer Tunnel property `Temperature` as defined on the `CookieLineComponent` component.
 
@@ -107,7 +107,7 @@ const historyQuery: TwinMakerEntityHistoryQuery = {
 
 ## Creating a time series query
 
-You create a time series query by passing a TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query (`TimeSeriesDataQuery`) is the type of query IoT AppKit components actually use to fetch data.
+You create a time series query by passing a AWS IoT TwinMaker entity history query to the `query` module's `timeSeriesData` method. A time series query (`TimeSeriesDataQuery`) is the type of query IoT AppKit components actually use to fetch data.
 
 ```tsx
 import { initialize } from '@iot-app-kit/source-iottwinmaker';
@@ -178,7 +178,7 @@ Open `src/styles.css`, paste the following CSS code, and save the file.
 
 Open `src/index.tsx`, delete the existing code, paste the following React code, and save the file.
 
-**NOTE: You must update the `__FILL_IN__` placeholder values with your AWS account credentials and TwinMaker workspace name.**
+**NOTE: You must update the `__FILL_IN__` placeholder values with your AWS account credentials and AWS IoT TwinMaker workspace name.**
 
 ```tsx
 import { createRoot } from 'react-dom/client';
@@ -200,10 +200,10 @@ const AWS_CREDENTIALS_SESSION_TOKEN: string = '__FILL_IN__';
 const AWS_CREDENTIALS_EXPIRATION_IN_MS: number = __FILL_IN__;
 const AWS_REGION: string = '__FILL_IN__';
 
-// Your TwinMaker workspace name
+// Your AWS IoT TwinMaker workspace name
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 
-// Initialize the TwinMaker data source
+// Initialize the AWS IoT TwinMaker data source
 const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
   awsCredentials: {
     accessKeyId: AWS_CREDENTIALS_ACCESS_KEY_ID,
@@ -214,7 +214,7 @@ const { query } = initialize(AWS_IOT_TWINMAKER_WORKSPACE_NAME, {
   awsRegion: AWS_REGION,
 });
 
-// Create the TwinMaker entity history query
+// Create the AWS IoT TwinMaker entity history query
 const historyQuery: TwinMakerEntityHistoryQuery = {
   componentName: 'CookieLineComponent',
   entityId: 'FREEZER_TUNNEL_e12e0733-f5df-4604-8f10-417f49e6d298',
