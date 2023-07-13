@@ -16,7 +16,7 @@ When building your own Twin solution, it is important to consider various factor
 
 ## Data Acquisition 
 
-To create an accurate and dynamic digital twin using AWS IoT TwinMaker, integrating the acquired data is essential. The first necessary step is to define data models within the TwinMaker solution. Once the models have been defined, the next step is to identify the data sources that provide the necessary information for building an accurate representation of the physical assets.
+To create an accurate and dynamic digital twin using AWS IoT TwinMaker, integrating the acquired data is essential. The first necessary step is to define data models within the AWS IoT TwinMaker solution. Once the models have been defined, the next step is to identify the data sources that provide the necessary information for building an accurate representation of the physical assets.
 
 Common data sources for your AWS IoT TwinMaker solution may include sensors and IoT devices, external systems, or historical data. These sources play a crucial role in acquiring the relevant data needed for your digital twin.
 
@@ -44,21 +44,21 @@ In the following sections, we will provide detailed instructions and guidance on
 *  [How to customize my data connector and how could I test it?](./How-to-customize-connector-for-my-equipment%3F)
 
 ## 3D Management
-You will leverage AWS Iot TwinMaker's capabilities to visualize and manage your digital twin in a 3D environment. To create an immersive 3D representation of your physical assets within the digital twin, you will need to import 3D models.  TwinMaker supports various file formats such as GLTF, and GLB. You can place and position them within the virtual environment of TwinMaker, then visualize your digital twin in the 3D environment provided by AWS Iot. This allows you to gain a comprehensive view of your assets and their relationships, enabling better insights and analysis. This will give you the ability to gain a better understanding of your assets and make informed decisions based on the virtual representation of your physical infrastructure.
+You will leverage AWS IoT TwinMaker's capabilities to visualize and manage your digital twin in a 3D environment. To create an immersive 3D representation of your physical assets within the digital twin, you will need to import 3D models.  AWS IoT TwinMaker supports various file formats such as GLTF, and GLB. You can place and position them within the virtual environment of AWS IoT TwinMaker, then visualize your digital twin in the 3D environment provided by AWS IoT. This allows you to gain a comprehensive view of your assets and their relationships, enabling better insights and analysis. This will give you the ability to gain a better understanding of your assets and make informed decisions based on the virtual representation of your physical infrastructure.
 
-In the following sections, we will provide detailed instructions and guidance on how to import your 3D model into AWS Iot TwinMaker and how to bind AWS Iot TwinMaker resources on top of them.
+In the following sections, we will provide detailed instructions and guidance on how to import your 3D model into AWS IoT TwinMaker and how to bind AWS IoT TwinMaker resources on top of them.
 
-### How to import my 3D model into AWS Iot TwinMaker?
-* [How do I get my own environment and perform 3D asset management in TwinMaker?](./Manage-3D-Assets)
+### How to import my 3D model into AWS IoT TwinMaker?
+* [How do I get my own environment and perform 3D asset management in AWS IoT TwinMaker?](./Manage-3D-Assets)
 
-### How to link my AWS Iot TwinMaker metadata with my 3D model?
+### How to link my AWS IoT TwinMaker metadata with my 3D model?
 
 *  [How to configure scene tags and camera views?](./Configure-tags-and-camera-views) 
 
 *  [How does the 3D visualization connect to my scene and telemetry data?](./How-does-the-3D-visualization-connect-to-my-scene-and-telemetry-data)
 
 ## Visualization and User Interface 
-This session focuses on providing intuitive and interactive interfaces to visualize and interact with your AWS Iot TwinMaker. In this section, we will provide detailed instructions and guidance on how to use the [AWS IoT Application Kit](https://github.com/awslabs/iot-app-kit) to develop a user-friendly web application. This application will enable you to easily view your 3D models, dashboards, and alarms associated with your digital twin.
+This session focuses on providing intuitive and interactive interfaces to visualize and interact with your AWS IoT TwinMaker. In this section, we will provide detailed instructions and guidance on how to use the [AWS IoT Application Kit](https://github.com/awslabs/iot-app-kit) to develop a user-friendly web application. This application will enable you to easily view your 3D models, dashboards, and alarms associated with your digital twin.
 
 By following the instructions provided, you will be able to leverage the capabilities of the AWS IoT Application Kit to create a web application that enhances the visualization and user experience of your digital twin. The application will enable you to navigate through the 3D models, access relevant dashboards, and receive notifications about alarms or critical events associated with your assets.
 
@@ -68,7 +68,7 @@ By following the instructions provided, you will be able to leverage the capabil
 
 * [How to use IoT Application Kit in a React web application?](./How-to-use-IoT-Application-Kit-in-a-React-web-application)
 
-### Build up your AWS Iot TwinMaker dashboards
+### Build up your AWS IoT TwinMaker dashboards
 
 * [How to build an IoT dashboard using AWS IoT TwinMaker and IoT Application Kit?](./how-to-build-an-iot-dashboard-using-aws-iot-twinmaker-and-iot-application-kit)
 
