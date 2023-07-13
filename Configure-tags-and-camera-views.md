@@ -10,7 +10,6 @@ Before you are able to tag or add cameras make sure you have the following prere
 
 3. You have created a scene within your workspace. For more information on scene creation, read [Creating and editing AWS IoT TwinMaker scenes](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes.html) documentation.
 
-4. You have uploaded a 3D model as a representation of the equipment you want to interact with in the scene. 
 
 ## Goals
 
@@ -21,7 +20,7 @@ Once you have placed equipment into your scene, you can use AWS IoT TwinMaker fe
 ### Scene Tags 
 Tags associates the data with a location. A tag is an annotation added to a specific x, y, z coordinate position of a scene. The tag connects this scene part to the knowledge graph by using an entity property. You can use a tag to configure the behavior or visual appearance of an item in the scene, such as an alarm.
 
-### Fixed Camera's in your scene 
+### Fixed Cameras
 Scene cameras, are virtual cameras that provide a fixed view of an element or piece of equipment in your scene. Set up scene cameras to allow your factory operators to efficiently locate and observe the status of particular piece of equipment. Scene cameras are also useful in isolating key parts of your scene. For example, you may have an entire industrial facility mapped out in a scene. If you want to only look at critical equipment within that scene, you can set up fixed cameras, which for quick easy access those key pieces of equipment. 
 
 For more information on scene features and editing, read the [Scene enhanced editing](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes-ee.html) topic in the official AWS IoT TwinMaker documentation.
