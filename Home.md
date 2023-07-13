@@ -2,13 +2,13 @@
 
 This wiki walks you through the process of building a digital twin application using AWS IoT TwinMaker, and how to build your own digital factory. 
 
-After going though this wiki, you will learn how to build up your own 3D models which represent specific floors and rooms from a physical factory and equipments. You will use AWS IoT TwinMaker Console and the AWS IoT TwinMaker AppKit as tools to create your 3D scene and dashboards. The wiki will also show you the ways to customize your process panel, building on top of AWS IoT TwinMaker knowledge graph.
+After going though this wiki, you will learn how to build up your own 3D models which represent specific floors and rooms from a physical factory and equipment. You will use AWS IoT TwinMaker Console and the AWS IoT TwinMaker AppKit as tools to create your 3D scene and dashboards. The wiki will also show you the ways to customize your process panel, building on top of AWS IoT TwinMaker knowledge graph.
 
 AWS IoT TwinMaker is a powerful tool that enables you to create and manage virtual twins for various applications. Whether you're a developer, researcher, or enthusiast, this article will serve as your starting point to effectively utilize AWS IoT TwinMaker's capabilities. Follow the how-to guide below to embark on your journey with AWS IoT TwinMaker.
 
 ## Architecture 
 
-When building your own Twin solution, it is important to consider various factors such as system architecture, the utilization of AWS IoT TwinMaker service, dependency data sources, related AWS services, communication and data flow, visualization and user interfaces, scalability and resilience, security and compliance, as well as integration and extensibility. In this section, we will use the CookieFactory V2 Architecture as an example to demonstrate and showcase our Twin solution for reference purposes. By examining this architecture, you can gain insights into how these considerations are applied in practice.
+When building your own digital twin solution, it is important to consider various factors such as system architecture, the utilization of AWS IoT TwinMaker service, dependency data sources, related AWS services, communication and data flow, visualization and user interfaces, scalability and resilience, security and compliance, as well as integration and extensibility. In this section, we will use the CookieFactory V2 Architecture as an example to demonstrate and showcase our Twin solution for reference purposes. By examining this architecture, you will gain insight into how these considerations are applied in practice.
 
 * [CookieFactory V2 Architecture](./Architecture)
 
@@ -26,7 +26,7 @@ In the following sections, we will provide detailed instructions and guidance on
 
 * [How to create my workspace in AWS IoT TwinMaker?](./How-to-create-my-workspace-in-AWS-IoT-TwinMaker%3F)
 
-* [How to create my factory and equipments in workspace?](./How-to-create-my-own-factory-and-equipment-in-AWS-IoT-TwinMaker%3F)
+* [How to create my factory and equipments in workspace?](./How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
 
 ### How to connect my data to my AWS IoT TwinMaker model? 
 
