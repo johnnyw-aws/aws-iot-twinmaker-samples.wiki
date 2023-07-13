@@ -1,10 +1,10 @@
-This article will serve as your starting point to effectively utilize TwinMaker's capabilities from creating TwinMaker workspace.
+This article will serve as your starting point to effectively utilize AWS IoT TwinMaker's capabilities from creating AWS IoT TwinMaker workspace.
 
 ## Prerequisites
 
 To work with AWS IoT TwinMaker in this tutorial, you will need the following prerequisite:
 
-1. An AWS Account and the necessary permissions to use IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/set-up-aws-account.html) to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
+1. An AWS Account and the necessary permissions to use AWS IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/set-up-aws-account.html) to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
 
 ## Goals
 "We want to start using TwinMaker."
@@ -13,13 +13,13 @@ Your AWS Iot TwinMaker journey will start from creating a workspace. A workspace
 
 A workspace can contain multiple components, entities, scenes and resources. A component type, entity, scene or resource exists only within one workspace.
 
-See also [TwinMaker instruction](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/what-is-twinmaker.html) for more information about TwinMaker and TwinMaker workspace concept.
+For more information about AWS IoT TwinMaker and the workspace concept, see [TwinMaker instruction](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/what-is-twinmaker.html).
 
 ## How to create workspace
 
-Option 1: If you have not done so already, you can choose to follow the instructions provided in [CookieFactoryV2](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2). Once you have completed the instructions, a TwinMaker workspace will be created during the process.
+Option 1: If you have not done so already, you can choose to follow the instructions provided in [CookieFactoryV2](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2). Once you have completed the instructions, a AWS IoT TwinMaker workspace will be created during the process.
 
-Option 2: Alternatively, you have the option to follow the AWS User Guide titled ["Create a workspace"](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/twinmaker-gs-workspace.html) to create your TwinMaker workspace.
+Option 2: Alternatively, you have the option to follow the AWS User Guide titled ["Create a workspace"](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/twinmaker-gs-workspace.html) to create your AWS IoT TwinMaker workspace.
 
 ## Clean up
 ### CookieFactory V2 clean up instructions 
