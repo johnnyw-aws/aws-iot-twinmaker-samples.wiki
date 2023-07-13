@@ -21,14 +21,21 @@ Option 1: If you have not done so already, you can choose to follow the instruct
 
 Option 2: Alternatively, you have the option to follow the AWS User Guide titled ["Create a workspace"](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/twinmaker-gs-workspace.html) to create your TwinMaker workspace.
 
-## How to clean up
-* For Option 1: 
-  * To clean up CookieFactoryV2 resources, please follow the clean up instructions provided in [CookieFactoryV2](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2).
+## Clean up
+### CookieFactory V2 clean up instructions 
+You can clean up CookieFactoryV2 resources by following the clean up instructions provided in [CookieFactoryV2](https://github.com/aws-samples/aws-iot-twinmaker-samples/tree/main/src/workspaces/cookiefactoryv2).
 
-* For Option 2: 
-  * Log into AWS Console
-  * On left side panel, select "Workspaces"
-  * Select the workspace you created earlier
-  * Ensure all the resources inside of the workspace removed
-  * Click "Delete"
-  * In pop-up field, confirm deletion by typing in "Delete"
+### AWS Console 
+  1. Log into AWS IoT TwinMaker Console, with your AWS account.
+  1. On left side panel, select **Workspaces**.
+  1. Select the workspace you created.
+  1. Ensure all the resources inside of the workspace removed. 
+  1. Press the **Delete** button.
+  1. In pop-up field, confirm deletion by typing in **Delete**.
+
+### AWS CLI 
+You can run the `delete-workspace` CLI command to remove a workspace. In your terminal run the following command: 
+```shell 
+delete-workspace --workspace-id <YourWorkspaceId>
+```
+Replace `<YourWorkspaceId>` with your workspace Id. 
