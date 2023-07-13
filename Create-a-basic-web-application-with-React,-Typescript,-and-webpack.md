@@ -33,14 +33,7 @@ Before you begin, verify your development environment has the minimum versions o
 
 ## Section 1: Establish a project and install its dependencies
 
-After completing this section, your project structure should be:
-
-```diff
-+ myapp
-+ |- node_modules/
-+ |- package-lock.json
-+ |- packge.json
-```
+This topic will show you how to setup the required project files and install the dependencies.
 
 ### Create the project directory
 
@@ -76,6 +69,14 @@ npm install -D \
 npm install -S react react-dom
 ```
 
+After completing this section, your project structure should be:
+
+```diff
++ myapp
++ |- node_modules/
++ |- package-lock.json
++ |- packge.json
+```
 ## Section 2: Create project files and content
 
 After completing this section, your project structure should be:
