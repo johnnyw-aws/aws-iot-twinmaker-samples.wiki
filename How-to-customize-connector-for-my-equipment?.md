@@ -87,7 +87,7 @@ For more examples, see [AWS IoT TwinMakercookie factory example time-series conn
 
 Building on what was covered in the [Synthetic Data Lambda section](../Architecture#synthetic-data-lambda-example):
 
-To change the data returned by TwinMaker the areas we'll potentially change are:
+To change the data returned by AWS IoT TwinMaker the areas we'll potentially change are:
 
 1. the entity model to add new properties as needed (by adding a new component)
 1. the component type definition to point to your Lambda implementation to retrieve data from your datastore (used by the component added to your entity)
