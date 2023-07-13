@@ -24,7 +24,7 @@ In the following sections, we will provide detailed instructions and guidance on
 
 ### How to model my physical world into AWS IoT TwinMaker? 
 
-* [How to create my workspace in AWS IoT TwinMaker?](./How-to-create-my-workspace-in-TwinMaker%3F)
+* [How to create my workspace in AWS IoT TwinMaker?](./How-to-create-my-workspace-in-AWS-IoT-TwinMaker%3F)
 
 * [How to create my factory and equipments in workspace?](./How-to-create-my-factory-and-equipment-in-TwinMaker%3F)
 
