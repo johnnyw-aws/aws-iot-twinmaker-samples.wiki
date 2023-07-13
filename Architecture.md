@@ -2,7 +2,7 @@ This documention discusses the overall structure of the AWS IoT TwinMaker Cookie
 
 # Architecture / Data Flows
 
-![cfv2_architecture](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/9633895/565c377d-db2b-4b66-b41c-d3d59101d6af)
+![cfv2_architecture](https://github.com/johnnyw-aws/aws-iot-twinmaker-samples/assets/9633895/b9adc4a1-2802-42cc-a224-c5dc6ed63dd6)
 
 ## High-level summary
 
