@@ -12,8 +12,6 @@ When building your own Twin solution, it is important to consider various factor
 
 * [CookieFactory V2 Architecture](./Architecture)
 
-## [How to create your AWS account](./Create-your-AWS-account)
-
 ## Data Acquisition 
 
 To create an accurate and dynamic digital twin using AWS IoT TwinMaker, integrating the acquired data is essential. The first necessary step is to define data models within the AWS IoT TwinMaker solution. Once the models have been defined, the next step is to identify the data sources that provide the necessary information for building an accurate representation of the physical assets.
