@@ -64,7 +64,7 @@ By following the instructions provided, you will be able to leverage the capabil
 
 * [How to create a basic web application with React, Typescript, and webpack?](./Create-a-basic-web-application-with-React,-Typescript,-and-webpack)
 
-* [How to use IoT Application Kit in a React web application?](./How-to-use-IoT-Application-Kit-in-a-React-web-application)
+* [How to use IoT Application Kit in a React web application?](./How-do-I-use-IoT-Application-Kit-in-a-React-web-application)
 
 ### Build up your AWS IoT TwinMaker dashboards
 
