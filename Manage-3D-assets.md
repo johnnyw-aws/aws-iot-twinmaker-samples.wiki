@@ -7,8 +7,6 @@ Before you are able to upload any supported file type into TwinMaker make sure y
 
 2. You have created an AWS IoT TwinMaker workspace. For more information on workspace creation, read the [workspace creation](../How-to-create-my-workspace-in-TwinMaker%3F) topic.
 
-3. You have created a scene within your workspace. For more information on scene creation, read [Creating and editing AWS IoT TwinMaker scenes](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/scenes.html). 
-
 ## Goals
 "I want to upload my environment or a model of my equipment into AWS IoT T TwinMaker."
 
