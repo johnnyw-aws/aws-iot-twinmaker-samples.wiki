@@ -11,6 +11,9 @@ AWS IoT TwinMaker is a powerful tool that enables you to create and manage virtu
 When building your own digital twin solution, it is important to consider various factors such as system architecture, the utilization of AWS IoT TwinMaker service, dependency data sources, related AWS services, communication and data flow, visualization and user interfaces, scalability and resilience, security and compliance, as well as integration and extensibility. In this section, we will use the CookieFactory V2 Architecture as an example to demonstrate and showcase our Twin solution for reference purposes. By examining this architecture, you will gain insight into how these considerations are applied in practice.
 
 * [CookieFactory V2 Architecture](./Architecture)
+  * [How does the dashboard visualization connect to Entity telemetry data?](./How-does-the-dashboard-visualization-connect-to-Entity-telemetry-data%3F)
+  * [How does the process visualization connect to Knowledge Graph data?](h./How-does-the-process-visualization-connect-to-Knowledge-Graph-data%3F)
+  * [How does the 3D visualization connect to my scene and telemetry data?](./How-does-the-3D-visualization-connect-to-my-scene-and-telemetry-data%3F)
 
 ## Data Acquisition 
 
