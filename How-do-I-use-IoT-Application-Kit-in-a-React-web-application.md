@@ -36,8 +36,8 @@ You will learn about implementing IoT AppKit and using it to build a web applica
 - [Importing IoT AppKit modules](#importing-iot-appkit-modules)
 - [Importing IoT AppKit styles](#importing-iot-appkit-styles)
 - [Setting your AWS credentials](#setting-your-aws-credentials)
-- [Setting your AWS IoT TwinMaker workspace name](#setting-your-twinmaker-workspace-name)
-- [Creating an AWS IoT TwinMaker history query](#creating-a-twinmaker-history-query)
+- [Setting your AWS IoT TwinMaker workspace name](#setting-your-AWS-IoT-twinmaker-workspace-name)
+- [Creating an AWS IoT TwinMaker history query](#creating-an-AWS-IoT-twinmaker-history-query)
 - [Creating a time series query](#creating-a-time-series-query)
 - [Understanding `WebglContext`](#understanding-webglcontext)
 - [Putting it all together](#putting-it-all-together)
@@ -85,7 +85,7 @@ The application will use resources created for the Cookie Factory v2 demo. Updat
 const AWS_IOT_TWINMAKER_WORKSPACE_NAME: string = '__FILL_IN__';
 ```
 
-## Creating a AWS IoT TwinMaker history query
+## Creating an AWS IoT TwinMaker history query
 
 To query data from AWS IoT TwinMaker using IoT AppKit, you create AWS IoT TwinMaker entity history queries (`TwinMakerEntityHistoryQuery`) for the entities and properties of interest. 
 
