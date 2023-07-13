@@ -2,7 +2,7 @@ This article describes how to manage the models in your TwinMaker instance. Mana
 
 ## Prerequisites
 
-To work with AWS IoT TwinMaker in this tutorial, you will need:
+To work with AWS IoT TwinMaker in this tutorial, you will need the following prerequisites:
 
 1. An AWS Account and the necessary permissions to use IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/set-up-aws-account.html) to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
 1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions](./How-to-create-my-workspace-in-TwinMaker%3F) to create one.
@@ -86,15 +86,16 @@ aws iottwinmaker create-entity --workspace-id CookieFactoryV2 --entity-name Floo
 If you wish to proceed with the next phase, please retain the entities. However, if you would like to delete the entities, please follow the steps below:
 
 ### AWS Console
-Step 1: Log into your AWS account Console and select the workspace that you own.
+1. Log into your AWS account Console and select the workspace that you own.
 
-Step 2: In the left navigation tree, locate and select the entity "MyFactory." Then, click on the "Actions" dropdown list and choose "View entity details" to access the entity detail page.
+1. In the left navigation tree, locate and select the entity **MyFactory**, Then, select the **Actions** dropdown list and choose **View entity details** to access the entity detail page.
 
-Step 3: On the entity detail page, click on the "Delete" button located at the top right corner to remove the entity from TwinMaker.
+1. On the entity detail page, click on the **Delete** button located at the top right corner to remove the entity from TwinMaker.
 
 ### AWS CLI
-You can use AWS TwinMaker [delete-entity](https://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/delete-entity.html) to delete the entities. 
-Here we are using CookieFactoryV2 workspace as the example TwinMaker workspace, you could replace it into your own workspace Id.
+You can use AWS IoT TwinMaker CLI [delete-entity](https://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/delete-entity.html) command to delete the entities. Run the following command in your terminal:
+
 ```shell
 aws iottwinmaker delete-entity --workspace-id CookieFactoryV2 --entity-id <MyFactory entity's entity ID> --is-recursive
 ```
+In the above example, we are using `CookieFactoryV2` workspace as the AWS IoT TwinMaker workspace. You should Replace the workspace Id with your own workspace Id.
