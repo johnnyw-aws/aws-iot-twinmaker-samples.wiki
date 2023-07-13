@@ -1,12 +1,14 @@
 This tutorial explains how to create a basic React web application. To provide an enhanced development experience and tooling, the project is configured to use [TypeScript](https://www.typescriptlang.org/) for type safety and [webpack](https://webpack.js.org/) for building and bundling the application code.
 
+**Note:** This tutorial requires that you use one of the following operating systems: cloud9, OS and Linux.
+
 # Prerequisites
 
-Before you begin, verify your development environment has the minimum versions of Node.js, npm, and an IDE or simple code editor installed.
+Before you begin, verify that you have the following prerequisites:
 
-1. [Node.js 16+](https://nodejs.org). **npm recommends using a Node version manager, e.g. [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.**
-1. [npm 8+](https://www.npmjs.com/). npm is automatically installed when you install Node.js or a Node.js version manager.
-1. An IDE or code editor of your choice, e.g. [AWS Cloud9](https://console.aws.amazon.com/cloud9) or [Visual Studio Code](https://code.visualstudio.com/).
+1. You have downloaded [Node.js 16+](https://nodejs.org). **npm recommends using a Node version manager, e.g. [nvm](https://github.com/nvm-sh/nvm) to install Node.js and npm.**
+1. [npm 8+](https://www.npmjs.com/) is installed on your machine. npm is automatically installed when you install Node.js or a Node.js version manager.
+1. An IDE or code editor of your choice, for example [AWS Cloud9](https://console.aws.amazon.com/cloud9) or [Visual Studio Code](https://code.visualstudio.com/).
 
 # Steps
 
