@@ -1,6 +1,6 @@
 ## Prerequisites
 
-To work with AWS IoT TwinMaker in this tutorial, you will need:
+To work with AWS IoT TwinMaker in this tutorial, you will need the following prerequisites:
 
 1. An AWS Account and the necessary permissions to use AWS IoT TwinMaker. If you already have an AWS IoT TwinMaker set up, you can proceed to the next section. Otherwise, follow the [instructions](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/set-up-aws-account.html) to set up an account and configure authentication. The instructions will guide you through the necessary steps to ensure successful completion.
 1. A TwinMaker workspace. If you already have an AWS IoT TwinMaker workspace set up, you can proceed to the next section. Otherwise, follow the [instructions](./How-to-create-my-workspace-in-TwinMaker%3F) to create one.
@@ -176,21 +176,24 @@ aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourT
 If you would like to delete the component from your entity, please follow the steps below:
 
 ### AWS Console
-Step 1: Log into your AWS account Console and select the workspace that you own.
+1. Log into your AWS account Console and select the workspace that you own.
 
-Step 2: In the left navigation tree, locate and select the entity your component belongs to. Then select the target component on the right page.
+1. In the left navigation tree, locate and select the entity your component belongs to. Then select the target component on the right page.
 
-Step 3: Click "Actions" dropdown list on the top right, select "View component details" button.
+1. Click "Actions" dropdown list on the top right, select "View component details" button.
 
-Step 4: On the component detail page, click on the "Delete" button located at the top right corner to remove the component from Entity.
+1. On the component detail page, click on the "Delete" button located at the top right corner to remove the component from Entity.
 
 ### AWS CLI
 You can use AWS TwinMaker [update-entity](https://docs.aws.amazon.com/cli/latest/reference/iottwinmaker/update-entity.html) to delete the component from Entity. 
-Here we are using CookieFactoryV2 workspace as the example TwinMaker workspace, you could replace it into your own workspace Id.
+
+In your terminal type the following command: 
 ```shell
 aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourTargetEntityID> --component-updates '{
    "<Your Target Component Name>": {
       "updateType": "DELETE"
    }
 }'
-```
+``` 
+
+In the above example, we are using CookieFactoryV2 workspace as the example TwinMaker workspace, you could replace the workspace Id `CookieFactoryV21 with your own workspace Id.
