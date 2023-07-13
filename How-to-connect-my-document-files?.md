@@ -109,6 +109,9 @@ aws iottwinmaker update-entity --workspace-id CookieFactoryV2 --entity-id <YourT
    }
 }'
 ```
+
+## Clean up
+
 ### AWS Console
 Step 1: Log into your AWS account Console and select the workspace that you own.
 
